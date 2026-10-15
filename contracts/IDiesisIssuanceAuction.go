@@ -18,60 +18,46 @@ import (
 )
 
 // IDiesisIssuanceAuctionABI is the JSON ABI of the IDiesisIssuanceAuction contract.
-const IDiesisIssuanceAuctionABI = `[{"inputs":[{"components":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"address","name":"baseAsset","type":"address"},{"internalType":"address","name":"quoteAsset","type":"address"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"},{"internalType":"uint8","name":"pricingVersion","type":"uint8"},{"internalType":"uint64","name":"priceDenominator","type":"uint64"}],"internalType":"struct IDiesisIssuanceAuction.PricedPerpRegistration","name":"registration","type":"tuple"}],"name":"bidPricedPerpListing","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"components":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"address","name":"baseAsset","type":"address"},{"internalType":"address","name":"quoteAsset","type":"address"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"internalType":"struct IDiesisIssuanceAuction.UnpricedPerpRegistration","name":"registration","type":"tuple"}],"name":"bidUnpricedPerpListing","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"currentPerpListingPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"getPerpListingSlot","outputs":[{"components":[{"internalType":"uint64","name":"slotStartBlock","type":"uint64"},{"internalType":"uint64","name":"slotLengthBlocks","type":"uint64"},{"internalType":"uint256","name":"initialPriceUsdc","type":"uint256"},{"internalType":"uint256","name":"winningPriceUsdc","type":"uint256"},{"internalType":"address","name":"currentWinner","type":"address"},{"internalType":"bytes32","name":"registrationDigest","type":"bytes32"}],"internalType":"struct IDiesisIssuanceAuction.PerpListingSlot","name":"","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getPerpRegistrationPricing","outputs":[{"internalType":"uint8","name":"pricingVersion","type":"uint8"},{"internalType":"uint64","name":"priceDenominator","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"settlePerpListing","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"bidder","type":"address"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"bytes32","name":"registrationDigest","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"priceUsdc","type":"uint256"}],"name":"BidAccepted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"winner","type":"address"},{"indexed":false,"internalType":"bytes32","name":"registrationDigest","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"priceUsdc","type":"uint256"}],"name":"SlotSettled","type":"event"},{"inputs":[],"name":"AuctionNotSettled","type":"error"},{"inputs":[],"name":"InvalidUnpricedPerpRegistration","type":"error"},{"inputs":[],"name":"IssuanceAuctionCallFailed","type":"error"},{"inputs":[],"name":"RegistrationConflict","type":"error"}]`
+const IDiesisIssuanceAuctionABI = `[{"inputs":[{"components":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"address","name":"baseAsset","type":"address"},{"internalType":"address","name":"quoteAsset","type":"address"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"internalType":"struct IDiesisIssuanceAuction.PerpRegistrationV1","name":"registration","type":"tuple"}],"name":"bidPerpListingV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"currentPerpListingPriceV1","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"getPerpListingSlotV1","outputs":[{"components":[{"internalType":"uint64","name":"slotStartBlock","type":"uint64"},{"internalType":"uint64","name":"slotLengthBlocks","type":"uint64"},{"internalType":"uint256","name":"initialPriceUsdc","type":"uint256"},{"internalType":"uint256","name":"winningPriceUsdc","type":"uint256"},{"internalType":"address","name":"currentWinner","type":"address"},{"internalType":"bytes32","name":"registrationDigest","type":"bytes32"}],"internalType":"struct IDiesisIssuanceAuction.PerpListingSlotV1","name":"","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"settlePerpListingV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"bidder","type":"address"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"bytes32","name":"registrationDigest","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"priceUsdc","type":"uint256"}],"name":"BidAccepted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"winner","type":"address"},{"indexed":false,"internalType":"bytes32","name":"registrationDigest","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"priceUsdc","type":"uint256"}],"name":"SlotSettled","type":"event"},{"inputs":[],"name":"AuctionNotSettled","type":"error"},{"inputs":[],"name":"InvalidPerpRegistrationV1","type":"error"},{"inputs":[],"name":"IssuanceAuctionCallFailed","type":"error"},{"inputs":[],"name":"RegistrationConflict","type":"error"}]`
 
 // Canonical signatures of the IDiesisIssuanceAuction contract's functions, events, and errors.
 const (
-	IDiesisIssuanceAuctionBidPricedPerpListingSignature                 = "bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))"
-	IDiesisIssuanceAuctionBidUnpricedPerpListingSignature               = "bidUnpricedPerpListing((bytes32,address,address,bytes32))"
-	IDiesisIssuanceAuctionCurrentPerpListingPriceSignature              = "currentPerpListingPrice()"
-	IDiesisIssuanceAuctionGetPerpListingSlotSignature                   = "getPerpListingSlot()"
-	IDiesisIssuanceAuctionGetPerpRegistrationPricingSignature           = "getPerpRegistrationPricing(bytes32)"
-	IDiesisIssuanceAuctionSettlePerpListingSignature                    = "settlePerpListing()"
-	IDiesisIssuanceAuctionBidAcceptedEventSignature                     = "BidAccepted(address,bytes32,bytes32,uint256)"
-	IDiesisIssuanceAuctionSlotSettledEventSignature                     = "SlotSettled(bytes32,address,bytes32,uint256)"
-	IDiesisIssuanceAuctionAuctionNotSettledErrorSignature               = "AuctionNotSettled()"
-	IDiesisIssuanceAuctionInvalidUnpricedPerpRegistrationErrorSignature = "InvalidUnpricedPerpRegistration()"
-	IDiesisIssuanceAuctionIssuanceAuctionCallFailedErrorSignature       = "IssuanceAuctionCallFailed()"
-	IDiesisIssuanceAuctionRegistrationConflictErrorSignature            = "RegistrationConflict()"
+	IDiesisIssuanceAuctionBidPerpListingV1Signature               = "bidPerpListingV1((bytes32,address,address,bytes32))"
+	IDiesisIssuanceAuctionCurrentPerpListingPriceV1Signature      = "currentPerpListingPriceV1()"
+	IDiesisIssuanceAuctionGetPerpListingSlotV1Signature           = "getPerpListingSlotV1()"
+	IDiesisIssuanceAuctionSettlePerpListingV1Signature            = "settlePerpListingV1()"
+	IDiesisIssuanceAuctionBidAcceptedEventSignature               = "BidAccepted(address,bytes32,bytes32,uint256)"
+	IDiesisIssuanceAuctionSlotSettledEventSignature               = "SlotSettled(bytes32,address,bytes32,uint256)"
+	IDiesisIssuanceAuctionAuctionNotSettledErrorSignature         = "AuctionNotSettled()"
+	IDiesisIssuanceAuctionInvalidPerpRegistrationV1ErrorSignature = "InvalidPerpRegistrationV1()"
+	IDiesisIssuanceAuctionIssuanceAuctionCallFailedErrorSignature = "IssuanceAuctionCallFailed()"
+	IDiesisIssuanceAuctionRegistrationConflictErrorSignature      = "RegistrationConflict()"
 )
 
 // Selectors and event topics of the IDiesisIssuanceAuction contract.
 var (
-	IDiesisIssuanceAuctionBidPricedPerpListingSelector                 = [4]byte{0xf8, 0xa6, 0x31, 0xa6}
-	IDiesisIssuanceAuctionBidUnpricedPerpListingSelector               = [4]byte{0x2b, 0x37, 0xf8, 0x8d}
-	IDiesisIssuanceAuctionCurrentPerpListingPriceSelector              = [4]byte{0x6a, 0xcd, 0xd6, 0x27}
-	IDiesisIssuanceAuctionGetPerpListingSlotSelector                   = [4]byte{0x01, 0xe0, 0x6b, 0x79}
-	IDiesisIssuanceAuctionGetPerpRegistrationPricingSelector           = [4]byte{0x79, 0xdb, 0xb1, 0x99}
-	IDiesisIssuanceAuctionSettlePerpListingSelector                    = [4]byte{0x2c, 0x4e, 0x0d, 0xa1}
-	IDiesisIssuanceAuctionBidAcceptedEventTopic                        = common.HexToHash("0x0ba5cb6e9a798e8da4bf4439756becccd1c415856a59263f52b95e4df7896aeb")
-	IDiesisIssuanceAuctionSlotSettledEventTopic                        = common.HexToHash("0x3eaff5c4bc1c3afed59124f37044cb82f3da5b0f17349e8c6767973c14b8dc6f")
-	IDiesisIssuanceAuctionAuctionNotSettledErrorSelector               = [4]byte{0x47, 0x2f, 0xd1, 0x99}
-	IDiesisIssuanceAuctionInvalidUnpricedPerpRegistrationErrorSelector = [4]byte{0xe4, 0x31, 0xe4, 0xd8}
-	IDiesisIssuanceAuctionIssuanceAuctionCallFailedErrorSelector       = [4]byte{0x4d, 0xdd, 0x41, 0x9d}
-	IDiesisIssuanceAuctionRegistrationConflictErrorSelector            = [4]byte{0x54, 0xdd, 0xad, 0xaf}
+	IDiesisIssuanceAuctionBidPerpListingV1Selector               = [4]byte{0xc7, 0x3f, 0x51, 0xbc}
+	IDiesisIssuanceAuctionCurrentPerpListingPriceV1Selector      = [4]byte{0x5f, 0x4e, 0x5e, 0xcf}
+	IDiesisIssuanceAuctionGetPerpListingSlotV1Selector           = [4]byte{0x4e, 0x8d, 0x9d, 0x31}
+	IDiesisIssuanceAuctionSettlePerpListingV1Selector            = [4]byte{0x5c, 0x66, 0xb7, 0x8b}
+	IDiesisIssuanceAuctionBidAcceptedEventTopic                  = common.HexToHash("0x0ba5cb6e9a798e8da4bf4439756becccd1c415856a59263f52b95e4df7896aeb")
+	IDiesisIssuanceAuctionSlotSettledEventTopic                  = common.HexToHash("0x3eaff5c4bc1c3afed59124f37044cb82f3da5b0f17349e8c6767973c14b8dc6f")
+	IDiesisIssuanceAuctionAuctionNotSettledErrorSelector         = [4]byte{0x47, 0x2f, 0xd1, 0x99}
+	IDiesisIssuanceAuctionInvalidPerpRegistrationV1ErrorSelector = [4]byte{0x97, 0xbb, 0x06, 0x17}
+	IDiesisIssuanceAuctionIssuanceAuctionCallFailedErrorSelector = [4]byte{0x4d, 0xdd, 0x41, 0x9d}
+	IDiesisIssuanceAuctionRegistrationConflictErrorSelector      = [4]byte{0x54, 0xdd, 0xad, 0xaf}
 )
 
-// IDiesisIssuanceAuctionPricedPerpRegistration is the Go form of the PricedPerpRegistration tuple.
-type IDiesisIssuanceAuctionPricedPerpRegistration struct {
-	MarketId         [32]byte
-	BaseAsset        common.Address
-	QuoteAsset       common.Address
-	EvidenceHash     [32]byte
-	PricingVersion   uint8
-	PriceDenominator uint64
-}
-
-// IDiesisIssuanceAuctionUnpricedPerpRegistration is the Go form of the UnpricedPerpRegistration tuple.
-type IDiesisIssuanceAuctionUnpricedPerpRegistration struct {
+// IDiesisIssuanceAuctionPerpRegistrationV1 is the Go form of the PerpRegistrationV1 tuple.
+type IDiesisIssuanceAuctionPerpRegistrationV1 struct {
 	MarketId     [32]byte
 	BaseAsset    common.Address
 	QuoteAsset   common.Address
 	EvidenceHash [32]byte
 }
 
-// IDiesisIssuanceAuctionPerpListingSlot is the Go form of the PerpListingSlot tuple.
-type IDiesisIssuanceAuctionPerpListingSlot struct {
+// IDiesisIssuanceAuctionPerpListingSlotV1 is the Go form of the PerpListingSlotV1 tuple.
+type IDiesisIssuanceAuctionPerpListingSlotV1 struct {
 	SlotStartBlock     uint64
 	SlotLengthBlocks   uint64
 	InitialPriceUsdc   *big.Int
@@ -80,28 +66,12 @@ type IDiesisIssuanceAuctionPerpListingSlot struct {
 	RegistrationDigest [32]byte
 }
 
-// IDiesisIssuanceAuctionBidPricedPerpListingParams holds the arguments of bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64)).
-//
-// Place a canonical-USDC bid bound to immutable priced units.
-// The native runtime debits msg.sender and retains the accepted identity preimage. Successful admission and identical retries return no data, as with bidUnpricedPerpListing.
-type IDiesisIssuanceAuctionBidPricedPerpListingParams struct {
-	Registration IDiesisIssuanceAuctionPricedPerpRegistration
-}
-
-// IDiesisIssuanceAuctionBidUnpricedPerpListingParams holds the arguments of bidUnpricedPerpListing((bytes32,address,address,bytes32)).
+// IDiesisIssuanceAuctionBidPerpListingV1Params holds the arguments of bidPerpListingV1((bytes32,address,address,bytes32)).
 //
 // Place a canonical-USDC bid bound to one perpetual registration.
 // The native runtime debits USDC; this selector is intentionally not payable and accepts no caller-supplied winner.
-type IDiesisIssuanceAuctionBidUnpricedPerpListingParams struct {
-	Registration IDiesisIssuanceAuctionUnpricedPerpRegistration
-}
-
-// IDiesisIssuanceAuctionGetPerpRegistrationPricingParams holds the arguments of getPerpRegistrationPricing(bytes32).
-//
-// Read the authenticated units retained by an accepted bid.
-// A proved legacy registration returns zero and one. Unknown records, absent identity preimages, or deleted priced metadata revert.
-type IDiesisIssuanceAuctionGetPerpRegistrationPricingParams struct {
-	MarketId [32]byte
+type IDiesisIssuanceAuctionBidPerpListingV1Params struct {
+	Registration IDiesisIssuanceAuctionPerpRegistrationV1
 }
 
 // IDiesisIssuanceAuctionBidAcceptedEvent holds the fields of the BidAccepted(address,bytes32,bytes32,uint256) event.
@@ -123,8 +93,8 @@ type IDiesisIssuanceAuctionSlotSettledEvent struct {
 // IDiesisIssuanceAuctionAuctionNotSettledError holds the arguments of the AuctionNotSettled() error.
 type IDiesisIssuanceAuctionAuctionNotSettledError struct{}
 
-// IDiesisIssuanceAuctionInvalidUnpricedPerpRegistrationError holds the arguments of the InvalidUnpricedPerpRegistration() error.
-type IDiesisIssuanceAuctionInvalidUnpricedPerpRegistrationError struct{}
+// IDiesisIssuanceAuctionInvalidPerpRegistrationV1Error holds the arguments of the InvalidPerpRegistrationV1() error.
+type IDiesisIssuanceAuctionInvalidPerpRegistrationV1Error struct{}
 
 // IDiesisIssuanceAuctionIssuanceAuctionCallFailedError holds the arguments of the IssuanceAuctionCallFailed() error.
 type IDiesisIssuanceAuctionIssuanceAuctionCallFailedError struct{}
@@ -214,25 +184,25 @@ func DeployIDiesisIssuanceAuctionBinding(opts *bind.TransactOpts, backend bind.C
 	return address, tx, binding, nil
 }
 
-// EncodeBidPricedPerpListing encodes calldata for "bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))".
-func (c *IDiesisIssuanceAuctionBinding) EncodeBidPricedPerpListing(params IDiesisIssuanceAuctionBidPricedPerpListingParams) ([]byte, error) {
-	method, err := c.method("bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))")
+// EncodeBidPerpListingV1 encodes calldata for "bidPerpListingV1((bytes32,address,address,bytes32))".
+func (c *IDiesisIssuanceAuctionBinding) EncodeBidPerpListingV1(params IDiesisIssuanceAuctionBidPerpListingV1Params) ([]byte, error) {
+	method, err := c.method("bidPerpListingV1((bytes32,address,address,bytes32))")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.Registration)
 }
 
-// DecodeBidPricedPerpListingResult validates the empty return data of "bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))".
-func (c *IDiesisIssuanceAuctionBinding) DecodeBidPricedPerpListingResult(data []byte) error {
+// DecodeBidPerpListingV1Result validates the empty return data of "bidPerpListingV1((bytes32,address,address,bytes32))".
+func (c *IDiesisIssuanceAuctionBinding) DecodeBidPerpListingV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))")
+		return fmt.Errorf("unexpected return data for %s", "bidPerpListingV1((bytes32,address,address,bytes32))")
 	}
 	return nil
 }
 
-// BidPricedPerpListing submits "bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))"; opts supplies signer, gas, and optional value.
-func (c *IDiesisIssuanceAuctionBinding) BidPricedPerpListing(opts *bind.TransactOpts, params IDiesisIssuanceAuctionBidPricedPerpListingParams) (*types.Transaction, error) {
+// BidPerpListingV1 submits "bidPerpListingV1((bytes32,address,address,bytes32))"; opts supplies signer, gas, and optional value.
+func (c *IDiesisIssuanceAuctionBinding) BidPerpListingV1(opts *bind.TransactOpts, params IDiesisIssuanceAuctionBidPerpListingV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisIssuanceAuctionBinding has no backend")
 	}
@@ -240,72 +210,37 @@ func (c *IDiesisIssuanceAuctionBinding) BidPricedPerpListing(opts *bind.Transact
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))")
+		return nil, fmt.Errorf("%s is not payable", "bidPerpListingV1((bytes32,address,address,bytes32))")
 	}
-	method, err := c.method("bidPricedPerpListing((bytes32,address,address,bytes32,uint8,uint64))")
+	method, err := c.method("bidPerpListingV1((bytes32,address,address,bytes32))")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.Registration)
 }
 
-// EncodeBidUnpricedPerpListing encodes calldata for "bidUnpricedPerpListing((bytes32,address,address,bytes32))".
-func (c *IDiesisIssuanceAuctionBinding) EncodeBidUnpricedPerpListing(params IDiesisIssuanceAuctionBidUnpricedPerpListingParams) ([]byte, error) {
-	method, err := c.method("bidUnpricedPerpListing((bytes32,address,address,bytes32))")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.Registration)
-}
-
-// DecodeBidUnpricedPerpListingResult validates the empty return data of "bidUnpricedPerpListing((bytes32,address,address,bytes32))".
-func (c *IDiesisIssuanceAuctionBinding) DecodeBidUnpricedPerpListingResult(data []byte) error {
-	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "bidUnpricedPerpListing((bytes32,address,address,bytes32))")
-	}
-	return nil
-}
-
-// BidUnpricedPerpListing submits "bidUnpricedPerpListing((bytes32,address,address,bytes32))"; opts supplies signer, gas, and optional value.
-func (c *IDiesisIssuanceAuctionBinding) BidUnpricedPerpListing(opts *bind.TransactOpts, params IDiesisIssuanceAuctionBidUnpricedPerpListingParams) (*types.Transaction, error) {
-	if c.bound == nil {
-		return nil, fmt.Errorf("IDiesisIssuanceAuctionBinding has no backend")
-	}
-	if opts == nil {
-		return nil, fmt.Errorf("transaction options are required")
-	}
-	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "bidUnpricedPerpListing((bytes32,address,address,bytes32))")
-	}
-	method, err := c.method("bidUnpricedPerpListing((bytes32,address,address,bytes32))")
-	if err != nil {
-		return nil, err
-	}
-	return c.bound.Transact(opts, method.Name, params.Registration)
-}
-
-// EncodeCurrentPerpListingPrice encodes calldata for "currentPerpListingPrice()".
-func (c *IDiesisIssuanceAuctionBinding) EncodeCurrentPerpListingPrice() ([]byte, error) {
-	method, err := c.method("currentPerpListingPrice()")
+// EncodeCurrentPerpListingPriceV1 encodes calldata for "currentPerpListingPriceV1()".
+func (c *IDiesisIssuanceAuctionBinding) EncodeCurrentPerpListingPriceV1() ([]byte, error) {
+	method, err := c.method("currentPerpListingPriceV1()")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name)
 }
 
-// IDiesisIssuanceAuctionCurrentPerpListingPriceResult holds the outputs of "currentPerpListingPrice()".
-type IDiesisIssuanceAuctionCurrentPerpListingPriceResult struct {
+// IDiesisIssuanceAuctionCurrentPerpListingPriceV1Result holds the outputs of "currentPerpListingPriceV1()".
+type IDiesisIssuanceAuctionCurrentPerpListingPriceV1Result struct {
 	Uint256 *big.Int
 }
 
-// DecodeCurrentPerpListingPriceResult decodes the return data of "currentPerpListingPrice()".
-func (c *IDiesisIssuanceAuctionBinding) DecodeCurrentPerpListingPriceResult(data []byte) (out IDiesisIssuanceAuctionCurrentPerpListingPriceResult, err error) {
+// DecodeCurrentPerpListingPriceV1Result decodes the return data of "currentPerpListingPriceV1()".
+func (c *IDiesisIssuanceAuctionBinding) DecodeCurrentPerpListingPriceV1Result(data []byte) (out IDiesisIssuanceAuctionCurrentPerpListingPriceV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("currentPerpListingPrice()")
+	method, err := c.method("currentPerpListingPriceV1()")
 	if err != nil {
 		return out, err
 	}
@@ -320,13 +255,13 @@ func (c *IDiesisIssuanceAuctionBinding) DecodeCurrentPerpListingPriceResult(data
 	return out, nil
 }
 
-// CurrentPerpListingPrice calls "currentPerpListingPrice()" on the bound backend.
-func (c *IDiesisIssuanceAuctionBinding) CurrentPerpListingPrice(opts *bind.CallOpts) (IDiesisIssuanceAuctionCurrentPerpListingPriceResult, error) {
-	var zero IDiesisIssuanceAuctionCurrentPerpListingPriceResult
+// CurrentPerpListingPriceV1 calls "currentPerpListingPriceV1()" on the bound backend.
+func (c *IDiesisIssuanceAuctionBinding) CurrentPerpListingPriceV1(opts *bind.CallOpts) (IDiesisIssuanceAuctionCurrentPerpListingPriceV1Result, error) {
+	var zero IDiesisIssuanceAuctionCurrentPerpListingPriceV1Result
 	if c.bound == nil {
 		return zero, fmt.Errorf("IDiesisIssuanceAuctionBinding has no backend")
 	}
-	input, err := c.EncodeCurrentPerpListingPrice()
+	input, err := c.EncodeCurrentPerpListingPriceV1()
 	if err != nil {
 		return zero, err
 	}
@@ -334,31 +269,31 @@ func (c *IDiesisIssuanceAuctionBinding) CurrentPerpListingPrice(opts *bind.CallO
 	if err != nil {
 		return zero, err
 	}
-	return c.DecodeCurrentPerpListingPriceResult(output)
+	return c.DecodeCurrentPerpListingPriceV1Result(output)
 }
 
-// EncodeGetPerpListingSlot encodes calldata for "getPerpListingSlot()".
-func (c *IDiesisIssuanceAuctionBinding) EncodeGetPerpListingSlot() ([]byte, error) {
-	method, err := c.method("getPerpListingSlot()")
+// EncodeGetPerpListingSlotV1 encodes calldata for "getPerpListingSlotV1()".
+func (c *IDiesisIssuanceAuctionBinding) EncodeGetPerpListingSlotV1() ([]byte, error) {
+	method, err := c.method("getPerpListingSlotV1()")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name)
 }
 
-// IDiesisIssuanceAuctionGetPerpListingSlotResult holds the outputs of "getPerpListingSlot()".
-type IDiesisIssuanceAuctionGetPerpListingSlotResult struct {
-	PerpListingSlot IDiesisIssuanceAuctionPerpListingSlot
+// IDiesisIssuanceAuctionGetPerpListingSlotV1Result holds the outputs of "getPerpListingSlotV1()".
+type IDiesisIssuanceAuctionGetPerpListingSlotV1Result struct {
+	PerpListingSlotV1 IDiesisIssuanceAuctionPerpListingSlotV1
 }
 
-// DecodeGetPerpListingSlotResult decodes the return data of "getPerpListingSlot()".
-func (c *IDiesisIssuanceAuctionBinding) DecodeGetPerpListingSlotResult(data []byte) (out IDiesisIssuanceAuctionGetPerpListingSlotResult, err error) {
+// DecodeGetPerpListingSlotV1Result decodes the return data of "getPerpListingSlotV1()".
+func (c *IDiesisIssuanceAuctionBinding) DecodeGetPerpListingSlotV1Result(data []byte) (out IDiesisIssuanceAuctionGetPerpListingSlotV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("getPerpListingSlot()")
+	method, err := c.method("getPerpListingSlotV1()")
 	if err != nil {
 		return out, err
 	}
@@ -369,17 +304,17 @@ func (c *IDiesisIssuanceAuctionBinding) DecodeGetPerpListingSlotResult(data []by
 	if len(values) != 1 {
 		return out, fmt.Errorf("result value count mismatch")
 	}
-	out.PerpListingSlot = *abi.ConvertType(values[0], new(IDiesisIssuanceAuctionPerpListingSlot)).(*IDiesisIssuanceAuctionPerpListingSlot)
+	out.PerpListingSlotV1 = *abi.ConvertType(values[0], new(IDiesisIssuanceAuctionPerpListingSlotV1)).(*IDiesisIssuanceAuctionPerpListingSlotV1)
 	return out, nil
 }
 
-// GetPerpListingSlot calls "getPerpListingSlot()" on the bound backend.
-func (c *IDiesisIssuanceAuctionBinding) GetPerpListingSlot(opts *bind.CallOpts) (IDiesisIssuanceAuctionGetPerpListingSlotResult, error) {
-	var zero IDiesisIssuanceAuctionGetPerpListingSlotResult
+// GetPerpListingSlotV1 calls "getPerpListingSlotV1()" on the bound backend.
+func (c *IDiesisIssuanceAuctionBinding) GetPerpListingSlotV1(opts *bind.CallOpts) (IDiesisIssuanceAuctionGetPerpListingSlotV1Result, error) {
+	var zero IDiesisIssuanceAuctionGetPerpListingSlotV1Result
 	if c.bound == nil {
 		return zero, fmt.Errorf("IDiesisIssuanceAuctionBinding has no backend")
 	}
-	input, err := c.EncodeGetPerpListingSlot()
+	input, err := c.EncodeGetPerpListingSlotV1()
 	if err != nil {
 		return zero, err
 	}
@@ -387,83 +322,28 @@ func (c *IDiesisIssuanceAuctionBinding) GetPerpListingSlot(opts *bind.CallOpts) 
 	if err != nil {
 		return zero, err
 	}
-	return c.DecodeGetPerpListingSlotResult(output)
+	return c.DecodeGetPerpListingSlotV1Result(output)
 }
 
-// EncodeGetPerpRegistrationPricing encodes calldata for "getPerpRegistrationPricing(bytes32)".
-func (c *IDiesisIssuanceAuctionBinding) EncodeGetPerpRegistrationPricing(params IDiesisIssuanceAuctionGetPerpRegistrationPricingParams) ([]byte, error) {
-	method, err := c.method("getPerpRegistrationPricing(bytes32)")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.MarketId)
-}
-
-// IDiesisIssuanceAuctionGetPerpRegistrationPricingResult holds the outputs of "getPerpRegistrationPricing(bytes32)".
-type IDiesisIssuanceAuctionGetPerpRegistrationPricingResult struct {
-	PricingVersion   uint8
-	PriceDenominator uint64
-}
-
-// DecodeGetPerpRegistrationPricingResult decodes the return data of "getPerpRegistrationPricing(bytes32)".
-func (c *IDiesisIssuanceAuctionBinding) DecodeGetPerpRegistrationPricingResult(data []byte) (out IDiesisIssuanceAuctionGetPerpRegistrationPricingResult, err error) {
-	defer func() {
-		if failure := recover(); failure != nil {
-			err = fmt.Errorf("invalid ABI result: %v", failure)
-		}
-	}()
-	method, err := c.method("getPerpRegistrationPricing(bytes32)")
-	if err != nil {
-		return out, err
-	}
-	values, err := method.Outputs.Unpack(data)
-	if err != nil {
-		return out, err
-	}
-	if len(values) != 2 {
-		return out, fmt.Errorf("result value count mismatch")
-	}
-	out.PricingVersion = *abi.ConvertType(values[0], new(uint8)).(*uint8)
-	out.PriceDenominator = *abi.ConvertType(values[1], new(uint64)).(*uint64)
-	return out, nil
-}
-
-// GetPerpRegistrationPricing calls "getPerpRegistrationPricing(bytes32)" on the bound backend.
-func (c *IDiesisIssuanceAuctionBinding) GetPerpRegistrationPricing(opts *bind.CallOpts, params IDiesisIssuanceAuctionGetPerpRegistrationPricingParams) (IDiesisIssuanceAuctionGetPerpRegistrationPricingResult, error) {
-	var zero IDiesisIssuanceAuctionGetPerpRegistrationPricingResult
-	if c.bound == nil {
-		return zero, fmt.Errorf("IDiesisIssuanceAuctionBinding has no backend")
-	}
-	input, err := c.EncodeGetPerpRegistrationPricing(params)
-	if err != nil {
-		return zero, err
-	}
-	output, err := c.bound.CallRaw(opts, input)
-	if err != nil {
-		return zero, err
-	}
-	return c.DecodeGetPerpRegistrationPricingResult(output)
-}
-
-// EncodeSettlePerpListing encodes calldata for "settlePerpListing()".
-func (c *IDiesisIssuanceAuctionBinding) EncodeSettlePerpListing() ([]byte, error) {
-	method, err := c.method("settlePerpListing()")
+// EncodeSettlePerpListingV1 encodes calldata for "settlePerpListingV1()".
+func (c *IDiesisIssuanceAuctionBinding) EncodeSettlePerpListingV1() ([]byte, error) {
+	method, err := c.method("settlePerpListingV1()")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name)
 }
 
-// DecodeSettlePerpListingResult validates the empty return data of "settlePerpListing()".
-func (c *IDiesisIssuanceAuctionBinding) DecodeSettlePerpListingResult(data []byte) error {
+// DecodeSettlePerpListingV1Result validates the empty return data of "settlePerpListingV1()".
+func (c *IDiesisIssuanceAuctionBinding) DecodeSettlePerpListingV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "settlePerpListing()")
+		return fmt.Errorf("unexpected return data for %s", "settlePerpListingV1()")
 	}
 	return nil
 }
 
-// SettlePerpListing submits "settlePerpListing()"; opts supplies signer, gas, and optional value.
-func (c *IDiesisIssuanceAuctionBinding) SettlePerpListing(opts *bind.TransactOpts) (*types.Transaction, error) {
+// SettlePerpListingV1 submits "settlePerpListingV1()"; opts supplies signer, gas, and optional value.
+func (c *IDiesisIssuanceAuctionBinding) SettlePerpListingV1(opts *bind.TransactOpts) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisIssuanceAuctionBinding has no backend")
 	}
@@ -471,9 +351,9 @@ func (c *IDiesisIssuanceAuctionBinding) SettlePerpListing(opts *bind.TransactOpt
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "settlePerpListing()")
+		return nil, fmt.Errorf("%s is not payable", "settlePerpListingV1()")
 	}
-	method, err := c.method("settlePerpListing()")
+	method, err := c.method("settlePerpListingV1()")
 	if err != nil {
 		return nil, err
 	}
@@ -796,19 +676,19 @@ func (c *IDiesisIssuanceAuctionBinding) DecodeAuctionNotSettledError(raw []byte)
 	return out, nil
 }
 
-// DecodeInvalidUnpricedPerpRegistrationError decodes a "InvalidUnpricedPerpRegistration()" revert payload, including its selector.
-func (c *IDiesisIssuanceAuctionBinding) DecodeInvalidUnpricedPerpRegistrationError(raw []byte) (out IDiesisIssuanceAuctionInvalidUnpricedPerpRegistrationError, err error) {
+// DecodeInvalidPerpRegistrationV1Error decodes a "InvalidPerpRegistrationV1()" revert payload, including its selector.
+func (c *IDiesisIssuanceAuctionBinding) DecodeInvalidPerpRegistrationV1Error(raw []byte) (out IDiesisIssuanceAuctionInvalidPerpRegistrationV1Error, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI error: %v", failure)
 		}
 	}()
-	definition, err := c.customError("InvalidUnpricedPerpRegistration()")
+	definition, err := c.customError("InvalidPerpRegistrationV1()")
 	if err != nil {
 		return out, err
 	}
 	if len(raw) < 4 || !bytes.Equal(raw[:4], definition.ID[:4]) {
-		return out, fmt.Errorf("error selector mismatch for %s", "InvalidUnpricedPerpRegistration()")
+		return out, fmt.Errorf("error selector mismatch for %s", "InvalidPerpRegistrationV1()")
 	}
 	values, err := definition.Inputs.Unpack(raw[4:])
 	if err != nil {
@@ -876,8 +756,8 @@ func (c *IDiesisIssuanceAuctionBinding) DecodeError(raw []byte) (any, error) {
 	if definition, err := c.customError("AuctionNotSettled()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
 		return c.DecodeAuctionNotSettledError(raw)
 	}
-	if definition, err := c.customError("InvalidUnpricedPerpRegistration()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
-		return c.DecodeInvalidUnpricedPerpRegistrationError(raw)
+	if definition, err := c.customError("InvalidPerpRegistrationV1()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
+		return c.DecodeInvalidPerpRegistrationV1Error(raw)
 	}
 	if definition, err := c.customError("IssuanceAuctionCallFailed()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
 		return c.DecodeIssuanceAuctionCallFailedError(raw)

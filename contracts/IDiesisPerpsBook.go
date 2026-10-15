@@ -17,30 +17,27 @@ import (
 )
 
 // IDiesisPerpsBookABI is the JSON ABI of the IDiesisPerpsBook contract.
-const IDiesisPerpsBookABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"int256","name":"marginDelta","type":"int256"}],"name":"adjustIsolatedMargin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"policyHash","type":"bytes32"}],"name":"advancePricedPerpRuntime","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"price","type":"uint256"},{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"amendPerpOrder","outputs":[{"internalType":"bytes32","name":"replacementOrderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"int256","name":"fundingRateBps","type":"int256"}],"name":"applyPerpFunding","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"cancelPerpOrder","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executePerpTrade","outputs":[{"internalType":"bytes32","name":"clearingTransactionId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"expirePerpOrder","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"epoch","type":"uint64"},{"internalType":"bytes32","name":"snapshotHash","type":"bytes32"}],"name":"finalizePerpFeeEpoch","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"trader","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getIsolatedMargin","outputs":[{"internalType":"uint256","name":"isolatedMargin","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"trader","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getPosition","outputs":[{"components":[{"internalType":"bytes32","name":"header","type":"bytes32"},{"internalType":"uint256","name":"size","type":"uint256"},{"internalType":"uint256","name":"entryPrice","type":"uint256"}],"internalType":"struct IDiesisPerpsBook.PackedPosition","name":"position","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedWrapper","type":"bytes"}],"name":"submitBoundSessionActions","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedActions","type":"bytes"}],"name":"submitExchangeActions","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint8","name":"orderType","type":"uint8"},{"internalType":"uint256","name":"price","type":"uint256"},{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint8","name":"flags","type":"uint8"},{"internalType":"uint8","name":"marginType","type":"uint8"},{"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"submitPerpOrder","outputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedEnvelope","type":"bytes"}],"name":"submitSponsoredPerpActions","outputs":[{"internalType":"bytes32","name":"batchId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"markPrice","type":"uint256"}],"name":"updatePerpMark","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"indexPrice","type":"uint256"},{"internalType":"uint256","name":"markPrice","type":"uint256"},{"internalType":"uint64","name":"observedAt","type":"uint64"},{"internalType":"uint64","name":"oracleRound","type":"uint64"},{"internalType":"bytes32","name":"sourceSetHash","type":"bytes32"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"name":"updatePerpOracle","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"payload","type":"bytes"}],"name":"updatePricedOracle","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"bytes32","name":"resultId","type":"bytes32"}],"name":"ExchangeActionAccepted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"uint16","name":"reasonCode","type":"uint16"},{"indexed":false,"internalType":"bytes32","name":"context","type":"bytes32"}],"name":"ExchangeActionRejected","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"mutation","type":"uint8"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"remainingLots","type":"uint64"}],"name":"ExchangeL3Mutation","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"int256","name":"fundingRate","type":"int256"},{"indexed":false,"internalType":"uint64","name":"timestamp","type":"uint64"}],"name":"FundingApplied","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"int256","name":"marginDelta","type":"int256"},{"indexed":false,"internalType":"uint256","name":"newIsolatedMargin","type":"uint256"}],"name":"IsolatedMarginAdjusted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"timestamp","type":"uint256"}],"name":"MarkPriceUpdated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"}],"name":"OrderCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"fillQty","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fillPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"remainingAmount","type":"uint256"},{"indexed":false,"internalType":"bool","name":"complete","type":"bool"}],"name":"OrderFilled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint8","name":"flags","type":"uint8"}],"name":"OrderPlaced","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"int256","name":"realizedPnl","type":"int256"}],"name":"PositionClosed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"int256","name":"collateralDelta","type":"int256"},{"indexed":false,"internalType":"uint256","name":"newClaim","type":"uint256"}],"name":"PositionCollateralAdjusted","type":"event"}]`
+const IDiesisPerpsBookABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"int256","name":"marginDelta","type":"int256"}],"name":"adjustIsolatedMargin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"price","type":"uint256"},{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"amendPerpOrderV1","outputs":[{"internalType":"bytes32","name":"replacementOrderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"int256","name":"fundingRateBps","type":"int256"}],"name":"applyPerpFundingV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"cancelPerpOrderV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executePerpTradeV1","outputs":[{"internalType":"bytes32","name":"clearingTransactionId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"expirePerpOrderV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"epoch","type":"uint64"},{"internalType":"bytes32","name":"snapshotHash","type":"bytes32"}],"name":"finalizePerpFeeEpochV2","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"trader","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getIsolatedMargin","outputs":[{"internalType":"uint256","name":"isolatedMargin","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"trader","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getPosition","outputs":[{"components":[{"internalType":"bytes32","name":"header","type":"bytes32"},{"internalType":"uint256","name":"size","type":"uint256"},{"internalType":"uint256","name":"entryPrice","type":"uint256"}],"internalType":"struct IDiesisPerpsBook.PackedPosition","name":"position","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedActions","type":"bytes"}],"name":"submitExchangeActionsV2","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint8","name":"orderType","type":"uint8"},{"internalType":"uint256","name":"price","type":"uint256"},{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint8","name":"flags","type":"uint8"},{"internalType":"uint8","name":"marginType","type":"uint8"},{"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"submitPerpOrderV1","outputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedEnvelope","type":"bytes"}],"name":"submitSignedPerpActionsV2","outputs":[{"internalType":"bytes32","name":"batchId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"markPrice","type":"uint256"}],"name":"updatePerpMarkV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"indexPrice","type":"uint256"},{"internalType":"uint256","name":"markPrice","type":"uint256"},{"internalType":"uint64","name":"observedAt","type":"uint64"},{"internalType":"uint64","name":"oracleRound","type":"uint64"},{"internalType":"bytes32","name":"sourceSetHash","type":"bytes32"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"name":"updatePerpOracleV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"bytes32","name":"resultId","type":"bytes32"}],"name":"ExchangeActionAcceptedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"uint16","name":"reasonCode","type":"uint16"},{"indexed":false,"internalType":"bytes32","name":"context","type":"bytes32"}],"name":"ExchangeActionRejectedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"mutation","type":"uint8"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"remainingLots","type":"uint64"}],"name":"ExchangeL3MutationV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"int256","name":"fundingRate","type":"int256"},{"indexed":false,"internalType":"uint64","name":"timestamp","type":"uint64"}],"name":"FundingApplied","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"int256","name":"marginDelta","type":"int256"},{"indexed":false,"internalType":"uint256","name":"newIsolatedMargin","type":"uint256"}],"name":"IsolatedMarginAdjusted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"timestamp","type":"uint256"}],"name":"MarkPriceUpdated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"}],"name":"OrderCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"fillQty","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fillPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"remainingAmount","type":"uint256"},{"indexed":false,"internalType":"bool","name":"complete","type":"bool"}],"name":"OrderFilled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint8","name":"flags","type":"uint8"}],"name":"OrderPlaced","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"int256","name":"realizedPnl","type":"int256"}],"name":"PositionClosed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"int256","name":"collateralDelta","type":"int256"},{"indexed":false,"internalType":"uint256","name":"newClaim","type":"uint256"}],"name":"PositionCollateralAdjusted","type":"event"}]`
 
 // Canonical signatures of the IDiesisPerpsBook contract's functions, events, and errors.
 const (
 	IDiesisPerpsBookAdjustIsolatedMarginSignature            = "adjustIsolatedMargin(bytes32,int256)"
-	IDiesisPerpsBookAdvancePricedPerpRuntimeSignature        = "advancePricedPerpRuntime(bytes32)"
-	IDiesisPerpsBookAmendPerpOrderSignature                  = "amendPerpOrder(bytes32,uint256,uint256,uint64)"
-	IDiesisPerpsBookApplyPerpFundingSignature                = "applyPerpFunding(bytes32,int256)"
-	IDiesisPerpsBookCancelPerpOrderSignature                 = "cancelPerpOrder(bytes32)"
-	IDiesisPerpsBookExecutePerpTradeSignature                = "executePerpTrade(bytes32,bytes32,uint256,uint256)"
-	IDiesisPerpsBookExpirePerpOrderSignature                 = "expirePerpOrder(bytes32)"
-	IDiesisPerpsBookFinalizePerpFeeEpochSignature            = "finalizePerpFeeEpoch(bytes32,uint64,bytes32)"
+	IDiesisPerpsBookAmendPerpOrderV1Signature                = "amendPerpOrderV1(bytes32,uint256,uint256,uint64)"
+	IDiesisPerpsBookApplyPerpFundingV1Signature              = "applyPerpFundingV1(bytes32,int256)"
+	IDiesisPerpsBookCancelPerpOrderV1Signature               = "cancelPerpOrderV1(bytes32)"
+	IDiesisPerpsBookExecutePerpTradeV1Signature              = "executePerpTradeV1(bytes32,bytes32,uint256,uint256)"
+	IDiesisPerpsBookExpirePerpOrderV1Signature               = "expirePerpOrderV1(bytes32)"
+	IDiesisPerpsBookFinalizePerpFeeEpochV2Signature          = "finalizePerpFeeEpochV2(bytes32,uint64,bytes32)"
 	IDiesisPerpsBookGetIsolatedMarginSignature               = "getIsolatedMargin(address,bytes32)"
 	IDiesisPerpsBookGetPositionSignature                     = "getPosition(address,bytes32)"
-	IDiesisPerpsBookSubmitBoundSessionActionsSignature       = "submitBoundSessionActions(bytes)"
-	IDiesisPerpsBookSubmitExchangeActionsSignature           = "submitExchangeActions(bytes)"
-	IDiesisPerpsBookSubmitPerpOrderSignature                 = "submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)"
-	IDiesisPerpsBookSubmitSponsoredPerpActionsSignature      = "submitSponsoredPerpActions(bytes)"
-	IDiesisPerpsBookUpdatePerpMarkSignature                  = "updatePerpMark(bytes32,uint256)"
-	IDiesisPerpsBookUpdatePerpOracleSignature                = "updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)"
-	IDiesisPerpsBookUpdatePricedOracleSignature              = "updatePricedOracle(bytes)"
-	IDiesisPerpsBookExchangeActionAcceptedEventSignature     = "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)"
-	IDiesisPerpsBookExchangeActionRejectedEventSignature     = "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)"
-	IDiesisPerpsBookExchangeL3MutationEventSignature         = "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)"
+	IDiesisPerpsBookSubmitExchangeActionsV2Signature         = "submitExchangeActionsV2(bytes)"
+	IDiesisPerpsBookSubmitPerpOrderV1Signature               = "submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)"
+	IDiesisPerpsBookSubmitSignedPerpActionsV2Signature       = "submitSignedPerpActionsV2(bytes)"
+	IDiesisPerpsBookUpdatePerpMarkV1Signature                = "updatePerpMarkV1(bytes32,uint256)"
+	IDiesisPerpsBookUpdatePerpOracleV1Signature              = "updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)"
+	IDiesisPerpsBookExchangeActionAcceptedV2EventSignature   = "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)"
+	IDiesisPerpsBookExchangeActionRejectedV2EventSignature   = "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)"
+	IDiesisPerpsBookExchangeL3MutationV2EventSignature       = "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)"
 	IDiesisPerpsBookFundingAppliedEventSignature             = "FundingApplied(bytes32,int256,uint64)"
 	IDiesisPerpsBookIsolatedMarginAdjustedEventSignature     = "IsolatedMarginAdjusted(bytes32,address,int256,uint256)"
 	IDiesisPerpsBookMarkPriceUpdatedEventSignature           = "MarkPriceUpdated(bytes32,uint256,uint256)"
@@ -54,25 +51,22 @@ const (
 // Selectors and event topics of the IDiesisPerpsBook contract.
 var (
 	IDiesisPerpsBookAdjustIsolatedMarginSelector         = [4]byte{0xea, 0x26, 0x30, 0xbc}
-	IDiesisPerpsBookAdvancePricedPerpRuntimeSelector     = [4]byte{0xe1, 0x3d, 0x5c, 0x47}
-	IDiesisPerpsBookAmendPerpOrderSelector               = [4]byte{0xef, 0xa5, 0x8c, 0xa6}
-	IDiesisPerpsBookApplyPerpFundingSelector             = [4]byte{0xdb, 0xb4, 0x69, 0xae}
-	IDiesisPerpsBookCancelPerpOrderSelector              = [4]byte{0xd7, 0xf8, 0x75, 0x90}
-	IDiesisPerpsBookExecutePerpTradeSelector             = [4]byte{0x00, 0x67, 0x53, 0x1e}
-	IDiesisPerpsBookExpirePerpOrderSelector              = [4]byte{0xbd, 0x97, 0x04, 0x8f}
-	IDiesisPerpsBookFinalizePerpFeeEpochSelector         = [4]byte{0x9f, 0x63, 0x73, 0xeb}
+	IDiesisPerpsBookAmendPerpOrderV1Selector             = [4]byte{0xb4, 0xa9, 0x5c, 0x17}
+	IDiesisPerpsBookApplyPerpFundingV1Selector           = [4]byte{0xf0, 0xe8, 0x16, 0x77}
+	IDiesisPerpsBookCancelPerpOrderV1Selector            = [4]byte{0x21, 0xc2, 0x02, 0xd4}
+	IDiesisPerpsBookExecutePerpTradeV1Selector           = [4]byte{0x89, 0x87, 0x72, 0xb8}
+	IDiesisPerpsBookExpirePerpOrderV1Selector            = [4]byte{0xa2, 0xc8, 0x64, 0x02}
+	IDiesisPerpsBookFinalizePerpFeeEpochV2Selector       = [4]byte{0x52, 0x1f, 0x5d, 0x0c}
 	IDiesisPerpsBookGetIsolatedMarginSelector            = [4]byte{0x66, 0x88, 0xcb, 0x68}
 	IDiesisPerpsBookGetPositionSelector                  = [4]byte{0x0f, 0xa8, 0xf5, 0x16}
-	IDiesisPerpsBookSubmitBoundSessionActionsSelector    = [4]byte{0x1c, 0xf0, 0x5d, 0xa9}
-	IDiesisPerpsBookSubmitExchangeActionsSelector        = [4]byte{0xd4, 0x7b, 0x70, 0x4f}
-	IDiesisPerpsBookSubmitPerpOrderSelector              = [4]byte{0x08, 0x18, 0x63, 0x90}
-	IDiesisPerpsBookSubmitSponsoredPerpActionsSelector   = [4]byte{0x22, 0xdb, 0xf5, 0x41}
-	IDiesisPerpsBookUpdatePerpMarkSelector               = [4]byte{0x6e, 0xe8, 0x32, 0xf9}
-	IDiesisPerpsBookUpdatePerpOracleSelector             = [4]byte{0x85, 0x5d, 0xc9, 0x76}
-	IDiesisPerpsBookUpdatePricedOracleSelector           = [4]byte{0x96, 0xfb, 0xe9, 0x71}
-	IDiesisPerpsBookExchangeActionAcceptedEventTopic     = common.HexToHash("0x9fd3566e39f14b3c593967cf13d7e11e65dafed9c4a3bfeab39504f893a72158")
-	IDiesisPerpsBookExchangeActionRejectedEventTopic     = common.HexToHash("0x70937d7f9595dc387b9e50f455a240b0830750a17ec1be4373c143fc5dde1b54")
-	IDiesisPerpsBookExchangeL3MutationEventTopic         = common.HexToHash("0x2a5a4fc8324c7e62213e49aee23883746c4398ed74bd31d2eccc48de31026734")
+	IDiesisPerpsBookSubmitExchangeActionsV2Selector      = [4]byte{0x88, 0x1c, 0x51, 0xde}
+	IDiesisPerpsBookSubmitPerpOrderV1Selector            = [4]byte{0xa6, 0xc4, 0x0b, 0x3c}
+	IDiesisPerpsBookSubmitSignedPerpActionsV2Selector    = [4]byte{0xab, 0xde, 0x9b, 0x72}
+	IDiesisPerpsBookUpdatePerpMarkV1Selector             = [4]byte{0x38, 0xea, 0x0b, 0xe1}
+	IDiesisPerpsBookUpdatePerpOracleV1Selector           = [4]byte{0xeb, 0xf1, 0x8a, 0x92}
+	IDiesisPerpsBookExchangeActionAcceptedV2EventTopic   = common.HexToHash("0x3ca6ab0c0316f6313bc20abbc2dc769133834b25425e93a865b9ef0892d83e2f")
+	IDiesisPerpsBookExchangeActionRejectedV2EventTopic   = common.HexToHash("0x919a92f6cab2e02a0599f1c76ab564597ac54873d064ae7b21c5ba8a8744d958")
+	IDiesisPerpsBookExchangeL3MutationV2EventTopic       = common.HexToHash("0x083d99cea649c1d115fc1f70b8045c9b198634bd9b286cc43a595e2f5328fbdd")
 	IDiesisPerpsBookFundingAppliedEventTopic             = common.HexToHash("0x77be8f3805853edbd2a786b03af898ccb6ae641d5b7d9df0f30e26d596741bba")
 	IDiesisPerpsBookIsolatedMarginAdjustedEventTopic     = common.HexToHash("0x10be51e35af6713839c859c591847daf37c7a32806d215f8c6188f8ede33d223")
 	IDiesisPerpsBookMarkPriceUpdatedEventTopic           = common.HexToHash("0x8341fe911821bad56b9d67dc0c32788cd9fde13628b58f174e4fdc4ce7334a75")
@@ -99,63 +93,55 @@ type IDiesisPerpsBookAdjustIsolatedMarginParams struct {
 	MarginDelta *big.Int
 }
 
-// IDiesisPerpsBookAdvancePricedPerpRuntimeParams holds the arguments of advancePricedPerpRuntime(bytes32).
-//
-// Request the system-owned canonical priced runtime tick.
-// Inactive until qualified runtime activation. Every caller currently reverts. Future execution requires authenticated selected authority and a matching policy hash.
-type IDiesisPerpsBookAdvancePricedPerpRuntimeParams struct {
-	PolicyHash [32]byte
-}
-
-// IDiesisPerpsBookAmendPerpOrderParams holds the arguments of amendPerpOrder(bytes32,uint256,uint256,uint64).
+// IDiesisPerpsBookAmendPerpOrderV1Params holds the arguments of amendPerpOrderV1(bytes32,uint256,uint256,uint64).
 //
 // Atomically cancel and replace an order with new price, amount, expiry, canonical margin reservation, and priority identity.
-type IDiesisPerpsBookAmendPerpOrderParams struct {
+type IDiesisPerpsBookAmendPerpOrderV1Params struct {
 	OrderId [32]byte
 	Price   *big.Int
 	Amount  *big.Int
 	Expiry  uint64
 }
 
-// IDiesisPerpsBookApplyPerpFundingParams holds the arguments of applyPerpFunding(bytes32,int256).
+// IDiesisPerpsBookApplyPerpFundingV1Params holds the arguments of applyPerpFundingV1(bytes32,int256).
 //
 // Advance canonical funding through solvency-frontier segments.
 // System-only and bounded to the protocol funding-rate limit.
-type IDiesisPerpsBookApplyPerpFundingParams struct {
+type IDiesisPerpsBookApplyPerpFundingV1Params struct {
 	MarketId       [32]byte
 	FundingRateBps *big.Int
 }
 
-// IDiesisPerpsBookCancelPerpOrderParams holds the arguments of cancelPerpOrder(bytes32).
+// IDiesisPerpsBookCancelPerpOrderV1Params holds the arguments of cancelPerpOrderV1(bytes32).
 //
 // Cancel an owned V1 order and return all unused canonical margin.
-type IDiesisPerpsBookCancelPerpOrderParams struct {
+type IDiesisPerpsBookCancelPerpOrderV1Params struct {
 	OrderId [32]byte
 }
 
-// IDiesisPerpsBookExecutePerpTradeParams holds the arguments of executePerpTrade(bytes32,bytes32,uint256,uint256).
+// IDiesisPerpsBookExecutePerpTradeV1Params holds the arguments of executePerpTradeV1(bytes32,bytes32,uint256,uint256).
 //
 // Commit one system-owned opposite-side fill through canonical clearing.
 // Reads and validates both stored V1 orders, derives deterministic maker/taker fees and persistent frontier proofs, then commits the PreparedClearingTransactionV1 and both order consumptions under one outer EVM checkpoint. The lower order ID is the canonical maker.
-type IDiesisPerpsBookExecutePerpTradeParams struct {
+type IDiesisPerpsBookExecutePerpTradeV1Params struct {
 	MakerOrderId [32]byte
 	TakerOrderId [32]byte
 	FillPrice    *big.Int
 	FillQty      *big.Int
 }
 
-// IDiesisPerpsBookExpirePerpOrderParams holds the arguments of expirePerpOrder(bytes32).
+// IDiesisPerpsBookExpirePerpOrderV1Params holds the arguments of expirePerpOrderV1(bytes32).
 //
 // Permissionlessly expire a GTD order after its canonical deadline.
-type IDiesisPerpsBookExpirePerpOrderParams struct {
+type IDiesisPerpsBookExpirePerpOrderV1Params struct {
 	OrderId [32]byte
 }
 
-// IDiesisPerpsBookFinalizePerpFeeEpochParams holds the arguments of finalizePerpFeeEpoch(bytes32,uint64,bytes32).
+// IDiesisPerpsBookFinalizePerpFeeEpochV2Params holds the arguments of finalizePerpFeeEpochV2(bytes32,uint64,bytes32).
 //
 // Finalize the exact stored snapshot of one closed fee epoch.
 // Native queue/accounting behavior is introduced by X4b M3. This declaration prevents public ABI drift before that implementation.
-type IDiesisPerpsBookFinalizePerpFeeEpochParams struct {
+type IDiesisPerpsBookFinalizePerpFeeEpochV2Params struct {
 	MarketId     [32]byte
 	Epoch        uint64
 	SnapshotHash [32]byte
@@ -177,27 +163,19 @@ type IDiesisPerpsBookGetPositionParams struct {
 	MarketId [32]byte
 }
 
-// IDiesisPerpsBookSubmitBoundSessionActionsParams holds the arguments of submitBoundSessionActions(bytes).
-//
-// Proposed ordinary-caller bound-session V3 action wrapper.
-// Inactive until a separately accepted resource policy and dispatch revision. DXS3 contains the expected principal and current positive generation, followed by unchanged DXA2 bytes. The result commits the full wrapper. Sponsorship and relayer adapters are unsupported. Counts retain V2 types.
-type IDiesisPerpsBookSubmitBoundSessionActionsParams struct {
-	EncodedWrapper []byte
-}
-
-// IDiesisPerpsBookSubmitExchangeActionsParams holds the arguments of submitExchangeActions(bytes).
+// IDiesisPerpsBookSubmitExchangeActionsV2Params holds the arguments of submitExchangeActionsV2(bytes).
 //
 // Encode the shared bounded V2 action call for future Lane B use.
 // The ABI is frozen for tooling parity, but perpetual V2 execution remains protocol-gated until the Lane B activation revision. `resultHash` commits to the original bytes and every ordered action outcome.
-type IDiesisPerpsBookSubmitExchangeActionsParams struct {
+type IDiesisPerpsBookSubmitExchangeActionsV2Params struct {
 	EncodedActions []byte
 }
 
-// IDiesisPerpsBookSubmitPerpOrderParams holds the arguments of submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64).
+// IDiesisPerpsBookSubmitPerpOrderV1Params holds the arguments of submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64).
 //
 // Submit one versioned perpetual order funded from canonical settlement custody.
 // The call atomically moves initial margin plus the deterministic fee reserve from GlobalUserAvailable to the market's UserMargin ledger. `price` is a nonzero integer tick and price-protected market orders use it as their worst acceptable execution price. `expiry == 0` selects GTC; otherwise expiry is a Unix timestamp in seconds. V1 requires `flags == 0`; reduce-only and advanced time-in-force semantics are reserved for the bounded V2 action surface.
-type IDiesisPerpsBookSubmitPerpOrderParams struct {
+type IDiesisPerpsBookSubmitPerpOrderV1Params struct {
 	MarketId   [32]byte
 	Side       uint8
 	OrderType  uint8
@@ -208,28 +186,28 @@ type IDiesisPerpsBookSubmitPerpOrderParams struct {
 	Expiry     uint64
 }
 
-// IDiesisPerpsBookSubmitSponsoredPerpActionsParams holds the arguments of submitSponsoredPerpActions(bytes).
+// IDiesisPerpsBookSubmitSignedPerpActionsV2Params holds the arguments of submitSignedPerpActionsV2(bytes).
 //
 // Execute a sponsored bounded V2 action batch on behalf of a signer.
-// The relayer is the outer transaction sender and pays fees; the recovered EIP-712 signer of `signedEnvelope` is the trading principal. The precompile verifies the signature, consumes the signer's canonical per-trader nonce-bitmap bit, and executes the exact same canonical action bytes, admission policy, replay protection, clearing journal, and logs as the direct `submitExchangeActions` path. Later tasks implement verification and execution; this freezes the release selector and wire shape.
-type IDiesisPerpsBookSubmitSponsoredPerpActionsParams struct {
+// The relayer is the outer transaction sender and pays fees; the recovered EIP-712 signer of `signedEnvelope` is the trading principal. The precompile verifies the signature, consumes the signer's canonical per-trader nonce-bitmap bit, and executes the exact same canonical action bytes, admission policy, replay protection, clearing journal, and logs as the direct `submitExchangeActionsV2` path. Later tasks implement verification and execution; this freezes the release selector and wire shape.
+type IDiesisPerpsBookSubmitSignedPerpActionsV2Params struct {
 	SignedEnvelope []byte
 }
 
-// IDiesisPerpsBookUpdatePerpMarkParams holds the arguments of updatePerpMark(bytes32,uint256).
+// IDiesisPerpsBookUpdatePerpMarkV1Params holds the arguments of updatePerpMarkV1(bytes32,uint256).
 //
 // Advance the canonical scaled mark through solvency-frontier segments.
 // System-only. If a root is reached, the market enters Protection and persists the original target until liquidation resolves the root.
-type IDiesisPerpsBookUpdatePerpMarkParams struct {
+type IDiesisPerpsBookUpdatePerpMarkV1Params struct {
 	MarketId  [32]byte
 	MarkPrice *big.Int
 }
 
-// IDiesisPerpsBookUpdatePerpOracleParams holds the arguments of updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32).
+// IDiesisPerpsBookUpdatePerpOracleV1Params holds the arguments of updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32).
 //
 // Persist one validator-attested oracle round for a market.
 // System-only. Accepts strictly increasing rounds and observed-at timestamps, an active `sourceSetHash`, and a canonical `evidenceHash` commitment. The call atomically writes the canonical index/mark, round, observed-at, source-set/evidence commitments, and derived circuit-breaker/recovery state; there is no operator path that bypasses freshness or evidence. Later tasks implement the transition; this freezes the release selector and argument layout.
-type IDiesisPerpsBookUpdatePerpOracleParams struct {
+type IDiesisPerpsBookUpdatePerpOracleV1Params struct {
 	MarketId      [32]byte
 	IndexPrice    *big.Int
 	MarkPrice     *big.Int
@@ -239,16 +217,8 @@ type IDiesisPerpsBookUpdatePerpOracleParams struct {
 	EvidenceHash  [32]byte
 }
 
-// IDiesisPerpsBookUpdatePricedOracleParams holds the arguments of updatePricedOracle(bytes).
-//
-// Persist one descriptor-authorized priced oracle observation.
-// System-only, caller address zero. payload is exactly one canonical DOR2 observation: a 128-byte V2 context/round header followed by a 144-byte observation. The native runtime verifies chain, genesis, exact parent number/hash, immutable descriptor/source commitments, tick alignment and canonical observation freshness before writes. Canonical oracle prices use p; the clearing mirror uses p*PRICE_SCALE. This distinct selector returns no data and leaves V1 encoding intact.
-type IDiesisPerpsBookUpdatePricedOracleParams struct {
-	Payload []byte
-}
-
-// IDiesisPerpsBookExchangeActionAcceptedEvent holds the fields of the ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32) event.
-type IDiesisPerpsBookExchangeActionAcceptedEvent struct {
+// IDiesisPerpsBookExchangeActionAcceptedV2Event holds the fields of the ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32) event.
+type IDiesisPerpsBookExchangeActionAcceptedV2Event struct {
 	ClientActionId [16]byte
 	ActionIndex    uint16
 	ActionTag      uint8
@@ -257,8 +227,8 @@ type IDiesisPerpsBookExchangeActionAcceptedEvent struct {
 	ResultId       [32]byte
 }
 
-// IDiesisPerpsBookExchangeActionRejectedEvent holds the fields of the ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32) event.
-type IDiesisPerpsBookExchangeActionRejectedEvent struct {
+// IDiesisPerpsBookExchangeActionRejectedV2Event holds the fields of the ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32) event.
+type IDiesisPerpsBookExchangeActionRejectedV2Event struct {
 	ClientActionId [16]byte
 	ActionIndex    uint16
 	ActionTag      uint8
@@ -268,8 +238,8 @@ type IDiesisPerpsBookExchangeActionRejectedEvent struct {
 	Context        [32]byte
 }
 
-// IDiesisPerpsBookExchangeL3MutationEvent holds the fields of the ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64) event.
-type IDiesisPerpsBookExchangeL3MutationEvent struct {
+// IDiesisPerpsBookExchangeL3MutationV2Event holds the fields of the ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64) event.
+type IDiesisPerpsBookExchangeL3MutationV2Event struct {
 	MarketId      [32]byte
 	OrderId       [32]byte
 	Trader        common.Address
@@ -463,63 +433,28 @@ func (c *IDiesisPerpsBookBinding) AdjustIsolatedMargin(opts *bind.TransactOpts, 
 	return c.bound.Transact(opts, method.Name, params.MarketId, params.MarginDelta)
 }
 
-// EncodeAdvancePricedPerpRuntime encodes calldata for "advancePricedPerpRuntime(bytes32)".
-func (c *IDiesisPerpsBookBinding) EncodeAdvancePricedPerpRuntime(params IDiesisPerpsBookAdvancePricedPerpRuntimeParams) ([]byte, error) {
-	method, err := c.method("advancePricedPerpRuntime(bytes32)")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.PolicyHash)
-}
-
-// DecodeAdvancePricedPerpRuntimeResult validates the empty return data of "advancePricedPerpRuntime(bytes32)".
-func (c *IDiesisPerpsBookBinding) DecodeAdvancePricedPerpRuntimeResult(data []byte) error {
-	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "advancePricedPerpRuntime(bytes32)")
-	}
-	return nil
-}
-
-// AdvancePricedPerpRuntime submits "advancePricedPerpRuntime(bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) AdvancePricedPerpRuntime(opts *bind.TransactOpts, params IDiesisPerpsBookAdvancePricedPerpRuntimeParams) (*types.Transaction, error) {
-	if c.bound == nil {
-		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
-	}
-	if opts == nil {
-		return nil, fmt.Errorf("transaction options are required")
-	}
-	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "advancePricedPerpRuntime(bytes32)")
-	}
-	method, err := c.method("advancePricedPerpRuntime(bytes32)")
-	if err != nil {
-		return nil, err
-	}
-	return c.bound.Transact(opts, method.Name, params.PolicyHash)
-}
-
-// EncodeAmendPerpOrder encodes calldata for "amendPerpOrder(bytes32,uint256,uint256,uint64)".
-func (c *IDiesisPerpsBookBinding) EncodeAmendPerpOrder(params IDiesisPerpsBookAmendPerpOrderParams) ([]byte, error) {
-	method, err := c.method("amendPerpOrder(bytes32,uint256,uint256,uint64)")
+// EncodeAmendPerpOrderV1 encodes calldata for "amendPerpOrderV1(bytes32,uint256,uint256,uint64)".
+func (c *IDiesisPerpsBookBinding) EncodeAmendPerpOrderV1(params IDiesisPerpsBookAmendPerpOrderV1Params) ([]byte, error) {
+	method, err := c.method("amendPerpOrderV1(bytes32,uint256,uint256,uint64)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.OrderId, params.Price, params.Amount, params.Expiry)
 }
 
-// IDiesisPerpsBookAmendPerpOrderResult holds the outputs of "amendPerpOrder(bytes32,uint256,uint256,uint64)".
-type IDiesisPerpsBookAmendPerpOrderResult struct {
+// IDiesisPerpsBookAmendPerpOrderV1Result holds the outputs of "amendPerpOrderV1(bytes32,uint256,uint256,uint64)".
+type IDiesisPerpsBookAmendPerpOrderV1Result struct {
 	ReplacementOrderId [32]byte
 }
 
-// DecodeAmendPerpOrderResult decodes the return data of "amendPerpOrder(bytes32,uint256,uint256,uint64)".
-func (c *IDiesisPerpsBookBinding) DecodeAmendPerpOrderResult(data []byte) (out IDiesisPerpsBookAmendPerpOrderResult, err error) {
+// DecodeAmendPerpOrderV1Result decodes the return data of "amendPerpOrderV1(bytes32,uint256,uint256,uint64)".
+func (c *IDiesisPerpsBookBinding) DecodeAmendPerpOrderV1Result(data []byte) (out IDiesisPerpsBookAmendPerpOrderV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("amendPerpOrder(bytes32,uint256,uint256,uint64)")
+	method, err := c.method("amendPerpOrderV1(bytes32,uint256,uint256,uint64)")
 	if err != nil {
 		return out, err
 	}
@@ -534,8 +469,8 @@ func (c *IDiesisPerpsBookBinding) DecodeAmendPerpOrderResult(data []byte) (out I
 	return out, nil
 }
 
-// AmendPerpOrder submits "amendPerpOrder(bytes32,uint256,uint256,uint64)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) AmendPerpOrder(opts *bind.TransactOpts, params IDiesisPerpsBookAmendPerpOrderParams) (*types.Transaction, error) {
+// AmendPerpOrderV1 submits "amendPerpOrderV1(bytes32,uint256,uint256,uint64)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) AmendPerpOrderV1(opts *bind.TransactOpts, params IDiesisPerpsBookAmendPerpOrderV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -543,34 +478,34 @@ func (c *IDiesisPerpsBookBinding) AmendPerpOrder(opts *bind.TransactOpts, params
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "amendPerpOrder(bytes32,uint256,uint256,uint64)")
+		return nil, fmt.Errorf("%s is not payable", "amendPerpOrderV1(bytes32,uint256,uint256,uint64)")
 	}
-	method, err := c.method("amendPerpOrder(bytes32,uint256,uint256,uint64)")
+	method, err := c.method("amendPerpOrderV1(bytes32,uint256,uint256,uint64)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.OrderId, params.Price, params.Amount, params.Expiry)
 }
 
-// EncodeApplyPerpFunding encodes calldata for "applyPerpFunding(bytes32,int256)".
-func (c *IDiesisPerpsBookBinding) EncodeApplyPerpFunding(params IDiesisPerpsBookApplyPerpFundingParams) ([]byte, error) {
-	method, err := c.method("applyPerpFunding(bytes32,int256)")
+// EncodeApplyPerpFundingV1 encodes calldata for "applyPerpFundingV1(bytes32,int256)".
+func (c *IDiesisPerpsBookBinding) EncodeApplyPerpFundingV1(params IDiesisPerpsBookApplyPerpFundingV1Params) ([]byte, error) {
+	method, err := c.method("applyPerpFundingV1(bytes32,int256)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.FundingRateBps)
 }
 
-// DecodeApplyPerpFundingResult validates the empty return data of "applyPerpFunding(bytes32,int256)".
-func (c *IDiesisPerpsBookBinding) DecodeApplyPerpFundingResult(data []byte) error {
+// DecodeApplyPerpFundingV1Result validates the empty return data of "applyPerpFundingV1(bytes32,int256)".
+func (c *IDiesisPerpsBookBinding) DecodeApplyPerpFundingV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "applyPerpFunding(bytes32,int256)")
+		return fmt.Errorf("unexpected return data for %s", "applyPerpFundingV1(bytes32,int256)")
 	}
 	return nil
 }
 
-// ApplyPerpFunding submits "applyPerpFunding(bytes32,int256)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) ApplyPerpFunding(opts *bind.TransactOpts, params IDiesisPerpsBookApplyPerpFundingParams) (*types.Transaction, error) {
+// ApplyPerpFundingV1 submits "applyPerpFundingV1(bytes32,int256)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) ApplyPerpFundingV1(opts *bind.TransactOpts, params IDiesisPerpsBookApplyPerpFundingV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -578,34 +513,34 @@ func (c *IDiesisPerpsBookBinding) ApplyPerpFunding(opts *bind.TransactOpts, para
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "applyPerpFunding(bytes32,int256)")
+		return nil, fmt.Errorf("%s is not payable", "applyPerpFundingV1(bytes32,int256)")
 	}
-	method, err := c.method("applyPerpFunding(bytes32,int256)")
+	method, err := c.method("applyPerpFundingV1(bytes32,int256)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.MarketId, params.FundingRateBps)
 }
 
-// EncodeCancelPerpOrder encodes calldata for "cancelPerpOrder(bytes32)".
-func (c *IDiesisPerpsBookBinding) EncodeCancelPerpOrder(params IDiesisPerpsBookCancelPerpOrderParams) ([]byte, error) {
-	method, err := c.method("cancelPerpOrder(bytes32)")
+// EncodeCancelPerpOrderV1 encodes calldata for "cancelPerpOrderV1(bytes32)".
+func (c *IDiesisPerpsBookBinding) EncodeCancelPerpOrderV1(params IDiesisPerpsBookCancelPerpOrderV1Params) ([]byte, error) {
+	method, err := c.method("cancelPerpOrderV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.OrderId)
 }
 
-// DecodeCancelPerpOrderResult validates the empty return data of "cancelPerpOrder(bytes32)".
-func (c *IDiesisPerpsBookBinding) DecodeCancelPerpOrderResult(data []byte) error {
+// DecodeCancelPerpOrderV1Result validates the empty return data of "cancelPerpOrderV1(bytes32)".
+func (c *IDiesisPerpsBookBinding) DecodeCancelPerpOrderV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "cancelPerpOrder(bytes32)")
+		return fmt.Errorf("unexpected return data for %s", "cancelPerpOrderV1(bytes32)")
 	}
 	return nil
 }
 
-// CancelPerpOrder submits "cancelPerpOrder(bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) CancelPerpOrder(opts *bind.TransactOpts, params IDiesisPerpsBookCancelPerpOrderParams) (*types.Transaction, error) {
+// CancelPerpOrderV1 submits "cancelPerpOrderV1(bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) CancelPerpOrderV1(opts *bind.TransactOpts, params IDiesisPerpsBookCancelPerpOrderV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -613,37 +548,37 @@ func (c *IDiesisPerpsBookBinding) CancelPerpOrder(opts *bind.TransactOpts, param
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "cancelPerpOrder(bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "cancelPerpOrderV1(bytes32)")
 	}
-	method, err := c.method("cancelPerpOrder(bytes32)")
+	method, err := c.method("cancelPerpOrderV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.OrderId)
 }
 
-// EncodeExecutePerpTrade encodes calldata for "executePerpTrade(bytes32,bytes32,uint256,uint256)".
-func (c *IDiesisPerpsBookBinding) EncodeExecutePerpTrade(params IDiesisPerpsBookExecutePerpTradeParams) ([]byte, error) {
-	method, err := c.method("executePerpTrade(bytes32,bytes32,uint256,uint256)")
+// EncodeExecutePerpTradeV1 encodes calldata for "executePerpTradeV1(bytes32,bytes32,uint256,uint256)".
+func (c *IDiesisPerpsBookBinding) EncodeExecutePerpTradeV1(params IDiesisPerpsBookExecutePerpTradeV1Params) ([]byte, error) {
+	method, err := c.method("executePerpTradeV1(bytes32,bytes32,uint256,uint256)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MakerOrderId, params.TakerOrderId, params.FillPrice, params.FillQty)
 }
 
-// IDiesisPerpsBookExecutePerpTradeResult holds the outputs of "executePerpTrade(bytes32,bytes32,uint256,uint256)".
-type IDiesisPerpsBookExecutePerpTradeResult struct {
+// IDiesisPerpsBookExecutePerpTradeV1Result holds the outputs of "executePerpTradeV1(bytes32,bytes32,uint256,uint256)".
+type IDiesisPerpsBookExecutePerpTradeV1Result struct {
 	ClearingTransactionId [32]byte
 }
 
-// DecodeExecutePerpTradeResult decodes the return data of "executePerpTrade(bytes32,bytes32,uint256,uint256)".
-func (c *IDiesisPerpsBookBinding) DecodeExecutePerpTradeResult(data []byte) (out IDiesisPerpsBookExecutePerpTradeResult, err error) {
+// DecodeExecutePerpTradeV1Result decodes the return data of "executePerpTradeV1(bytes32,bytes32,uint256,uint256)".
+func (c *IDiesisPerpsBookBinding) DecodeExecutePerpTradeV1Result(data []byte) (out IDiesisPerpsBookExecutePerpTradeV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("executePerpTrade(bytes32,bytes32,uint256,uint256)")
+	method, err := c.method("executePerpTradeV1(bytes32,bytes32,uint256,uint256)")
 	if err != nil {
 		return out, err
 	}
@@ -658,8 +593,8 @@ func (c *IDiesisPerpsBookBinding) DecodeExecutePerpTradeResult(data []byte) (out
 	return out, nil
 }
 
-// ExecutePerpTrade submits "executePerpTrade(bytes32,bytes32,uint256,uint256)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) ExecutePerpTrade(opts *bind.TransactOpts, params IDiesisPerpsBookExecutePerpTradeParams) (*types.Transaction, error) {
+// ExecutePerpTradeV1 submits "executePerpTradeV1(bytes32,bytes32,uint256,uint256)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) ExecutePerpTradeV1(opts *bind.TransactOpts, params IDiesisPerpsBookExecutePerpTradeV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -667,34 +602,34 @@ func (c *IDiesisPerpsBookBinding) ExecutePerpTrade(opts *bind.TransactOpts, para
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "executePerpTrade(bytes32,bytes32,uint256,uint256)")
+		return nil, fmt.Errorf("%s is not payable", "executePerpTradeV1(bytes32,bytes32,uint256,uint256)")
 	}
-	method, err := c.method("executePerpTrade(bytes32,bytes32,uint256,uint256)")
+	method, err := c.method("executePerpTradeV1(bytes32,bytes32,uint256,uint256)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.MakerOrderId, params.TakerOrderId, params.FillPrice, params.FillQty)
 }
 
-// EncodeExpirePerpOrder encodes calldata for "expirePerpOrder(bytes32)".
-func (c *IDiesisPerpsBookBinding) EncodeExpirePerpOrder(params IDiesisPerpsBookExpirePerpOrderParams) ([]byte, error) {
-	method, err := c.method("expirePerpOrder(bytes32)")
+// EncodeExpirePerpOrderV1 encodes calldata for "expirePerpOrderV1(bytes32)".
+func (c *IDiesisPerpsBookBinding) EncodeExpirePerpOrderV1(params IDiesisPerpsBookExpirePerpOrderV1Params) ([]byte, error) {
+	method, err := c.method("expirePerpOrderV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.OrderId)
 }
 
-// DecodeExpirePerpOrderResult validates the empty return data of "expirePerpOrder(bytes32)".
-func (c *IDiesisPerpsBookBinding) DecodeExpirePerpOrderResult(data []byte) error {
+// DecodeExpirePerpOrderV1Result validates the empty return data of "expirePerpOrderV1(bytes32)".
+func (c *IDiesisPerpsBookBinding) DecodeExpirePerpOrderV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "expirePerpOrder(bytes32)")
+		return fmt.Errorf("unexpected return data for %s", "expirePerpOrderV1(bytes32)")
 	}
 	return nil
 }
 
-// ExpirePerpOrder submits "expirePerpOrder(bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) ExpirePerpOrder(opts *bind.TransactOpts, params IDiesisPerpsBookExpirePerpOrderParams) (*types.Transaction, error) {
+// ExpirePerpOrderV1 submits "expirePerpOrderV1(bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) ExpirePerpOrderV1(opts *bind.TransactOpts, params IDiesisPerpsBookExpirePerpOrderV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -702,34 +637,34 @@ func (c *IDiesisPerpsBookBinding) ExpirePerpOrder(opts *bind.TransactOpts, param
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "expirePerpOrder(bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "expirePerpOrderV1(bytes32)")
 	}
-	method, err := c.method("expirePerpOrder(bytes32)")
+	method, err := c.method("expirePerpOrderV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.OrderId)
 }
 
-// EncodeFinalizePerpFeeEpoch encodes calldata for "finalizePerpFeeEpoch(bytes32,uint64,bytes32)".
-func (c *IDiesisPerpsBookBinding) EncodeFinalizePerpFeeEpoch(params IDiesisPerpsBookFinalizePerpFeeEpochParams) ([]byte, error) {
-	method, err := c.method("finalizePerpFeeEpoch(bytes32,uint64,bytes32)")
+// EncodeFinalizePerpFeeEpochV2 encodes calldata for "finalizePerpFeeEpochV2(bytes32,uint64,bytes32)".
+func (c *IDiesisPerpsBookBinding) EncodeFinalizePerpFeeEpochV2(params IDiesisPerpsBookFinalizePerpFeeEpochV2Params) ([]byte, error) {
+	method, err := c.method("finalizePerpFeeEpochV2(bytes32,uint64,bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.Epoch, params.SnapshotHash)
 }
 
-// DecodeFinalizePerpFeeEpochResult validates the empty return data of "finalizePerpFeeEpoch(bytes32,uint64,bytes32)".
-func (c *IDiesisPerpsBookBinding) DecodeFinalizePerpFeeEpochResult(data []byte) error {
+// DecodeFinalizePerpFeeEpochV2Result validates the empty return data of "finalizePerpFeeEpochV2(bytes32,uint64,bytes32)".
+func (c *IDiesisPerpsBookBinding) DecodeFinalizePerpFeeEpochV2Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "finalizePerpFeeEpoch(bytes32,uint64,bytes32)")
+		return fmt.Errorf("unexpected return data for %s", "finalizePerpFeeEpochV2(bytes32,uint64,bytes32)")
 	}
 	return nil
 }
 
-// FinalizePerpFeeEpoch submits "finalizePerpFeeEpoch(bytes32,uint64,bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) FinalizePerpFeeEpoch(opts *bind.TransactOpts, params IDiesisPerpsBookFinalizePerpFeeEpochParams) (*types.Transaction, error) {
+// FinalizePerpFeeEpochV2 submits "finalizePerpFeeEpochV2(bytes32,uint64,bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) FinalizePerpFeeEpochV2(opts *bind.TransactOpts, params IDiesisPerpsBookFinalizePerpFeeEpochV2Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -737,9 +672,9 @@ func (c *IDiesisPerpsBookBinding) FinalizePerpFeeEpoch(opts *bind.TransactOpts, 
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "finalizePerpFeeEpoch(bytes32,uint64,bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "finalizePerpFeeEpochV2(bytes32,uint64,bytes32)")
 	}
-	method, err := c.method("finalizePerpFeeEpoch(bytes32,uint64,bytes32)")
+	method, err := c.method("finalizePerpFeeEpochV2(bytes32,uint64,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -852,88 +787,30 @@ func (c *IDiesisPerpsBookBinding) GetPosition(opts *bind.CallOpts, params IDiesi
 	return c.DecodeGetPositionResult(output)
 }
 
-// EncodeSubmitBoundSessionActions encodes calldata for "submitBoundSessionActions(bytes)".
-func (c *IDiesisPerpsBookBinding) EncodeSubmitBoundSessionActions(params IDiesisPerpsBookSubmitBoundSessionActionsParams) ([]byte, error) {
-	method, err := c.method("submitBoundSessionActions(bytes)")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.EncodedWrapper)
-}
-
-// IDiesisPerpsBookSubmitBoundSessionActionsResult holds the outputs of "submitBoundSessionActions(bytes)".
-type IDiesisPerpsBookSubmitBoundSessionActionsResult struct {
-	ResultHash    [32]byte
-	AcceptedCount uint16
-	RejectedCount uint16
-}
-
-// DecodeSubmitBoundSessionActionsResult decodes the return data of "submitBoundSessionActions(bytes)".
-func (c *IDiesisPerpsBookBinding) DecodeSubmitBoundSessionActionsResult(data []byte) (out IDiesisPerpsBookSubmitBoundSessionActionsResult, err error) {
-	defer func() {
-		if failure := recover(); failure != nil {
-			err = fmt.Errorf("invalid ABI result: %v", failure)
-		}
-	}()
-	method, err := c.method("submitBoundSessionActions(bytes)")
-	if err != nil {
-		return out, err
-	}
-	values, err := method.Outputs.Unpack(data)
-	if err != nil {
-		return out, err
-	}
-	if len(values) != 3 {
-		return out, fmt.Errorf("result value count mismatch")
-	}
-	out.ResultHash = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
-	out.AcceptedCount = *abi.ConvertType(values[1], new(uint16)).(*uint16)
-	out.RejectedCount = *abi.ConvertType(values[2], new(uint16)).(*uint16)
-	return out, nil
-}
-
-// SubmitBoundSessionActions submits "submitBoundSessionActions(bytes)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) SubmitBoundSessionActions(opts *bind.TransactOpts, params IDiesisPerpsBookSubmitBoundSessionActionsParams) (*types.Transaction, error) {
-	if c.bound == nil {
-		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
-	}
-	if opts == nil {
-		return nil, fmt.Errorf("transaction options are required")
-	}
-	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "submitBoundSessionActions(bytes)")
-	}
-	method, err := c.method("submitBoundSessionActions(bytes)")
-	if err != nil {
-		return nil, err
-	}
-	return c.bound.Transact(opts, method.Name, params.EncodedWrapper)
-}
-
-// EncodeSubmitExchangeActions encodes calldata for "submitExchangeActions(bytes)".
-func (c *IDiesisPerpsBookBinding) EncodeSubmitExchangeActions(params IDiesisPerpsBookSubmitExchangeActionsParams) ([]byte, error) {
-	method, err := c.method("submitExchangeActions(bytes)")
+// EncodeSubmitExchangeActionsV2 encodes calldata for "submitExchangeActionsV2(bytes)".
+func (c *IDiesisPerpsBookBinding) EncodeSubmitExchangeActionsV2(params IDiesisPerpsBookSubmitExchangeActionsV2Params) ([]byte, error) {
+	method, err := c.method("submitExchangeActionsV2(bytes)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.EncodedActions)
 }
 
-// IDiesisPerpsBookSubmitExchangeActionsResult holds the outputs of "submitExchangeActions(bytes)".
-type IDiesisPerpsBookSubmitExchangeActionsResult struct {
+// IDiesisPerpsBookSubmitExchangeActionsV2Result holds the outputs of "submitExchangeActionsV2(bytes)".
+type IDiesisPerpsBookSubmitExchangeActionsV2Result struct {
 	ResultHash    [32]byte
 	AcceptedCount uint16
 	RejectedCount uint16
 }
 
-// DecodeSubmitExchangeActionsResult decodes the return data of "submitExchangeActions(bytes)".
-func (c *IDiesisPerpsBookBinding) DecodeSubmitExchangeActionsResult(data []byte) (out IDiesisPerpsBookSubmitExchangeActionsResult, err error) {
+// DecodeSubmitExchangeActionsV2Result decodes the return data of "submitExchangeActionsV2(bytes)".
+func (c *IDiesisPerpsBookBinding) DecodeSubmitExchangeActionsV2Result(data []byte) (out IDiesisPerpsBookSubmitExchangeActionsV2Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("submitExchangeActions(bytes)")
+	method, err := c.method("submitExchangeActionsV2(bytes)")
 	if err != nil {
 		return out, err
 	}
@@ -950,8 +827,8 @@ func (c *IDiesisPerpsBookBinding) DecodeSubmitExchangeActionsResult(data []byte)
 	return out, nil
 }
 
-// SubmitExchangeActions submits "submitExchangeActions(bytes)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) SubmitExchangeActions(opts *bind.TransactOpts, params IDiesisPerpsBookSubmitExchangeActionsParams) (*types.Transaction, error) {
+// SubmitExchangeActionsV2 submits "submitExchangeActionsV2(bytes)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) SubmitExchangeActionsV2(opts *bind.TransactOpts, params IDiesisPerpsBookSubmitExchangeActionsV2Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -959,37 +836,37 @@ func (c *IDiesisPerpsBookBinding) SubmitExchangeActions(opts *bind.TransactOpts,
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "submitExchangeActions(bytes)")
+		return nil, fmt.Errorf("%s is not payable", "submitExchangeActionsV2(bytes)")
 	}
-	method, err := c.method("submitExchangeActions(bytes)")
+	method, err := c.method("submitExchangeActionsV2(bytes)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.EncodedActions)
 }
 
-// EncodeSubmitPerpOrder encodes calldata for "submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)".
-func (c *IDiesisPerpsBookBinding) EncodeSubmitPerpOrder(params IDiesisPerpsBookSubmitPerpOrderParams) ([]byte, error) {
-	method, err := c.method("submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
+// EncodeSubmitPerpOrderV1 encodes calldata for "submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)".
+func (c *IDiesisPerpsBookBinding) EncodeSubmitPerpOrderV1(params IDiesisPerpsBookSubmitPerpOrderV1Params) ([]byte, error) {
+	method, err := c.method("submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.Side, params.OrderType, params.Price, params.Amount, params.Flags, params.MarginType, params.Expiry)
 }
 
-// IDiesisPerpsBookSubmitPerpOrderResult holds the outputs of "submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)".
-type IDiesisPerpsBookSubmitPerpOrderResult struct {
+// IDiesisPerpsBookSubmitPerpOrderV1Result holds the outputs of "submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)".
+type IDiesisPerpsBookSubmitPerpOrderV1Result struct {
 	OrderId [32]byte
 }
 
-// DecodeSubmitPerpOrderResult decodes the return data of "submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)".
-func (c *IDiesisPerpsBookBinding) DecodeSubmitPerpOrderResult(data []byte) (out IDiesisPerpsBookSubmitPerpOrderResult, err error) {
+// DecodeSubmitPerpOrderV1Result decodes the return data of "submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)".
+func (c *IDiesisPerpsBookBinding) DecodeSubmitPerpOrderV1Result(data []byte) (out IDiesisPerpsBookSubmitPerpOrderV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
+	method, err := c.method("submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
 	if err != nil {
 		return out, err
 	}
@@ -1004,8 +881,8 @@ func (c *IDiesisPerpsBookBinding) DecodeSubmitPerpOrderResult(data []byte) (out 
 	return out, nil
 }
 
-// SubmitPerpOrder submits "submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) SubmitPerpOrder(opts *bind.TransactOpts, params IDiesisPerpsBookSubmitPerpOrderParams) (*types.Transaction, error) {
+// SubmitPerpOrderV1 submits "submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) SubmitPerpOrderV1(opts *bind.TransactOpts, params IDiesisPerpsBookSubmitPerpOrderV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -1013,37 +890,37 @@ func (c *IDiesisPerpsBookBinding) SubmitPerpOrder(opts *bind.TransactOpts, param
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
+		return nil, fmt.Errorf("%s is not payable", "submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
 	}
-	method, err := c.method("submitPerpOrder(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
+	method, err := c.method("submitPerpOrderV1(bytes32,uint8,uint8,uint256,uint256,uint8,uint8,uint64)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.MarketId, params.Side, params.OrderType, params.Price, params.Amount, params.Flags, params.MarginType, params.Expiry)
 }
 
-// EncodeSubmitSponsoredPerpActions encodes calldata for "submitSponsoredPerpActions(bytes)".
-func (c *IDiesisPerpsBookBinding) EncodeSubmitSponsoredPerpActions(params IDiesisPerpsBookSubmitSponsoredPerpActionsParams) ([]byte, error) {
-	method, err := c.method("submitSponsoredPerpActions(bytes)")
+// EncodeSubmitSignedPerpActionsV2 encodes calldata for "submitSignedPerpActionsV2(bytes)".
+func (c *IDiesisPerpsBookBinding) EncodeSubmitSignedPerpActionsV2(params IDiesisPerpsBookSubmitSignedPerpActionsV2Params) ([]byte, error) {
+	method, err := c.method("submitSignedPerpActionsV2(bytes)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.SignedEnvelope)
 }
 
-// IDiesisPerpsBookSubmitSponsoredPerpActionsResult holds the outputs of "submitSponsoredPerpActions(bytes)".
-type IDiesisPerpsBookSubmitSponsoredPerpActionsResult struct {
+// IDiesisPerpsBookSubmitSignedPerpActionsV2Result holds the outputs of "submitSignedPerpActionsV2(bytes)".
+type IDiesisPerpsBookSubmitSignedPerpActionsV2Result struct {
 	BatchId [32]byte
 }
 
-// DecodeSubmitSponsoredPerpActionsResult decodes the return data of "submitSponsoredPerpActions(bytes)".
-func (c *IDiesisPerpsBookBinding) DecodeSubmitSponsoredPerpActionsResult(data []byte) (out IDiesisPerpsBookSubmitSponsoredPerpActionsResult, err error) {
+// DecodeSubmitSignedPerpActionsV2Result decodes the return data of "submitSignedPerpActionsV2(bytes)".
+func (c *IDiesisPerpsBookBinding) DecodeSubmitSignedPerpActionsV2Result(data []byte) (out IDiesisPerpsBookSubmitSignedPerpActionsV2Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("submitSponsoredPerpActions(bytes)")
+	method, err := c.method("submitSignedPerpActionsV2(bytes)")
 	if err != nil {
 		return out, err
 	}
@@ -1058,8 +935,8 @@ func (c *IDiesisPerpsBookBinding) DecodeSubmitSponsoredPerpActionsResult(data []
 	return out, nil
 }
 
-// SubmitSponsoredPerpActions submits "submitSponsoredPerpActions(bytes)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) SubmitSponsoredPerpActions(opts *bind.TransactOpts, params IDiesisPerpsBookSubmitSponsoredPerpActionsParams) (*types.Transaction, error) {
+// SubmitSignedPerpActionsV2 submits "submitSignedPerpActionsV2(bytes)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) SubmitSignedPerpActionsV2(opts *bind.TransactOpts, params IDiesisPerpsBookSubmitSignedPerpActionsV2Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -1067,34 +944,34 @@ func (c *IDiesisPerpsBookBinding) SubmitSponsoredPerpActions(opts *bind.Transact
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "submitSponsoredPerpActions(bytes)")
+		return nil, fmt.Errorf("%s is not payable", "submitSignedPerpActionsV2(bytes)")
 	}
-	method, err := c.method("submitSponsoredPerpActions(bytes)")
+	method, err := c.method("submitSignedPerpActionsV2(bytes)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.SignedEnvelope)
 }
 
-// EncodeUpdatePerpMark encodes calldata for "updatePerpMark(bytes32,uint256)".
-func (c *IDiesisPerpsBookBinding) EncodeUpdatePerpMark(params IDiesisPerpsBookUpdatePerpMarkParams) ([]byte, error) {
-	method, err := c.method("updatePerpMark(bytes32,uint256)")
+// EncodeUpdatePerpMarkV1 encodes calldata for "updatePerpMarkV1(bytes32,uint256)".
+func (c *IDiesisPerpsBookBinding) EncodeUpdatePerpMarkV1(params IDiesisPerpsBookUpdatePerpMarkV1Params) ([]byte, error) {
+	method, err := c.method("updatePerpMarkV1(bytes32,uint256)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.MarkPrice)
 }
 
-// DecodeUpdatePerpMarkResult validates the empty return data of "updatePerpMark(bytes32,uint256)".
-func (c *IDiesisPerpsBookBinding) DecodeUpdatePerpMarkResult(data []byte) error {
+// DecodeUpdatePerpMarkV1Result validates the empty return data of "updatePerpMarkV1(bytes32,uint256)".
+func (c *IDiesisPerpsBookBinding) DecodeUpdatePerpMarkV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "updatePerpMark(bytes32,uint256)")
+		return fmt.Errorf("unexpected return data for %s", "updatePerpMarkV1(bytes32,uint256)")
 	}
 	return nil
 }
 
-// UpdatePerpMark submits "updatePerpMark(bytes32,uint256)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) UpdatePerpMark(opts *bind.TransactOpts, params IDiesisPerpsBookUpdatePerpMarkParams) (*types.Transaction, error) {
+// UpdatePerpMarkV1 submits "updatePerpMarkV1(bytes32,uint256)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) UpdatePerpMarkV1(opts *bind.TransactOpts, params IDiesisPerpsBookUpdatePerpMarkV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -1102,34 +979,34 @@ func (c *IDiesisPerpsBookBinding) UpdatePerpMark(opts *bind.TransactOpts, params
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "updatePerpMark(bytes32,uint256)")
+		return nil, fmt.Errorf("%s is not payable", "updatePerpMarkV1(bytes32,uint256)")
 	}
-	method, err := c.method("updatePerpMark(bytes32,uint256)")
+	method, err := c.method("updatePerpMarkV1(bytes32,uint256)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.MarketId, params.MarkPrice)
 }
 
-// EncodeUpdatePerpOracle encodes calldata for "updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)".
-func (c *IDiesisPerpsBookBinding) EncodeUpdatePerpOracle(params IDiesisPerpsBookUpdatePerpOracleParams) ([]byte, error) {
-	method, err := c.method("updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
+// EncodeUpdatePerpOracleV1 encodes calldata for "updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)".
+func (c *IDiesisPerpsBookBinding) EncodeUpdatePerpOracleV1(params IDiesisPerpsBookUpdatePerpOracleV1Params) ([]byte, error) {
+	method, err := c.method("updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.IndexPrice, params.MarkPrice, params.ObservedAt, params.OracleRound, params.SourceSetHash, params.EvidenceHash)
 }
 
-// DecodeUpdatePerpOracleResult validates the empty return data of "updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)".
-func (c *IDiesisPerpsBookBinding) DecodeUpdatePerpOracleResult(data []byte) error {
+// DecodeUpdatePerpOracleV1Result validates the empty return data of "updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)".
+func (c *IDiesisPerpsBookBinding) DecodeUpdatePerpOracleV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
+		return fmt.Errorf("unexpected return data for %s", "updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
 	}
 	return nil
 }
 
-// UpdatePerpOracle submits "updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) UpdatePerpOracle(opts *bind.TransactOpts, params IDiesisPerpsBookUpdatePerpOracleParams) (*types.Transaction, error) {
+// UpdatePerpOracleV1 submits "updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpsBookBinding) UpdatePerpOracleV1(opts *bind.TransactOpts, params IDiesisPerpsBookUpdatePerpOracleV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
@@ -1137,66 +1014,31 @@ func (c *IDiesisPerpsBookBinding) UpdatePerpOracle(opts *bind.TransactOpts, para
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
 	}
-	method, err := c.method("updatePerpOracle(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
+	method, err := c.method("updatePerpOracleV1(bytes32,uint256,uint256,uint64,uint64,bytes32,bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.MarketId, params.IndexPrice, params.MarkPrice, params.ObservedAt, params.OracleRound, params.SourceSetHash, params.EvidenceHash)
 }
 
-// EncodeUpdatePricedOracle encodes calldata for "updatePricedOracle(bytes)".
-func (c *IDiesisPerpsBookBinding) EncodeUpdatePricedOracle(params IDiesisPerpsBookUpdatePricedOracleParams) ([]byte, error) {
-	method, err := c.method("updatePricedOracle(bytes)")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.Payload)
-}
-
-// DecodeUpdatePricedOracleResult validates the empty return data of "updatePricedOracle(bytes)".
-func (c *IDiesisPerpsBookBinding) DecodeUpdatePricedOracleResult(data []byte) error {
-	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "updatePricedOracle(bytes)")
-	}
-	return nil
-}
-
-// UpdatePricedOracle submits "updatePricedOracle(bytes)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpsBookBinding) UpdatePricedOracle(opts *bind.TransactOpts, params IDiesisPerpsBookUpdatePricedOracleParams) (*types.Transaction, error) {
-	if c.bound == nil {
-		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
-	}
-	if opts == nil {
-		return nil, fmt.Errorf("transaction options are required")
-	}
-	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "updatePricedOracle(bytes)")
-	}
-	method, err := c.method("updatePricedOracle(bytes)")
-	if err != nil {
-		return nil, err
-	}
-	return c.bound.Transact(opts, method.Name, params.Payload)
-}
-
-// DecodeExchangeActionAcceptedEvent decodes a "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)" log.
-func (c *IDiesisPerpsBookBinding) DecodeExchangeActionAcceptedEvent(log types.Log) (out IDiesisPerpsBookExchangeActionAcceptedEvent, err error) {
+// DecodeExchangeActionAcceptedV2Event decodes a "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)" log.
+func (c *IDiesisPerpsBookBinding) DecodeExchangeActionAcceptedV2Event(log types.Log) (out IDiesisPerpsBookExchangeActionAcceptedV2Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+	definition, err := c.event("ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	if len(log.Topics) != 4 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -1226,12 +1068,12 @@ func (c *IDiesisPerpsBookBinding) DecodeExchangeActionAcceptedEvent(log types.Lo
 	return out, nil
 }
 
-// FilterExchangeActionAccepted retrieves and decodes "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)" logs. Indexed filters follow ABI order.
-func (c *IDiesisPerpsBookBinding) FilterExchangeActionAccepted(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpsBookExchangeActionAcceptedEvent, error) {
+// FilterExchangeActionAcceptedV2 retrieves and decodes "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)" logs. Indexed filters follow ABI order.
+func (c *IDiesisPerpsBookBinding) FilterExchangeActionAcceptedV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpsBookExchangeActionAcceptedV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+	definition, err := c.event("ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -1242,7 +1084,7 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeActionAccepted(ctx context.Conte
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1254,9 +1096,9 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeActionAccepted(ctx context.Conte
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisPerpsBookExchangeActionAcceptedEvent, 0, len(logs))
+	out := make([]IDiesisPerpsBookExchangeActionAcceptedV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodeExchangeActionAcceptedEvent(log)
+		decoded, err := c.DecodeExchangeActionAcceptedV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -1265,12 +1107,12 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeActionAccepted(ctx context.Conte
 	return out, nil
 }
 
-// WatchExchangeActionAccepted subscribes to new "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisPerpsBookBinding) WatchExchangeActionAccepted(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpsBookExchangeActionAcceptedEvent, event.Subscription, error) {
+// WatchExchangeActionAcceptedV2 subscribes to new "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisPerpsBookBinding) WatchExchangeActionAcceptedV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpsBookExchangeActionAcceptedV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+	definition, err := c.event("ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1281,7 +1123,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionAccepted(ctx context.Contex
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1294,7 +1136,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionAccepted(ctx context.Contex
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisPerpsBookExchangeActionAcceptedEvent)
+	events := make(chan IDiesisPerpsBookExchangeActionAcceptedV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -1313,7 +1155,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionAccepted(ctx context.Contex
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodeExchangeActionAcceptedEvent(log)
+				decoded, err := c.DecodeExchangeActionAcceptedV2Event(log)
 				if err != nil {
 					return err
 				}
@@ -1330,22 +1172,22 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionAccepted(ctx context.Contex
 	return events, subscription, nil
 }
 
-// DecodeExchangeActionRejectedEvent decodes a "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" log.
-func (c *IDiesisPerpsBookBinding) DecodeExchangeActionRejectedEvent(log types.Log) (out IDiesisPerpsBookExchangeActionRejectedEvent, err error) {
+// DecodeExchangeActionRejectedV2Event decodes a "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" log.
+func (c *IDiesisPerpsBookBinding) DecodeExchangeActionRejectedV2Event(log types.Log) (out IDiesisPerpsBookExchangeActionRejectedV2Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+	definition, err := c.event("ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	if len(log.Topics) != 4 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -1376,12 +1218,12 @@ func (c *IDiesisPerpsBookBinding) DecodeExchangeActionRejectedEvent(log types.Lo
 	return out, nil
 }
 
-// FilterExchangeActionRejected retrieves and decodes "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs. Indexed filters follow ABI order.
-func (c *IDiesisPerpsBookBinding) FilterExchangeActionRejected(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpsBookExchangeActionRejectedEvent, error) {
+// FilterExchangeActionRejectedV2 retrieves and decodes "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs. Indexed filters follow ABI order.
+func (c *IDiesisPerpsBookBinding) FilterExchangeActionRejectedV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpsBookExchangeActionRejectedV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+	definition, err := c.event("ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -1392,7 +1234,7 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeActionRejected(ctx context.Conte
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1404,9 +1246,9 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeActionRejected(ctx context.Conte
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisPerpsBookExchangeActionRejectedEvent, 0, len(logs))
+	out := make([]IDiesisPerpsBookExchangeActionRejectedV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodeExchangeActionRejectedEvent(log)
+		decoded, err := c.DecodeExchangeActionRejectedV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -1415,12 +1257,12 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeActionRejected(ctx context.Conte
 	return out, nil
 }
 
-// WatchExchangeActionRejected subscribes to new "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisPerpsBookBinding) WatchExchangeActionRejected(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpsBookExchangeActionRejectedEvent, event.Subscription, error) {
+// WatchExchangeActionRejectedV2 subscribes to new "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisPerpsBookBinding) WatchExchangeActionRejectedV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpsBookExchangeActionRejectedV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+	definition, err := c.event("ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1431,7 +1273,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionRejected(ctx context.Contex
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1444,7 +1286,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionRejected(ctx context.Contex
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisPerpsBookExchangeActionRejectedEvent)
+	events := make(chan IDiesisPerpsBookExchangeActionRejectedV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -1463,7 +1305,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionRejected(ctx context.Contex
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodeExchangeActionRejectedEvent(log)
+				decoded, err := c.DecodeExchangeActionRejectedV2Event(log)
 				if err != nil {
 					return err
 				}
@@ -1480,22 +1322,22 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeActionRejected(ctx context.Contex
 	return events, subscription, nil
 }
 
-// DecodeExchangeL3MutationEvent decodes a "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" log.
-func (c *IDiesisPerpsBookBinding) DecodeExchangeL3MutationEvent(log types.Log) (out IDiesisPerpsBookExchangeL3MutationEvent, err error) {
+// DecodeExchangeL3MutationV2Event decodes a "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" log.
+func (c *IDiesisPerpsBookBinding) DecodeExchangeL3MutationV2Event(log types.Log) (out IDiesisPerpsBookExchangeL3MutationV2Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+	definition, err := c.event("ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	if len(log.Topics) != 4 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -1527,12 +1369,12 @@ func (c *IDiesisPerpsBookBinding) DecodeExchangeL3MutationEvent(log types.Log) (
 	return out, nil
 }
 
-// FilterExchangeL3Mutation retrieves and decodes "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs. Indexed filters follow ABI order.
-func (c *IDiesisPerpsBookBinding) FilterExchangeL3Mutation(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpsBookExchangeL3MutationEvent, error) {
+// FilterExchangeL3MutationV2 retrieves and decodes "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs. Indexed filters follow ABI order.
+func (c *IDiesisPerpsBookBinding) FilterExchangeL3MutationV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpsBookExchangeL3MutationV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+	definition, err := c.event("ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	if err != nil {
 		return nil, err
 	}
@@ -1543,7 +1385,7 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeL3Mutation(ctx context.Context, 
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1555,9 +1397,9 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeL3Mutation(ctx context.Context, 
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisPerpsBookExchangeL3MutationEvent, 0, len(logs))
+	out := make([]IDiesisPerpsBookExchangeL3MutationV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodeExchangeL3MutationEvent(log)
+		decoded, err := c.DecodeExchangeL3MutationV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -1566,12 +1408,12 @@ func (c *IDiesisPerpsBookBinding) FilterExchangeL3Mutation(ctx context.Context, 
 	return out, nil
 }
 
-// WatchExchangeL3Mutation subscribes to new "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisPerpsBookBinding) WatchExchangeL3Mutation(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpsBookExchangeL3MutationEvent, event.Subscription, error) {
+// WatchExchangeL3MutationV2 subscribes to new "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisPerpsBookBinding) WatchExchangeL3MutationV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpsBookExchangeL3MutationV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisPerpsBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+	definition, err := c.event("ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1582,7 +1424,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeL3Mutation(ctx context.Context, i
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1595,7 +1437,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeL3Mutation(ctx context.Context, i
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisPerpsBookExchangeL3MutationEvent)
+	events := make(chan IDiesisPerpsBookExchangeL3MutationV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -1614,7 +1456,7 @@ func (c *IDiesisPerpsBookBinding) WatchExchangeL3Mutation(ctx context.Context, i
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodeExchangeL3MutationEvent(log)
+				decoded, err := c.DecodeExchangeL3MutationV2Event(log)
 				if err != nil {
 					return err
 				}

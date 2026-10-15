@@ -17,7 +17,7 @@ import (
 )
 
 // IDiesisSpotBookABI is the JSON ABI of the IDiesisSpotBook contract.
-const IDiesisSpotBookABI = `[{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"newPrice","type":"uint256"},{"internalType":"uint256","name":"newAmount","type":"uint256"},{"internalType":"uint8","name":"newFlags","type":"uint8"}],"name":"amendOrder","outputs":[{"internalType":"bytes32","name":"newOrderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"cancelOrder","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotFill","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotTrade","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"finalizeOpeningAuction","outputs":[{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestAsk","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestBid","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getOpeningAuction","outputs":[{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"},{"internalType":"bool","name":"finalized","type":"bool"},{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"levels","type":"uint8"}],"name":"getOrderBookDepth","outputs":[{"internalType":"uint256[]","name":"bidPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"bidAmounts","type":"uint256[]"},{"internalType":"uint256[]","name":"askPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"askAmounts","type":"uint256[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getUserOrders","outputs":[{"internalType":"bytes32[]","name":"orderIds","type":"bytes32[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"}],"name":"startOpeningAuction","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedWrapper","type":"bytes"}],"name":"submitBoundSessionActions","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedActions","type":"bytes"}],"name":"submitExchangeActions","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"},{"internalType":"uint8","name":"flags","type":"uint8"}],"name":"submitLimitOrder","outputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"name":"submitMarketOrder","outputs":[{"internalType":"uint256","name":"filledAmount","type":"uint256"},{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedCancelAllJson","type":"bytes"}],"name":"submitSignedCancelAllSpotIntent","outputs":[{"internalType":"uint256","name":"cancelled","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedIntentJson","type":"bytes"}],"name":"submitSignedSpotIntent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint16","name":"maxOrders","type":"uint16"}],"name":"triggerSpotStops","outputs":[{"internalType":"uint16","name":"activated","type":"uint16"},{"internalType":"bool","name":"hasMore","type":"bool"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"totalVolume","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"residualOrders","type":"uint256"}],"name":"BatchAuctionCleared","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"bytes32","name":"resultId","type":"bytes32"}],"name":"ExchangeActionAccepted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"uint16","name":"reasonCode","type":"uint16"},{"indexed":false,"internalType":"bytes32","name":"context","type":"bytes32"}],"name":"ExchangeActionRejected","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"mutation","type":"uint8"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"remainingLots","type":"uint64"}],"name":"ExchangeL3Mutation","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"maker","type":"address"},{"indexed":false,"internalType":"address","name":"taker","type":"address"},{"indexed":false,"internalType":"uint8","name":"aggressorSide","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"}],"name":"ExchangeTradeFill","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"}],"name":"OrderCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"fillQty","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fillPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"remainingAmount","type":"uint256"},{"indexed":false,"internalType":"bool","name":"complete","type":"bool"}],"name":"OrderFilled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint8","name":"flags","type":"uint8"}],"name":"OrderPlaced","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"triggerPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"activationPrice","type":"uint256"}],"name":"StopOrderTriggered","type":"event"}]`
+const IDiesisSpotBookABI = `[{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"newPrice","type":"uint256"},{"internalType":"uint256","name":"newAmount","type":"uint256"},{"internalType":"uint8","name":"newFlags","type":"uint8"}],"name":"amendOrder","outputs":[{"internalType":"bytes32","name":"newOrderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"cancelOrder","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotFill","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotTrade","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"finalizeOpeningAuction","outputs":[{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestAsk","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestBid","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getOpeningAuction","outputs":[{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"},{"internalType":"bool","name":"finalized","type":"bool"},{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"levels","type":"uint8"}],"name":"getOrderBookDepth","outputs":[{"internalType":"uint256[]","name":"bidPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"bidAmounts","type":"uint256[]"},{"internalType":"uint256[]","name":"askPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"askAmounts","type":"uint256[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getUserOrders","outputs":[{"internalType":"bytes32[]","name":"orderIds","type":"bytes32[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"}],"name":"startOpeningAuction","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedActions","type":"bytes"}],"name":"submitExchangeActionsV2","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"},{"internalType":"uint8","name":"flags","type":"uint8"}],"name":"submitLimitOrder","outputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"name":"submitMarketOrder","outputs":[{"internalType":"uint256","name":"filledAmount","type":"uint256"},{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedCancelAllJson","type":"bytes"}],"name":"submitSignedCancelAllSpotIntent","outputs":[{"internalType":"uint256","name":"cancelled","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedIntentJson","type":"bytes"}],"name":"submitSignedSpotIntent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint16","name":"maxOrders","type":"uint16"}],"name":"triggerSpotStops","outputs":[{"internalType":"uint16","name":"activated","type":"uint16"},{"internalType":"bool","name":"hasMore","type":"bool"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"totalVolume","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"residualOrders","type":"uint256"}],"name":"BatchAuctionCleared","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"bytes32","name":"resultId","type":"bytes32"}],"name":"ExchangeActionAcceptedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"uint16","name":"reasonCode","type":"uint16"},{"indexed":false,"internalType":"bytes32","name":"context","type":"bytes32"}],"name":"ExchangeActionRejectedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"mutation","type":"uint8"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"remainingLots","type":"uint64"}],"name":"ExchangeL3MutationV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"maker","type":"address"},{"indexed":false,"internalType":"address","name":"taker","type":"address"},{"indexed":false,"internalType":"uint8","name":"aggressorSide","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"}],"name":"ExchangeTradeFillV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"}],"name":"OrderCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"fillQty","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fillPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"remainingAmount","type":"uint256"},{"indexed":false,"internalType":"bool","name":"complete","type":"bool"}],"name":"OrderFilled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint8","name":"flags","type":"uint8"}],"name":"OrderPlaced","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"triggerPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"activationPrice","type":"uint256"}],"name":"StopOrderTriggered","type":"event"}]`
 
 // Canonical signatures of the IDiesisSpotBook contract's functions, events, and errors.
 const (
@@ -32,18 +32,17 @@ const (
 	IDiesisSpotBookGetOrderBookDepthSignature               = "getOrderBookDepth(bytes32,uint8)"
 	IDiesisSpotBookGetUserOrdersSignature                   = "getUserOrders(address,bytes32)"
 	IDiesisSpotBookStartOpeningAuctionSignature             = "startOpeningAuction(bytes32,uint64,uint64,uint256)"
-	IDiesisSpotBookSubmitBoundSessionActionsSignature       = "submitBoundSessionActions(bytes)"
-	IDiesisSpotBookSubmitExchangeActionsSignature           = "submitExchangeActions(bytes)"
+	IDiesisSpotBookSubmitExchangeActionsV2Signature         = "submitExchangeActionsV2(bytes)"
 	IDiesisSpotBookSubmitLimitOrderSignature                = "submitLimitOrder(bytes32,uint8,uint256,uint256,uint8)"
 	IDiesisSpotBookSubmitMarketOrderSignature               = "submitMarketOrder(bytes32,uint8,uint256)"
 	IDiesisSpotBookSubmitSignedCancelAllSpotIntentSignature = "submitSignedCancelAllSpotIntent(bytes)"
 	IDiesisSpotBookSubmitSignedSpotIntentSignature          = "submitSignedSpotIntent(bytes)"
 	IDiesisSpotBookTriggerSpotStopsSignature                = "triggerSpotStops(bytes32,uint16)"
 	IDiesisSpotBookBatchAuctionClearedEventSignature        = "BatchAuctionCleared(bytes32,uint256,uint256,uint256)"
-	IDiesisSpotBookExchangeActionAcceptedEventSignature     = "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)"
-	IDiesisSpotBookExchangeActionRejectedEventSignature     = "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)"
-	IDiesisSpotBookExchangeL3MutationEventSignature         = "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)"
-	IDiesisSpotBookExchangeTradeFillEventSignature          = "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)"
+	IDiesisSpotBookExchangeActionAcceptedV2EventSignature   = "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)"
+	IDiesisSpotBookExchangeActionRejectedV2EventSignature   = "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)"
+	IDiesisSpotBookExchangeL3MutationV2EventSignature       = "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)"
+	IDiesisSpotBookExchangeTradeFillV2EventSignature        = "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)"
 	IDiesisSpotBookOrderCancelledEventSignature             = "OrderCancelled(bytes32,bytes32,address)"
 	IDiesisSpotBookOrderFilledEventSignature                = "OrderFilled(bytes32,bytes32,address,uint256,uint256,uint256,bool)"
 	IDiesisSpotBookOrderPlacedEventSignature                = "OrderPlaced(bytes32,bytes32,address,uint8,uint256,uint256,uint8)"
@@ -63,18 +62,17 @@ var (
 	IDiesisSpotBookGetOrderBookDepthSelector               = [4]byte{0xc1, 0xc2, 0xe7, 0xb0}
 	IDiesisSpotBookGetUserOrdersSelector                   = [4]byte{0x94, 0x9a, 0xf2, 0xcf}
 	IDiesisSpotBookStartOpeningAuctionSelector             = [4]byte{0x49, 0x35, 0x92, 0x65}
-	IDiesisSpotBookSubmitBoundSessionActionsSelector       = [4]byte{0x1c, 0xf0, 0x5d, 0xa9}
-	IDiesisSpotBookSubmitExchangeActionsSelector           = [4]byte{0xd4, 0x7b, 0x70, 0x4f}
+	IDiesisSpotBookSubmitExchangeActionsV2Selector         = [4]byte{0x88, 0x1c, 0x51, 0xde}
 	IDiesisSpotBookSubmitLimitOrderSelector                = [4]byte{0xac, 0xdf, 0xe8, 0xef}
 	IDiesisSpotBookSubmitMarketOrderSelector               = [4]byte{0xa7, 0x6d, 0xe9, 0x03}
 	IDiesisSpotBookSubmitSignedCancelAllSpotIntentSelector = [4]byte{0x87, 0x89, 0xfe, 0x07}
 	IDiesisSpotBookSubmitSignedSpotIntentSelector          = [4]byte{0x8f, 0x3e, 0x76, 0xfa}
 	IDiesisSpotBookTriggerSpotStopsSelector                = [4]byte{0x7f, 0xb9, 0x70, 0xf6}
 	IDiesisSpotBookBatchAuctionClearedEventTopic           = common.HexToHash("0x23282c934e72938479026cddeea9b09391eaeb609937a76d3b01a1d5292231d8")
-	IDiesisSpotBookExchangeActionAcceptedEventTopic        = common.HexToHash("0x9fd3566e39f14b3c593967cf13d7e11e65dafed9c4a3bfeab39504f893a72158")
-	IDiesisSpotBookExchangeActionRejectedEventTopic        = common.HexToHash("0x70937d7f9595dc387b9e50f455a240b0830750a17ec1be4373c143fc5dde1b54")
-	IDiesisSpotBookExchangeL3MutationEventTopic            = common.HexToHash("0x2a5a4fc8324c7e62213e49aee23883746c4398ed74bd31d2eccc48de31026734")
-	IDiesisSpotBookExchangeTradeFillEventTopic             = common.HexToHash("0xa9f7130999050253a9d4be9931ac9c49de061fca2e6833ad1422f1d74ce0fb92")
+	IDiesisSpotBookExchangeActionAcceptedV2EventTopic      = common.HexToHash("0x3ca6ab0c0316f6313bc20abbc2dc769133834b25425e93a865b9ef0892d83e2f")
+	IDiesisSpotBookExchangeActionRejectedV2EventTopic      = common.HexToHash("0x919a92f6cab2e02a0599f1c76ab564597ac54873d064ae7b21c5ba8a8744d958")
+	IDiesisSpotBookExchangeL3MutationV2EventTopic          = common.HexToHash("0x083d99cea649c1d115fc1f70b8045c9b198634bd9b286cc43a595e2f5328fbdd")
+	IDiesisSpotBookExchangeTradeFillV2EventTopic           = common.HexToHash("0x74eea602401da7376b8e69a8401c0164dea612f7370c6d2ed8f016e86b19e5e2")
 	IDiesisSpotBookOrderCancelledEventTopic                = common.HexToHash("0x2dbdb9f031c8fbcb8a51b5123a04ba32fa8e2cae5092517f0fa0a26a2c6bc88c")
 	IDiesisSpotBookOrderFilledEventTopic                   = common.HexToHash("0xb36de953d2c6fa5241b5b1c1c518f91afb51fcf559b3c2b003f2c4e2102d798f")
 	IDiesisSpotBookOrderPlacedEventTopic                   = common.HexToHash("0xb867fb86acd48da37ae7ef7b3be099adcaf79703dc071c8fcf5b19aead570048")
@@ -179,19 +177,11 @@ type IDiesisSpotBookStartOpeningAuctionParams struct {
 	ReferencePrice *big.Int
 }
 
-// IDiesisSpotBookSubmitBoundSessionActionsParams holds the arguments of submitBoundSessionActions(bytes).
-//
-// Proposed ordinary-caller bound-session V3 action wrapper.
-// Inactive until a separately accepted resource policy and dispatch revision. DXS3 contains the expected principal and current positive generation, followed by unchanged DXA2 bytes. The result commits the full wrapper. Sponsorship and relayer adapters are unsupported. Counts retain V2 types.
-type IDiesisSpotBookSubmitBoundSessionActionsParams struct {
-	EncodedWrapper []byte
-}
-
-// IDiesisSpotBookSubmitExchangeActionsParams holds the arguments of submitExchangeActions(bytes).
+// IDiesisSpotBookSubmitExchangeActionsV2Params holds the arguments of submitExchangeActionsV2(bytes).
 //
 // Submit one strictly bounded canonical V2 action batch.
 // The ordinary EVM caller authenticates the batch. The encoded bytes contain no action-level signature or replay nonce. `resultHash` commits to the original bytes and every ordered action outcome.
-type IDiesisSpotBookSubmitExchangeActionsParams struct {
+type IDiesisSpotBookSubmitExchangeActionsV2Params struct {
 	EncodedActions []byte
 }
 
@@ -250,8 +240,8 @@ type IDiesisSpotBookBatchAuctionClearedEvent struct {
 	ResidualOrders *big.Int
 }
 
-// IDiesisSpotBookExchangeActionAcceptedEvent holds the fields of the ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32) event.
-type IDiesisSpotBookExchangeActionAcceptedEvent struct {
+// IDiesisSpotBookExchangeActionAcceptedV2Event holds the fields of the ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32) event.
+type IDiesisSpotBookExchangeActionAcceptedV2Event struct {
 	ClientActionId [16]byte
 	ActionIndex    uint16
 	ActionTag      uint8
@@ -260,8 +250,8 @@ type IDiesisSpotBookExchangeActionAcceptedEvent struct {
 	ResultId       [32]byte
 }
 
-// IDiesisSpotBookExchangeActionRejectedEvent holds the fields of the ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32) event.
-type IDiesisSpotBookExchangeActionRejectedEvent struct {
+// IDiesisSpotBookExchangeActionRejectedV2Event holds the fields of the ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32) event.
+type IDiesisSpotBookExchangeActionRejectedV2Event struct {
 	ClientActionId [16]byte
 	ActionIndex    uint16
 	ActionTag      uint8
@@ -271,8 +261,8 @@ type IDiesisSpotBookExchangeActionRejectedEvent struct {
 	Context        [32]byte
 }
 
-// IDiesisSpotBookExchangeL3MutationEvent holds the fields of the ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64) event.
-type IDiesisSpotBookExchangeL3MutationEvent struct {
+// IDiesisSpotBookExchangeL3MutationV2Event holds the fields of the ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64) event.
+type IDiesisSpotBookExchangeL3MutationV2Event struct {
 	MarketId      [32]byte
 	OrderId       [32]byte
 	Trader        common.Address
@@ -283,8 +273,8 @@ type IDiesisSpotBookExchangeL3MutationEvent struct {
 	RemainingLots uint64
 }
 
-// IDiesisSpotBookExchangeTradeFillEvent holds the fields of the ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64) event.
-type IDiesisSpotBookExchangeTradeFillEvent struct {
+// IDiesisSpotBookExchangeTradeFillV2Event holds the fields of the ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64) event.
+type IDiesisSpotBookExchangeTradeFillV2Event struct {
 	MarketId      [32]byte
 	MakerOrderId  [32]byte
 	TakerOrderId  [32]byte
@@ -992,88 +982,30 @@ func (c *IDiesisSpotBookBinding) StartOpeningAuction(opts *bind.TransactOpts, pa
 	return c.bound.Transact(opts, method.Name, params.MarketId, params.StartBlock, params.EndBlock, params.ReferencePrice)
 }
 
-// EncodeSubmitBoundSessionActions encodes calldata for "submitBoundSessionActions(bytes)".
-func (c *IDiesisSpotBookBinding) EncodeSubmitBoundSessionActions(params IDiesisSpotBookSubmitBoundSessionActionsParams) ([]byte, error) {
-	method, err := c.method("submitBoundSessionActions(bytes)")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.EncodedWrapper)
-}
-
-// IDiesisSpotBookSubmitBoundSessionActionsResult holds the outputs of "submitBoundSessionActions(bytes)".
-type IDiesisSpotBookSubmitBoundSessionActionsResult struct {
-	ResultHash    [32]byte
-	AcceptedCount uint16
-	RejectedCount uint16
-}
-
-// DecodeSubmitBoundSessionActionsResult decodes the return data of "submitBoundSessionActions(bytes)".
-func (c *IDiesisSpotBookBinding) DecodeSubmitBoundSessionActionsResult(data []byte) (out IDiesisSpotBookSubmitBoundSessionActionsResult, err error) {
-	defer func() {
-		if failure := recover(); failure != nil {
-			err = fmt.Errorf("invalid ABI result: %v", failure)
-		}
-	}()
-	method, err := c.method("submitBoundSessionActions(bytes)")
-	if err != nil {
-		return out, err
-	}
-	values, err := method.Outputs.Unpack(data)
-	if err != nil {
-		return out, err
-	}
-	if len(values) != 3 {
-		return out, fmt.Errorf("result value count mismatch")
-	}
-	out.ResultHash = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
-	out.AcceptedCount = *abi.ConvertType(values[1], new(uint16)).(*uint16)
-	out.RejectedCount = *abi.ConvertType(values[2], new(uint16)).(*uint16)
-	return out, nil
-}
-
-// SubmitBoundSessionActions submits "submitBoundSessionActions(bytes)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisSpotBookBinding) SubmitBoundSessionActions(opts *bind.TransactOpts, params IDiesisSpotBookSubmitBoundSessionActionsParams) (*types.Transaction, error) {
-	if c.bound == nil {
-		return nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
-	}
-	if opts == nil {
-		return nil, fmt.Errorf("transaction options are required")
-	}
-	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "submitBoundSessionActions(bytes)")
-	}
-	method, err := c.method("submitBoundSessionActions(bytes)")
-	if err != nil {
-		return nil, err
-	}
-	return c.bound.Transact(opts, method.Name, params.EncodedWrapper)
-}
-
-// EncodeSubmitExchangeActions encodes calldata for "submitExchangeActions(bytes)".
-func (c *IDiesisSpotBookBinding) EncodeSubmitExchangeActions(params IDiesisSpotBookSubmitExchangeActionsParams) ([]byte, error) {
-	method, err := c.method("submitExchangeActions(bytes)")
+// EncodeSubmitExchangeActionsV2 encodes calldata for "submitExchangeActionsV2(bytes)".
+func (c *IDiesisSpotBookBinding) EncodeSubmitExchangeActionsV2(params IDiesisSpotBookSubmitExchangeActionsV2Params) ([]byte, error) {
+	method, err := c.method("submitExchangeActionsV2(bytes)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.EncodedActions)
 }
 
-// IDiesisSpotBookSubmitExchangeActionsResult holds the outputs of "submitExchangeActions(bytes)".
-type IDiesisSpotBookSubmitExchangeActionsResult struct {
+// IDiesisSpotBookSubmitExchangeActionsV2Result holds the outputs of "submitExchangeActionsV2(bytes)".
+type IDiesisSpotBookSubmitExchangeActionsV2Result struct {
 	ResultHash    [32]byte
 	AcceptedCount uint16
 	RejectedCount uint16
 }
 
-// DecodeSubmitExchangeActionsResult decodes the return data of "submitExchangeActions(bytes)".
-func (c *IDiesisSpotBookBinding) DecodeSubmitExchangeActionsResult(data []byte) (out IDiesisSpotBookSubmitExchangeActionsResult, err error) {
+// DecodeSubmitExchangeActionsV2Result decodes the return data of "submitExchangeActionsV2(bytes)".
+func (c *IDiesisSpotBookBinding) DecodeSubmitExchangeActionsV2Result(data []byte) (out IDiesisSpotBookSubmitExchangeActionsV2Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("submitExchangeActions(bytes)")
+	method, err := c.method("submitExchangeActionsV2(bytes)")
 	if err != nil {
 		return out, err
 	}
@@ -1090,8 +1022,8 @@ func (c *IDiesisSpotBookBinding) DecodeSubmitExchangeActionsResult(data []byte) 
 	return out, nil
 }
 
-// SubmitExchangeActions submits "submitExchangeActions(bytes)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisSpotBookBinding) SubmitExchangeActions(opts *bind.TransactOpts, params IDiesisSpotBookSubmitExchangeActionsParams) (*types.Transaction, error) {
+// SubmitExchangeActionsV2 submits "submitExchangeActionsV2(bytes)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisSpotBookBinding) SubmitExchangeActionsV2(opts *bind.TransactOpts, params IDiesisSpotBookSubmitExchangeActionsV2Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
@@ -1099,9 +1031,9 @@ func (c *IDiesisSpotBookBinding) SubmitExchangeActions(opts *bind.TransactOpts, 
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "submitExchangeActions(bytes)")
+		return nil, fmt.Errorf("%s is not payable", "submitExchangeActionsV2(bytes)")
 	}
-	method, err := c.method("submitExchangeActions(bytes)")
+	method, err := c.method("submitExchangeActionsV2(bytes)")
 	if err != nil {
 		return nil, err
 	}
@@ -1508,22 +1440,22 @@ func (c *IDiesisSpotBookBinding) WatchBatchAuctionCleared(ctx context.Context, i
 	return events, subscription, nil
 }
 
-// DecodeExchangeActionAcceptedEvent decodes a "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)" log.
-func (c *IDiesisSpotBookBinding) DecodeExchangeActionAcceptedEvent(log types.Log) (out IDiesisSpotBookExchangeActionAcceptedEvent, err error) {
+// DecodeExchangeActionAcceptedV2Event decodes a "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)" log.
+func (c *IDiesisSpotBookBinding) DecodeExchangeActionAcceptedV2Event(log types.Log) (out IDiesisSpotBookExchangeActionAcceptedV2Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+	definition, err := c.event("ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	if len(log.Topics) != 4 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -1553,12 +1485,12 @@ func (c *IDiesisSpotBookBinding) DecodeExchangeActionAcceptedEvent(log types.Log
 	return out, nil
 }
 
-// FilterExchangeActionAccepted retrieves and decodes "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)" logs. Indexed filters follow ABI order.
-func (c *IDiesisSpotBookBinding) FilterExchangeActionAccepted(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeActionAcceptedEvent, error) {
+// FilterExchangeActionAcceptedV2 retrieves and decodes "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)" logs. Indexed filters follow ABI order.
+func (c *IDiesisSpotBookBinding) FilterExchangeActionAcceptedV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeActionAcceptedV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+	definition, err := c.event("ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -1569,7 +1501,7 @@ func (c *IDiesisSpotBookBinding) FilterExchangeActionAccepted(ctx context.Contex
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1581,9 +1513,9 @@ func (c *IDiesisSpotBookBinding) FilterExchangeActionAccepted(ctx context.Contex
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisSpotBookExchangeActionAcceptedEvent, 0, len(logs))
+	out := make([]IDiesisSpotBookExchangeActionAcceptedV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodeExchangeActionAcceptedEvent(log)
+		decoded, err := c.DecodeExchangeActionAcceptedV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -1592,12 +1524,12 @@ func (c *IDiesisSpotBookBinding) FilterExchangeActionAccepted(ctx context.Contex
 	return out, nil
 }
 
-// WatchExchangeActionAccepted subscribes to new "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisSpotBookBinding) WatchExchangeActionAccepted(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeActionAcceptedEvent, event.Subscription, error) {
+// WatchExchangeActionAcceptedV2 subscribes to new "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisSpotBookBinding) WatchExchangeActionAcceptedV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeActionAcceptedV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+	definition, err := c.event("ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1608,7 +1540,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionAccepted(ctx context.Context
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAccepted(bytes16,uint16,uint8,bytes32,address,bytes32)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionAcceptedV2(bytes16,uint16,uint8,bytes32,address,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1621,7 +1553,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionAccepted(ctx context.Context
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisSpotBookExchangeActionAcceptedEvent)
+	events := make(chan IDiesisSpotBookExchangeActionAcceptedV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -1640,7 +1572,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionAccepted(ctx context.Context
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodeExchangeActionAcceptedEvent(log)
+				decoded, err := c.DecodeExchangeActionAcceptedV2Event(log)
 				if err != nil {
 					return err
 				}
@@ -1657,22 +1589,22 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionAccepted(ctx context.Context
 	return events, subscription, nil
 }
 
-// DecodeExchangeActionRejectedEvent decodes a "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" log.
-func (c *IDiesisSpotBookBinding) DecodeExchangeActionRejectedEvent(log types.Log) (out IDiesisSpotBookExchangeActionRejectedEvent, err error) {
+// DecodeExchangeActionRejectedV2Event decodes a "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" log.
+func (c *IDiesisSpotBookBinding) DecodeExchangeActionRejectedV2Event(log types.Log) (out IDiesisSpotBookExchangeActionRejectedV2Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+	definition, err := c.event("ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	if len(log.Topics) != 4 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -1703,12 +1635,12 @@ func (c *IDiesisSpotBookBinding) DecodeExchangeActionRejectedEvent(log types.Log
 	return out, nil
 }
 
-// FilterExchangeActionRejected retrieves and decodes "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs. Indexed filters follow ABI order.
-func (c *IDiesisSpotBookBinding) FilterExchangeActionRejected(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeActionRejectedEvent, error) {
+// FilterExchangeActionRejectedV2 retrieves and decodes "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs. Indexed filters follow ABI order.
+func (c *IDiesisSpotBookBinding) FilterExchangeActionRejectedV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeActionRejectedV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+	definition, err := c.event("ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -1719,7 +1651,7 @@ func (c *IDiesisSpotBookBinding) FilterExchangeActionRejected(ctx context.Contex
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1731,9 +1663,9 @@ func (c *IDiesisSpotBookBinding) FilterExchangeActionRejected(ctx context.Contex
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisSpotBookExchangeActionRejectedEvent, 0, len(logs))
+	out := make([]IDiesisSpotBookExchangeActionRejectedV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodeExchangeActionRejectedEvent(log)
+		decoded, err := c.DecodeExchangeActionRejectedV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -1742,12 +1674,12 @@ func (c *IDiesisSpotBookBinding) FilterExchangeActionRejected(ctx context.Contex
 	return out, nil
 }
 
-// WatchExchangeActionRejected subscribes to new "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisSpotBookBinding) WatchExchangeActionRejected(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeActionRejectedEvent, event.Subscription, error) {
+// WatchExchangeActionRejectedV2 subscribes to new "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisSpotBookBinding) WatchExchangeActionRejectedV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeActionRejectedV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+	definition, err := c.event("ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1758,7 +1690,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionRejected(ctx context.Context
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejected(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeActionRejectedV2(bytes16,uint16,uint8,bytes32,address,uint16,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1771,7 +1703,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionRejected(ctx context.Context
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisSpotBookExchangeActionRejectedEvent)
+	events := make(chan IDiesisSpotBookExchangeActionRejectedV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -1790,7 +1722,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionRejected(ctx context.Context
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodeExchangeActionRejectedEvent(log)
+				decoded, err := c.DecodeExchangeActionRejectedV2Event(log)
 				if err != nil {
 					return err
 				}
@@ -1807,22 +1739,22 @@ func (c *IDiesisSpotBookBinding) WatchExchangeActionRejected(ctx context.Context
 	return events, subscription, nil
 }
 
-// DecodeExchangeL3MutationEvent decodes a "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" log.
-func (c *IDiesisSpotBookBinding) DecodeExchangeL3MutationEvent(log types.Log) (out IDiesisSpotBookExchangeL3MutationEvent, err error) {
+// DecodeExchangeL3MutationV2Event decodes a "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" log.
+func (c *IDiesisSpotBookBinding) DecodeExchangeL3MutationV2Event(log types.Log) (out IDiesisSpotBookExchangeL3MutationV2Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+	definition, err := c.event("ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	if len(log.Topics) != 4 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -1854,12 +1786,12 @@ func (c *IDiesisSpotBookBinding) DecodeExchangeL3MutationEvent(log types.Log) (o
 	return out, nil
 }
 
-// FilterExchangeL3Mutation retrieves and decodes "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs. Indexed filters follow ABI order.
-func (c *IDiesisSpotBookBinding) FilterExchangeL3Mutation(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeL3MutationEvent, error) {
+// FilterExchangeL3MutationV2 retrieves and decodes "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs. Indexed filters follow ABI order.
+func (c *IDiesisSpotBookBinding) FilterExchangeL3MutationV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeL3MutationV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+	definition, err := c.event("ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	if err != nil {
 		return nil, err
 	}
@@ -1870,7 +1802,7 @@ func (c *IDiesisSpotBookBinding) FilterExchangeL3Mutation(ctx context.Context, f
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1882,9 +1814,9 @@ func (c *IDiesisSpotBookBinding) FilterExchangeL3Mutation(ctx context.Context, f
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisSpotBookExchangeL3MutationEvent, 0, len(logs))
+	out := make([]IDiesisSpotBookExchangeL3MutationV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodeExchangeL3MutationEvent(log)
+		decoded, err := c.DecodeExchangeL3MutationV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -1893,12 +1825,12 @@ func (c *IDiesisSpotBookBinding) FilterExchangeL3Mutation(ctx context.Context, f
 	return out, nil
 }
 
-// WatchExchangeL3Mutation subscribes to new "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisSpotBookBinding) WatchExchangeL3Mutation(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeL3MutationEvent, event.Subscription, error) {
+// WatchExchangeL3MutationV2 subscribes to new "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisSpotBookBinding) WatchExchangeL3MutationV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeL3MutationV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+	definition, err := c.event("ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1909,7 +1841,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeL3Mutation(ctx context.Context, in
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3Mutation(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -1922,7 +1854,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeL3Mutation(ctx context.Context, in
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisSpotBookExchangeL3MutationEvent)
+	events := make(chan IDiesisSpotBookExchangeL3MutationV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -1941,7 +1873,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeL3Mutation(ctx context.Context, in
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodeExchangeL3MutationEvent(log)
+				decoded, err := c.DecodeExchangeL3MutationV2Event(log)
 				if err != nil {
 					return err
 				}
@@ -1958,22 +1890,22 @@ func (c *IDiesisSpotBookBinding) WatchExchangeL3Mutation(ctx context.Context, in
 	return events, subscription, nil
 }
 
-// DecodeExchangeTradeFillEvent decodes a "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)" log.
-func (c *IDiesisSpotBookBinding) DecodeExchangeTradeFillEvent(log types.Log) (out IDiesisSpotBookExchangeTradeFillEvent, err error) {
+// DecodeExchangeTradeFillV2Event decodes a "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)" log.
+func (c *IDiesisSpotBookBinding) DecodeExchangeTradeFillV2Event(log types.Log) (out IDiesisSpotBookExchangeTradeFillV2Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
+	definition, err := c.event("ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
+		return out, fmt.Errorf("event signature mismatch for %s", "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
 	}
 	if len(log.Topics) != 4 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -2005,12 +1937,12 @@ func (c *IDiesisSpotBookBinding) DecodeExchangeTradeFillEvent(log types.Log) (ou
 	return out, nil
 }
 
-// FilterExchangeTradeFill retrieves and decodes "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)" logs. Indexed filters follow ABI order.
-func (c *IDiesisSpotBookBinding) FilterExchangeTradeFill(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeTradeFillEvent, error) {
+// FilterExchangeTradeFillV2 retrieves and decodes "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)" logs. Indexed filters follow ABI order.
+func (c *IDiesisSpotBookBinding) FilterExchangeTradeFillV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookExchangeTradeFillV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
+	definition, err := c.event("ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
 	if err != nil {
 		return nil, err
 	}
@@ -2021,7 +1953,7 @@ func (c *IDiesisSpotBookBinding) FilterExchangeTradeFill(ctx context.Context, fr
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -2033,9 +1965,9 @@ func (c *IDiesisSpotBookBinding) FilterExchangeTradeFill(ctx context.Context, fr
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisSpotBookExchangeTradeFillEvent, 0, len(logs))
+	out := make([]IDiesisSpotBookExchangeTradeFillV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodeExchangeTradeFillEvent(log)
+		decoded, err := c.DecodeExchangeTradeFillV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -2044,12 +1976,12 @@ func (c *IDiesisSpotBookBinding) FilterExchangeTradeFill(ctx context.Context, fr
 	return out, nil
 }
 
-// WatchExchangeTradeFill subscribes to new "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisSpotBookBinding) WatchExchangeTradeFill(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeTradeFillEvent, event.Subscription, error) {
+// WatchExchangeTradeFillV2 subscribes to new "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisSpotBookBinding) WatchExchangeTradeFillV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookExchangeTradeFillV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
 	}
-	definition, err := c.event("ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
+	definition, err := c.event("ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -2060,7 +1992,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeTradeFill(ctx context.Context, ind
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeTradeFill(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -2073,7 +2005,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeTradeFill(ctx context.Context, ind
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisSpotBookExchangeTradeFillEvent)
+	events := make(chan IDiesisSpotBookExchangeTradeFillV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -2092,7 +2024,7 @@ func (c *IDiesisSpotBookBinding) WatchExchangeTradeFill(ctx context.Context, ind
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodeExchangeTradeFillEvent(log)
+				decoded, err := c.DecodeExchangeTradeFillV2Event(log)
 				if err != nil {
 					return err
 				}

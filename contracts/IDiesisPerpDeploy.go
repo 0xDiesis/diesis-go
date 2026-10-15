@@ -18,82 +18,78 @@ import (
 )
 
 // IDiesisPerpDeployABI is the JSON ABI of the IDiesisPerpDeploy contract.
-const IDiesisPerpDeployABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"bytes32","name":"parentHash","type":"bytes32"},{"internalType":"uint64","name":"blockNumber","type":"uint64"},{"internalType":"uint64","name":"policyEpoch","type":"uint64"},{"internalType":"bytes32","name":"policyHash","type":"bytes32"},{"internalType":"uint64","name":"windowStart","type":"uint64"},{"internalType":"uint64","name":"windowEnd","type":"uint64"},{"internalType":"uint256","name":"filledVolume","type":"uint256"},{"internalType":"uint256","name":"operatorFees","type":"uint256"},{"internalType":"uint64","name":"lastMetadataUpdate","type":"uint64"},{"internalType":"bytes32","name":"inputHash","type":"bytes32"},{"internalType":"uint64","name":"committeeEpoch","type":"uint64"},{"internalType":"bytes32","name":"committeeIdentity","type":"bytes32"},{"internalType":"uint64","name":"quorumPower","type":"uint64"},{"internalType":"uint64","name":"attestingPower","type":"uint64"},{"internalType":"uint16","name":"voterCount","type":"uint16"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"name":"applyPerpAbandonment","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"reason","type":"uint8"}],"name":"applySlash","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"slotId","type":"bytes32"},{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"bytes","name":"sourceList","type":"bytes"},{"internalType":"bytes","name":"metadata","type":"bytes"},{"internalType":"bytes","name":"signatures","type":"bytes"}],"name":"deployPerp","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"expireNextUnactivatedPerp","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"expireUnactivatedPerp","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"finalizeClose","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"revision","type":"uint64"},{"internalType":"bytes32","name":"proposalId","type":"bytes32"}],"name":"finalizePerpPolicy","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getDeploymentState","outputs":[{"components":[{"internalType":"uint8","name":"stateTag","type":"uint8"},{"internalType":"uint64","name":"deadlineOrLiveBlock","type":"uint64"},{"internalType":"uint64","name":"windowCloseBlock","type":"uint64"},{"internalType":"uint8","name":"slashReason","type":"uint8"}],"internalType":"struct IDiesisPerpDeploy.DeploymentInfo","name":"","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getMarketDeploymentState","outputs":[{"components":[{"internalType":"uint8","name":"stateTag","type":"uint8"},{"internalType":"uint64","name":"deadlineOrLiveBlock","type":"uint64"},{"internalType":"uint64","name":"windowCloseBlock","type":"uint64"},{"internalType":"uint8","name":"slashReason","type":"uint8"}],"internalType":"struct IDiesisPerpDeploy.DeploymentInfo","name":"","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"operator","type":"address"}],"name":"getOperatorBalance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getPerpPolicy","outputs":[{"components":[{"internalType":"uint64","name":"revision","type":"uint64"},{"internalType":"uint16","name":"backstopTopupBps","type":"uint16"},{"components":[{"internalType":"uint64","name":"maxNotional","type":"uint64"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"},{"internalType":"uint16","name":"maintenanceMarginBps","type":"uint16"}],"internalType":"struct IDiesisPerpDeploy.RiskTierInput[]","name":"tiers","type":"tuple[]"}],"internalType":"struct IDiesisPerpDeploy.PerpPolicy","name":"policy","type":"tuple"},{"components":[{"internalType":"uint64","name":"epoch","type":"uint64"},{"internalType":"uint8","name":"threshold","type":"uint8"},{"internalType":"address[]","name":"signers","type":"address[]"}],"internalType":"struct IDiesisPerpDeploy.MetadataKeyset","name":"keyset","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint256","name":"maxOpenInterest","type":"uint256"},{"internalType":"uint256","name":"initialMark","type":"uint256"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"}],"name":"initializeBasicPerpMarket","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint256","name":"maxOpenInterest","type":"uint256"},{"internalType":"uint256","name":"initialMark","type":"uint256"},{"components":[{"internalType":"uint64","name":"revision","type":"uint64"},{"internalType":"uint16","name":"backstopTopupBps","type":"uint16"},{"components":[{"internalType":"uint64","name":"maxNotional","type":"uint64"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"},{"internalType":"uint16","name":"maintenanceMarginBps","type":"uint16"}],"internalType":"struct IDiesisPerpDeploy.RiskTierInput[]","name":"tiers","type":"tuple[]"}],"internalType":"struct IDiesisPerpDeploy.PerpPolicy","name":"policy","type":"tuple"},{"components":[{"internalType":"uint64","name":"epoch","type":"uint64"},{"internalType":"uint8","name":"threshold","type":"uint8"},{"internalType":"address[]","name":"signers","type":"address[]"}],"internalType":"struct IDiesisPerpDeploy.MetadataKeyset","name":"keyset","type":"tuple"}],"name":"initializePolicyPerpMarket","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint64","name":"priceDenominator","type":"uint64"},{"internalType":"uint256","name":"maxOpenInterest","type":"uint256"},{"internalType":"uint256","name":"initialMark","type":"uint256"},{"components":[{"internalType":"uint64","name":"revision","type":"uint64"},{"internalType":"uint16","name":"backstopTopupBps","type":"uint16"},{"components":[{"internalType":"uint64","name":"maxNotional","type":"uint64"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"},{"internalType":"uint16","name":"maintenanceMarginBps","type":"uint16"}],"internalType":"struct IDiesisPerpDeploy.RiskTierInput[]","name":"tiers","type":"tuple[]"}],"internalType":"struct IDiesisPerpDeploy.PerpPolicy","name":"policy","type":"tuple"},{"components":[{"internalType":"uint64","name":"epoch","type":"uint64"},{"internalType":"uint8","name":"threshold","type":"uint8"},{"internalType":"address[]","name":"signers","type":"address[]"}],"internalType":"struct IDiesisPerpDeploy.MetadataKeyset","name":"keyset","type":"tuple"}],"name":"initializePricedPerpMarket","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"initiateDelist","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"baseDecimals","type":"uint8"},{"internalType":"uint8","name":"quoteDecimals","type":"uint8"},{"internalType":"uint8","name":"roundingPolicy","type":"uint8"},{"internalType":"bytes32","name":"sourceSetHash","type":"bytes32"}],"name":"installPricedOracleDescriptor","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint16","name":"maxOrders","type":"uint16"},{"internalType":"uint16","name":"maxPositions","type":"uint16"}],"name":"preparePerpMarketClose","outputs":[{"internalType":"bool","name":"readyToFinalize","type":"bool"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"promoteToLive","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"expectedRevision","type":"uint64"},{"internalType":"uint64","name":"expectedKeysetEpoch","type":"uint64"},{"internalType":"uint16","name":"backstopTopupBps","type":"uint16"},{"components":[{"internalType":"uint64","name":"maxNotional","type":"uint64"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"},{"internalType":"uint16","name":"maintenanceMarginBps","type":"uint16"}],"internalType":"struct IDiesisPerpDeploy.RiskTierInput[]","name":"tiers","type":"tuple[]"},{"internalType":"address[]","name":"nextSigners","type":"address[]"},{"internalType":"uint8","name":"nextThreshold","type":"uint8"},{"components":[{"internalType":"address","name":"signer","type":"address"},{"internalType":"bytes32","name":"r","type":"bytes32"},{"internalType":"bytes32","name":"s","type":"bytes32"},{"internalType":"uint8","name":"v","type":"uint8"}],"internalType":"struct IDiesisPerpDeploy.MetadataSignature[]","name":"signatures","type":"tuple[]"}],"name":"proposePerpPolicy","outputs":[{"internalType":"bytes32","name":"proposalId","type":"bytes32"},{"internalType":"uint64","name":"executeAfter","type":"uint64"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"address","name":"operator","type":"address"},{"internalType":"bytes32","name":"registrationDigest","type":"bytes32"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"name":"recordAuctionWin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"liveAtBlock","type":"uint64"}],"name":"Activated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"operator","type":"address"}],"name":"AuctionWinRecorded","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"BasicPerpMarketInitialized","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"Closed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"windowCloseBlock","type":"uint64"}],"name":"Delisting","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"LiveStarted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint16","name":"ordersCancelled","type":"uint16"},{"indexed":false,"internalType":"uint16","name":"positionsSettled","type":"uint16"},{"indexed":false,"internalType":"bool","name":"readyToFinalize","type":"bool"}],"name":"PerpMarketClosePrepared","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"bytes32","name":"policyHash","type":"bytes32"},{"indexed":false,"internalType":"bytes32","name":"keysetHash","type":"bytes32"}],"name":"PolicyPerpMarketInitialized","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint8","name":"reason","type":"uint8"}],"name":"Slashed","type":"event"},{"inputs":[],"name":"DeadlineExceeded","type":"error"},{"inputs":[],"name":"InvalidStateTransition","type":"error"},{"inputs":[],"name":"NoSuchMarket","type":"error"},{"inputs":[],"name":"PerpDeployCallFailed","type":"error"},{"inputs":[],"name":"WrongOperator","type":"error"}]`
+const IDiesisPerpDeployABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"bytes32","name":"parentHash","type":"bytes32"},{"internalType":"uint64","name":"blockNumber","type":"uint64"},{"internalType":"uint64","name":"policyEpoch","type":"uint64"},{"internalType":"bytes32","name":"policyHash","type":"bytes32"},{"internalType":"uint64","name":"windowStart","type":"uint64"},{"internalType":"uint64","name":"windowEnd","type":"uint64"},{"internalType":"uint256","name":"filledVolume","type":"uint256"},{"internalType":"uint256","name":"operatorFees","type":"uint256"},{"internalType":"uint64","name":"lastMetadataUpdate","type":"uint64"},{"internalType":"bytes32","name":"inputHash","type":"bytes32"},{"internalType":"uint64","name":"committeeEpoch","type":"uint64"},{"internalType":"bytes32","name":"committeeIdentity","type":"bytes32"},{"internalType":"uint64","name":"quorumPower","type":"uint64"},{"internalType":"uint64","name":"attestingPower","type":"uint64"},{"internalType":"uint16","name":"voterCount","type":"uint16"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"name":"applyPerpAbandonmentV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"reason","type":"uint8"}],"name":"applySlash","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"slotId","type":"bytes32"},{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"bytes","name":"sourceList","type":"bytes"},{"internalType":"bytes","name":"metadata","type":"bytes"},{"internalType":"bytes","name":"signatures","type":"bytes"}],"name":"deployPerp","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"expireNextUnactivatedPerpV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"expireUnactivatedPerpV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"finalizeClose","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"revision","type":"uint64"},{"internalType":"bytes32","name":"proposalId","type":"bytes32"}],"name":"finalizePerpPolicyV1","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getDeploymentState","outputs":[{"components":[{"internalType":"uint8","name":"stateTag","type":"uint8"},{"internalType":"uint64","name":"deadlineOrLiveBlock","type":"uint64"},{"internalType":"uint64","name":"windowCloseBlock","type":"uint64"},{"internalType":"uint8","name":"slashReason","type":"uint8"}],"internalType":"struct IDiesisPerpDeploy.DeploymentInfo","name":"","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getMarketDeploymentState","outputs":[{"components":[{"internalType":"uint8","name":"stateTag","type":"uint8"},{"internalType":"uint64","name":"deadlineOrLiveBlock","type":"uint64"},{"internalType":"uint64","name":"windowCloseBlock","type":"uint64"},{"internalType":"uint8","name":"slashReason","type":"uint8"}],"internalType":"struct IDiesisPerpDeploy.DeploymentInfo","name":"","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"operator","type":"address"}],"name":"getOperatorBalance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getPerpPolicyV1","outputs":[{"components":[{"internalType":"uint64","name":"revision","type":"uint64"},{"internalType":"uint16","name":"backstopTopupBps","type":"uint16"},{"components":[{"internalType":"uint64","name":"maxNotional","type":"uint64"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"},{"internalType":"uint16","name":"maintenanceMarginBps","type":"uint16"}],"internalType":"struct IDiesisPerpDeploy.RiskTierInputV1[]","name":"tiers","type":"tuple[]"}],"internalType":"struct IDiesisPerpDeploy.PerpPolicyV1","name":"policy","type":"tuple"},{"components":[{"internalType":"uint64","name":"epoch","type":"uint64"},{"internalType":"uint8","name":"threshold","type":"uint8"},{"internalType":"address[]","name":"signers","type":"address[]"}],"internalType":"struct IDiesisPerpDeploy.MetadataKeysetV1","name":"keyset","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint256","name":"maxOpenInterest","type":"uint256"},{"internalType":"uint256","name":"initialMark","type":"uint256"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"}],"name":"initializePerpMarketV1","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint256","name":"maxOpenInterest","type":"uint256"},{"internalType":"uint256","name":"initialMark","type":"uint256"},{"components":[{"internalType":"uint64","name":"revision","type":"uint64"},{"internalType":"uint16","name":"backstopTopupBps","type":"uint16"},{"components":[{"internalType":"uint64","name":"maxNotional","type":"uint64"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"},{"internalType":"uint16","name":"maintenanceMarginBps","type":"uint16"}],"internalType":"struct IDiesisPerpDeploy.RiskTierInputV1[]","name":"tiers","type":"tuple[]"}],"internalType":"struct IDiesisPerpDeploy.PerpPolicyV1","name":"policy","type":"tuple"},{"components":[{"internalType":"uint64","name":"epoch","type":"uint64"},{"internalType":"uint8","name":"threshold","type":"uint8"},{"internalType":"address[]","name":"signers","type":"address[]"}],"internalType":"struct IDiesisPerpDeploy.MetadataKeysetV1","name":"keyset","type":"tuple"}],"name":"initializePerpMarketV2","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"initiateDelist","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint16","name":"maxOrders","type":"uint16"},{"internalType":"uint16","name":"maxPositions","type":"uint16"}],"name":"preparePerpMarketCloseV1","outputs":[{"internalType":"bool","name":"readyToFinalize","type":"bool"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"promoteToLive","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"expectedRevision","type":"uint64"},{"internalType":"uint64","name":"expectedKeysetEpoch","type":"uint64"},{"internalType":"uint16","name":"backstopTopupBps","type":"uint16"},{"components":[{"internalType":"uint64","name":"maxNotional","type":"uint64"},{"internalType":"uint8","name":"maxLeverage","type":"uint8"},{"internalType":"uint16","name":"maintenanceMarginBps","type":"uint16"}],"internalType":"struct IDiesisPerpDeploy.RiskTierInputV1[]","name":"tiers","type":"tuple[]"},{"internalType":"address[]","name":"nextSigners","type":"address[]"},{"internalType":"uint8","name":"nextThreshold","type":"uint8"},{"components":[{"internalType":"address","name":"signer","type":"address"},{"internalType":"bytes32","name":"r","type":"bytes32"},{"internalType":"bytes32","name":"s","type":"bytes32"},{"internalType":"uint8","name":"v","type":"uint8"}],"internalType":"struct IDiesisPerpDeploy.MetadataSignatureV1[]","name":"signatures","type":"tuple[]"}],"name":"proposePerpPolicyV1","outputs":[{"internalType":"bytes32","name":"proposalId","type":"bytes32"},{"internalType":"uint64","name":"executeAfter","type":"uint64"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"address","name":"operator","type":"address"},{"internalType":"bytes32","name":"registrationDigest","type":"bytes32"},{"internalType":"bytes32","name":"evidenceHash","type":"bytes32"}],"name":"recordAuctionWin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"liveAtBlock","type":"uint64"}],"name":"Activated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"operator","type":"address"}],"name":"AuctionWinRecorded","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"Closed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"windowCloseBlock","type":"uint64"}],"name":"Delisting","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"LiveStarted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint16","name":"ordersCancelled","type":"uint16"},{"indexed":false,"internalType":"uint16","name":"positionsSettled","type":"uint16"},{"indexed":false,"internalType":"bool","name":"readyToFinalize","type":"bool"}],"name":"PerpMarketClosePreparedV1","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"PerpMarketInitializedV1","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"bytes32","name":"policyHash","type":"bytes32"},{"indexed":false,"internalType":"bytes32","name":"keysetHash","type":"bytes32"}],"name":"PerpMarketInitializedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint8","name":"reason","type":"uint8"}],"name":"Slashed","type":"event"},{"inputs":[],"name":"DeadlineExceeded","type":"error"},{"inputs":[],"name":"InvalidStateTransition","type":"error"},{"inputs":[],"name":"NoSuchMarket","type":"error"},{"inputs":[],"name":"PerpDeployCallFailed","type":"error"},{"inputs":[],"name":"WrongOperator","type":"error"}]`
 
 // Canonical signatures of the IDiesisPerpDeploy contract's functions, events, and errors.
 const (
-	IDiesisPerpDeployApplyPerpAbandonmentSignature             = "applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)"
-	IDiesisPerpDeployApplySlashSignature                       = "applySlash(bytes32,uint8)"
-	IDiesisPerpDeployDeployPerpSignature                       = "deployPerp(bytes32,bytes32,bytes,bytes,bytes)"
-	IDiesisPerpDeployExpireNextUnactivatedPerpSignature        = "expireNextUnactivatedPerp()"
-	IDiesisPerpDeployExpireUnactivatedPerpSignature            = "expireUnactivatedPerp(bytes32)"
-	IDiesisPerpDeployFinalizeCloseSignature                    = "finalizeClose(bytes32)"
-	IDiesisPerpDeployFinalizePerpPolicySignature               = "finalizePerpPolicy(bytes32,uint64,bytes32)"
-	IDiesisPerpDeployGetDeploymentStateSignature               = "getDeploymentState(bytes32)"
-	IDiesisPerpDeployGetMarketDeploymentStateSignature         = "getMarketDeploymentState(bytes32)"
-	IDiesisPerpDeployGetOperatorBalanceSignature               = "getOperatorBalance(address)"
-	IDiesisPerpDeployGetPerpPolicySignature                    = "getPerpPolicy(bytes32)"
-	IDiesisPerpDeployInitializeBasicPerpMarketSignature        = "initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)"
-	IDiesisPerpDeployInitializePolicyPerpMarketSignature       = "initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))"
-	IDiesisPerpDeployInitializePricedPerpMarketSignature       = "initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))"
-	IDiesisPerpDeployInitiateDelistSignature                   = "initiateDelist(bytes32)"
-	IDiesisPerpDeployInstallPricedOracleDescriptorSignature    = "installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)"
-	IDiesisPerpDeployPreparePerpMarketCloseSignature           = "preparePerpMarketClose(bytes32,uint16,uint16)"
-	IDiesisPerpDeployPromoteToLiveSignature                    = "promoteToLive(bytes32)"
-	IDiesisPerpDeployProposePerpPolicySignature                = "proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])"
-	IDiesisPerpDeployRecordAuctionWinSignature                 = "recordAuctionWin(bytes32,address,bytes32,bytes32)"
-	IDiesisPerpDeployActivatedEventSignature                   = "Activated(bytes32,uint64)"
-	IDiesisPerpDeployAuctionWinRecordedEventSignature          = "AuctionWinRecorded(bytes32,address)"
-	IDiesisPerpDeployBasicPerpMarketInitializedEventSignature  = "BasicPerpMarketInitialized(bytes32)"
-	IDiesisPerpDeployClosedEventSignature                      = "Closed(bytes32)"
-	IDiesisPerpDeployDelistingEventSignature                   = "Delisting(bytes32,uint64)"
-	IDiesisPerpDeployLiveStartedEventSignature                 = "LiveStarted(bytes32)"
-	IDiesisPerpDeployPerpMarketClosePreparedEventSignature     = "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)"
-	IDiesisPerpDeployPolicyPerpMarketInitializedEventSignature = "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)"
-	IDiesisPerpDeploySlashedEventSignature                     = "Slashed(bytes32,uint8)"
-	IDiesisPerpDeployDeadlineExceededErrorSignature            = "DeadlineExceeded()"
-	IDiesisPerpDeployInvalidStateTransitionErrorSignature      = "InvalidStateTransition()"
-	IDiesisPerpDeployNoSuchMarketErrorSignature                = "NoSuchMarket()"
-	IDiesisPerpDeployPerpDeployCallFailedErrorSignature        = "PerpDeployCallFailed()"
-	IDiesisPerpDeployWrongOperatorErrorSignature               = "WrongOperator()"
+	IDiesisPerpDeployApplyPerpAbandonmentV1Signature         = "applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)"
+	IDiesisPerpDeployApplySlashSignature                     = "applySlash(bytes32,uint8)"
+	IDiesisPerpDeployDeployPerpSignature                     = "deployPerp(bytes32,bytes32,bytes,bytes,bytes)"
+	IDiesisPerpDeployExpireNextUnactivatedPerpV1Signature    = "expireNextUnactivatedPerpV1()"
+	IDiesisPerpDeployExpireUnactivatedPerpV1Signature        = "expireUnactivatedPerpV1(bytes32)"
+	IDiesisPerpDeployFinalizeCloseSignature                  = "finalizeClose(bytes32)"
+	IDiesisPerpDeployFinalizePerpPolicyV1Signature           = "finalizePerpPolicyV1(bytes32,uint64,bytes32)"
+	IDiesisPerpDeployGetDeploymentStateSignature             = "getDeploymentState(bytes32)"
+	IDiesisPerpDeployGetMarketDeploymentStateSignature       = "getMarketDeploymentState(bytes32)"
+	IDiesisPerpDeployGetOperatorBalanceSignature             = "getOperatorBalance(address)"
+	IDiesisPerpDeployGetPerpPolicyV1Signature                = "getPerpPolicyV1(bytes32)"
+	IDiesisPerpDeployInitializePerpMarketV1Signature         = "initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)"
+	IDiesisPerpDeployInitializePerpMarketV2Signature         = "initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))"
+	IDiesisPerpDeployInitiateDelistSignature                 = "initiateDelist(bytes32)"
+	IDiesisPerpDeployPreparePerpMarketCloseV1Signature       = "preparePerpMarketCloseV1(bytes32,uint16,uint16)"
+	IDiesisPerpDeployPromoteToLiveSignature                  = "promoteToLive(bytes32)"
+	IDiesisPerpDeployProposePerpPolicyV1Signature            = "proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])"
+	IDiesisPerpDeployRecordAuctionWinSignature               = "recordAuctionWin(bytes32,address,bytes32,bytes32)"
+	IDiesisPerpDeployActivatedEventSignature                 = "Activated(bytes32,uint64)"
+	IDiesisPerpDeployAuctionWinRecordedEventSignature        = "AuctionWinRecorded(bytes32,address)"
+	IDiesisPerpDeployClosedEventSignature                    = "Closed(bytes32)"
+	IDiesisPerpDeployDelistingEventSignature                 = "Delisting(bytes32,uint64)"
+	IDiesisPerpDeployLiveStartedEventSignature               = "LiveStarted(bytes32)"
+	IDiesisPerpDeployPerpMarketClosePreparedV1EventSignature = "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)"
+	IDiesisPerpDeployPerpMarketInitializedV1EventSignature   = "PerpMarketInitializedV1(bytes32)"
+	IDiesisPerpDeployPerpMarketInitializedV2EventSignature   = "PerpMarketInitializedV2(bytes32,bytes32,bytes32)"
+	IDiesisPerpDeploySlashedEventSignature                   = "Slashed(bytes32,uint8)"
+	IDiesisPerpDeployDeadlineExceededErrorSignature          = "DeadlineExceeded()"
+	IDiesisPerpDeployInvalidStateTransitionErrorSignature    = "InvalidStateTransition()"
+	IDiesisPerpDeployNoSuchMarketErrorSignature              = "NoSuchMarket()"
+	IDiesisPerpDeployPerpDeployCallFailedErrorSignature      = "PerpDeployCallFailed()"
+	IDiesisPerpDeployWrongOperatorErrorSignature             = "WrongOperator()"
 )
 
 // Selectors and event topics of the IDiesisPerpDeploy contract.
 var (
-	IDiesisPerpDeployApplyPerpAbandonmentSelector          = [4]byte{0xc6, 0xe9, 0x1b, 0xa7}
-	IDiesisPerpDeployApplySlashSelector                    = [4]byte{0x36, 0xe7, 0xcd, 0x4e}
-	IDiesisPerpDeployDeployPerpSelector                    = [4]byte{0x6f, 0xd9, 0x5f, 0x59}
-	IDiesisPerpDeployExpireNextUnactivatedPerpSelector     = [4]byte{0x38, 0x7b, 0xe7, 0x52}
-	IDiesisPerpDeployExpireUnactivatedPerpSelector         = [4]byte{0x72, 0xa0, 0x0f, 0xd8}
-	IDiesisPerpDeployFinalizeCloseSelector                 = [4]byte{0xb5, 0x89, 0xdb, 0x7b}
-	IDiesisPerpDeployFinalizePerpPolicySelector            = [4]byte{0x9a, 0x40, 0x08, 0xd3}
-	IDiesisPerpDeployGetDeploymentStateSelector            = [4]byte{0x89, 0xd9, 0xe0, 0xd5}
-	IDiesisPerpDeployGetMarketDeploymentStateSelector      = [4]byte{0xc0, 0x26, 0x5a, 0xf7}
-	IDiesisPerpDeployGetOperatorBalanceSelector            = [4]byte{0xf6, 0xbe, 0x93, 0x33}
-	IDiesisPerpDeployGetPerpPolicySelector                 = [4]byte{0xf0, 0x7b, 0x7c, 0x02}
-	IDiesisPerpDeployInitializeBasicPerpMarketSelector     = [4]byte{0x03, 0x48, 0x54, 0x32}
-	IDiesisPerpDeployInitializePolicyPerpMarketSelector    = [4]byte{0x79, 0xa6, 0xa4, 0x77}
-	IDiesisPerpDeployInitializePricedPerpMarketSelector    = [4]byte{0x74, 0xff, 0x5e, 0x86}
-	IDiesisPerpDeployInitiateDelistSelector                = [4]byte{0xf0, 0xc6, 0x83, 0x8b}
-	IDiesisPerpDeployInstallPricedOracleDescriptorSelector = [4]byte{0xdb, 0x77, 0x80, 0x3b}
-	IDiesisPerpDeployPreparePerpMarketCloseSelector        = [4]byte{0x05, 0xe0, 0x69, 0xd5}
-	IDiesisPerpDeployPromoteToLiveSelector                 = [4]byte{0x4d, 0xf6, 0x52, 0xde}
-	IDiesisPerpDeployProposePerpPolicySelector             = [4]byte{0xe6, 0x9d, 0x2d, 0xf8}
-	IDiesisPerpDeployRecordAuctionWinSelector              = [4]byte{0xf3, 0xe7, 0x0d, 0x85}
-	IDiesisPerpDeployActivatedEventTopic                   = common.HexToHash("0x4be2aa163c90a29abb163cf53a1e33002167556c5c8772241d3b5a9c8d232fc6")
-	IDiesisPerpDeployAuctionWinRecordedEventTopic          = common.HexToHash("0x4264cde79ea237476aa133bff675c85cc1a2e8f3ef5b5c73744d0f7450e14504")
-	IDiesisPerpDeployBasicPerpMarketInitializedEventTopic  = common.HexToHash("0x8ed4a782ada6aeb6b27230c6be1cc205df314b153e77cc29e9f4fb9f0d60aebb")
-	IDiesisPerpDeployClosedEventTopic                      = common.HexToHash("0x7b6ac8bce3193cb9464e9070476bf8926e449f5f743f8c7578eea15265467d79")
-	IDiesisPerpDeployDelistingEventTopic                   = common.HexToHash("0xc634af1d880038d6503d22af5fd348d19cbae5f153ac1e31088d32ac8f77b8ed")
-	IDiesisPerpDeployLiveStartedEventTopic                 = common.HexToHash("0xe8b5e8710b78486516de984c3ccc804dec98c920471c7c17aa664c50f2ae9838")
-	IDiesisPerpDeployPerpMarketClosePreparedEventTopic     = common.HexToHash("0x5ddbb5614e90260d3ac9da4d0926a1c69cb6e3ad9461650a61be186dc0f5ed6d")
-	IDiesisPerpDeployPolicyPerpMarketInitializedEventTopic = common.HexToHash("0x578f90f2924a4aec498933f49a45d147533da03409ff3d9cab2d47a31a4d863d")
-	IDiesisPerpDeploySlashedEventTopic                     = common.HexToHash("0x1a18f94eafecf1c6a90482d1b45d092101e982fe85bab0d2ece418ba33bd0c82")
-	IDiesisPerpDeployDeadlineExceededErrorSelector         = [4]byte{0x55, 0x98, 0x95, 0xa3}
-	IDiesisPerpDeployInvalidStateTransitionErrorSelector   = [4]byte{0x8f, 0x9a, 0x78, 0x0c}
-	IDiesisPerpDeployNoSuchMarketErrorSelector             = [4]byte{0xac, 0x8a, 0x2f, 0x48}
-	IDiesisPerpDeployPerpDeployCallFailedErrorSelector     = [4]byte{0xeb, 0x4f, 0x49, 0xdb}
-	IDiesisPerpDeployWrongOperatorErrorSelector            = [4]byte{0x2b, 0x3b, 0x1a, 0xdd}
+	IDiesisPerpDeployApplyPerpAbandonmentV1Selector      = [4]byte{0x44, 0x0c, 0x9c, 0xe4}
+	IDiesisPerpDeployApplySlashSelector                  = [4]byte{0x36, 0xe7, 0xcd, 0x4e}
+	IDiesisPerpDeployDeployPerpSelector                  = [4]byte{0x6f, 0xd9, 0x5f, 0x59}
+	IDiesisPerpDeployExpireNextUnactivatedPerpV1Selector = [4]byte{0x0e, 0x96, 0xe9, 0x09}
+	IDiesisPerpDeployExpireUnactivatedPerpV1Selector     = [4]byte{0x15, 0x72, 0x34, 0x1b}
+	IDiesisPerpDeployFinalizeCloseSelector               = [4]byte{0xb5, 0x89, 0xdb, 0x7b}
+	IDiesisPerpDeployFinalizePerpPolicyV1Selector        = [4]byte{0x86, 0xc0, 0xa2, 0x4e}
+	IDiesisPerpDeployGetDeploymentStateSelector          = [4]byte{0x89, 0xd9, 0xe0, 0xd5}
+	IDiesisPerpDeployGetMarketDeploymentStateSelector    = [4]byte{0xc0, 0x26, 0x5a, 0xf7}
+	IDiesisPerpDeployGetOperatorBalanceSelector          = [4]byte{0xf6, 0xbe, 0x93, 0x33}
+	IDiesisPerpDeployGetPerpPolicyV1Selector             = [4]byte{0xb5, 0xeb, 0xef, 0xbd}
+	IDiesisPerpDeployInitializePerpMarketV1Selector      = [4]byte{0xe1, 0x9f, 0xe6, 0x1c}
+	IDiesisPerpDeployInitializePerpMarketV2Selector      = [4]byte{0xdf, 0x4c, 0x85, 0x1f}
+	IDiesisPerpDeployInitiateDelistSelector              = [4]byte{0xf0, 0xc6, 0x83, 0x8b}
+	IDiesisPerpDeployPreparePerpMarketCloseV1Selector    = [4]byte{0x4d, 0x67, 0xfa, 0x55}
+	IDiesisPerpDeployPromoteToLiveSelector               = [4]byte{0x4d, 0xf6, 0x52, 0xde}
+	IDiesisPerpDeployProposePerpPolicyV1Selector         = [4]byte{0x1d, 0xf2, 0x1b, 0x1c}
+	IDiesisPerpDeployRecordAuctionWinSelector            = [4]byte{0xf3, 0xe7, 0x0d, 0x85}
+	IDiesisPerpDeployActivatedEventTopic                 = common.HexToHash("0x4be2aa163c90a29abb163cf53a1e33002167556c5c8772241d3b5a9c8d232fc6")
+	IDiesisPerpDeployAuctionWinRecordedEventTopic        = common.HexToHash("0x4264cde79ea237476aa133bff675c85cc1a2e8f3ef5b5c73744d0f7450e14504")
+	IDiesisPerpDeployClosedEventTopic                    = common.HexToHash("0x7b6ac8bce3193cb9464e9070476bf8926e449f5f743f8c7578eea15265467d79")
+	IDiesisPerpDeployDelistingEventTopic                 = common.HexToHash("0xc634af1d880038d6503d22af5fd348d19cbae5f153ac1e31088d32ac8f77b8ed")
+	IDiesisPerpDeployLiveStartedEventTopic               = common.HexToHash("0xe8b5e8710b78486516de984c3ccc804dec98c920471c7c17aa664c50f2ae9838")
+	IDiesisPerpDeployPerpMarketClosePreparedV1EventTopic = common.HexToHash("0x117ace778384c5297b6d983d8c36978b771db2a21cef458d9f2ee2709dcd5e40")
+	IDiesisPerpDeployPerpMarketInitializedV1EventTopic   = common.HexToHash("0xd453dec56e0945cf9b3fceb927bd4c84bcb1bcbf27b1fa0ecb44a29b2e124cce")
+	IDiesisPerpDeployPerpMarketInitializedV2EventTopic   = common.HexToHash("0x5c97bb0eda07f3e36a297c1748da18db057fa3223a9847438f679eca067e4676")
+	IDiesisPerpDeploySlashedEventTopic                   = common.HexToHash("0x1a18f94eafecf1c6a90482d1b45d092101e982fe85bab0d2ece418ba33bd0c82")
+	IDiesisPerpDeployDeadlineExceededErrorSelector       = [4]byte{0x55, 0x98, 0x95, 0xa3}
+	IDiesisPerpDeployInvalidStateTransitionErrorSelector = [4]byte{0x8f, 0x9a, 0x78, 0x0c}
+	IDiesisPerpDeployNoSuchMarketErrorSelector           = [4]byte{0xac, 0x8a, 0x2f, 0x48}
+	IDiesisPerpDeployPerpDeployCallFailedErrorSelector   = [4]byte{0xeb, 0x4f, 0x49, 0xdb}
+	IDiesisPerpDeployWrongOperatorErrorSelector          = [4]byte{0x2b, 0x3b, 0x1a, 0xdd}
 )
 
 // IDiesisPerpDeployDeploymentInfo is the Go form of the DeploymentInfo tuple.
@@ -104,40 +100,40 @@ type IDiesisPerpDeployDeploymentInfo struct {
 	SlashReason         uint8
 }
 
-// IDiesisPerpDeployRiskTierInput is the Go form of the RiskTierInput tuple.
-type IDiesisPerpDeployRiskTierInput struct {
+// IDiesisPerpDeployRiskTierInputV1 is the Go form of the RiskTierInputV1 tuple.
+type IDiesisPerpDeployRiskTierInputV1 struct {
 	MaxNotional          uint64
 	MaxLeverage          uint8
 	MaintenanceMarginBps uint16
 }
 
-// IDiesisPerpDeployPerpPolicy is the Go form of the PerpPolicy tuple.
-type IDiesisPerpDeployPerpPolicy struct {
+// IDiesisPerpDeployPerpPolicyV1 is the Go form of the PerpPolicyV1 tuple.
+type IDiesisPerpDeployPerpPolicyV1 struct {
 	Revision         uint64
 	BackstopTopupBps uint16
-	Tiers            []IDiesisPerpDeployRiskTierInput
+	Tiers            []IDiesisPerpDeployRiskTierInputV1
 }
 
-// IDiesisPerpDeployMetadataKeyset is the Go form of the MetadataKeyset tuple.
-type IDiesisPerpDeployMetadataKeyset struct {
+// IDiesisPerpDeployMetadataKeysetV1 is the Go form of the MetadataKeysetV1 tuple.
+type IDiesisPerpDeployMetadataKeysetV1 struct {
 	Epoch     uint64
 	Threshold uint8
 	Signers   []common.Address
 }
 
-// IDiesisPerpDeployMetadataSignature is the Go form of the MetadataSignature tuple.
-type IDiesisPerpDeployMetadataSignature struct {
+// IDiesisPerpDeployMetadataSignatureV1 is the Go form of the MetadataSignatureV1 tuple.
+type IDiesisPerpDeployMetadataSignatureV1 struct {
 	Signer common.Address
 	R      [32]byte
 	S      [32]byte
 	V      uint8
 }
 
-// IDiesisPerpDeployApplyPerpAbandonmentParams holds the arguments of applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32).
+// IDiesisPerpDeployApplyPerpAbandonmentV1Params holds the arguments of applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32).
 //
 // Apply one consensus-attested perpetual-market abandonment transition.
 // Native-runtime only: the dispatcher accepts this fixed-width selector only from the system caller (`address(0)`).
-type IDiesisPerpDeployApplyPerpAbandonmentParams struct {
+type IDiesisPerpDeployApplyPerpAbandonmentV1Params struct {
 	MarketId           [32]byte
 	ParentHash         [32]byte
 	BlockNumber        uint64
@@ -169,7 +165,7 @@ type IDiesisPerpDeployApplySlashParams struct {
 // IDiesisPerpDeployDeployPerpParams holds the arguments of deployPerp(bytes32,bytes32,bytes,bytes,bytes).
 //
 // Sole production deployment path for a settled slot.
-// Caller must be the recorded operator. The runtime validates all dynamic fields before ABI allocation and requires their canonical combined commitment to equal the auction registration evidence. For a priced registration, sourceList is exactly ASCII "diesis.exchange.oracle-source-configuration.v2" followed by the 32-byte descriptor commitment and the 32-byte source-set hash. Legacy sourceList bytes stay opaque. Metadata and signatures stay opaque; signature bytes are not validated as attestations here.
+// Caller must be the recorded operator. The runtime validates all dynamic fields before ABI allocation and requires their canonical combined commitment to equal the auction registration evidence. The fields are opaque bytes: this version does not parse them or validate the signature bytes as attestations.
 type IDiesisPerpDeployDeployPerpParams struct {
 	SlotId     [32]byte
 	MarketId   [32]byte
@@ -178,11 +174,11 @@ type IDiesisPerpDeployDeployPerpParams struct {
 	Signatures []byte
 }
 
-// IDiesisPerpDeployExpireUnactivatedPerpParams holds the arguments of expireUnactivatedPerp(bytes32).
+// IDiesisPerpDeployExpireUnactivatedPerpV1Params holds the arguments of expireUnactivatedPerpV1(bytes32).
 //
 // Expire one incomplete auction deployment after its deadline.
 // Native-runtime only. This covers both an untouched winner and a cooling/live deployment that never completed canonical market initialization. Missing bonds close without slashing; a posted bond is atomically slashed before the deployment record closes.
-type IDiesisPerpDeployExpireUnactivatedPerpParams struct {
+type IDiesisPerpDeployExpireUnactivatedPerpV1Params struct {
 	MarketId [32]byte
 }
 
@@ -194,10 +190,10 @@ type IDiesisPerpDeployFinalizeCloseParams struct {
 	MarketId [32]byte
 }
 
-// IDiesisPerpDeployFinalizePerpPolicyParams holds the arguments of finalizePerpPolicy(bytes32,uint64,bytes32).
+// IDiesisPerpDeployFinalizePerpPolicyV1Params holds the arguments of finalizePerpPolicyV1(bytes32,uint64,bytes32).
 //
 // Apply one due, system-owned perpetual policy proposal.
-type IDiesisPerpDeployFinalizePerpPolicyParams struct {
+type IDiesisPerpDeployFinalizePerpPolicyV1Params struct {
 	MarketId   [32]byte
 	Revision   uint64
 	ProposalId [32]byte
@@ -225,18 +221,18 @@ type IDiesisPerpDeployGetOperatorBalanceParams struct {
 	Operator common.Address
 }
 
-// IDiesisPerpDeployGetPerpPolicyParams holds the arguments of getPerpPolicy(bytes32).
+// IDiesisPerpDeployGetPerpPolicyV1Params holds the arguments of getPerpPolicyV1(bytes32).
 //
 // Read the active perpetual policy through the native precompile.
 // M0 freezes the selector and structured return schema. Native policy read implementation remains deferred to X4b M2.
-type IDiesisPerpDeployGetPerpPolicyParams struct {
+type IDiesisPerpDeployGetPerpPolicyV1Params struct {
 	MarketId [32]byte
 }
 
-// IDiesisPerpDeployInitializeBasicPerpMarketParams holds the arguments of initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8).
+// IDiesisPerpDeployInitializePerpMarketV1Params holds the arguments of initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8).
 //
 // Materialize a live auction deployment into the canonical market and clearing registries. `initialMark` is an unscaled tick price.
-type IDiesisPerpDeployInitializeBasicPerpMarketParams struct {
+type IDiesisPerpDeployInitializePerpMarketV1Params struct {
 	BaseToken       common.Address
 	QuoteToken      common.Address
 	TickSize        uint64
@@ -246,35 +242,19 @@ type IDiesisPerpDeployInitializeBasicPerpMarketParams struct {
 	MaxLeverage     uint8
 }
 
-// IDiesisPerpDeployInitializePolicyPerpMarketParams holds the arguments of initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[])).
+// IDiesisPerpDeployInitializePerpMarketV2Params holds the arguments of initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[])).
 //
 // Atomically initialize the market and its first policy/keyset.
 // This freezes the public V2 wire contract only. Native validation, registry writes, and idempotence are introduced by X4b M2.
-type IDiesisPerpDeployInitializePolicyPerpMarketParams struct {
+type IDiesisPerpDeployInitializePerpMarketV2Params struct {
 	BaseToken       common.Address
 	QuoteToken      common.Address
 	TickSize        uint64
 	LotSize         uint64
 	MaxOpenInterest *big.Int
 	InitialMark     *big.Int
-	Policy          IDiesisPerpDeployPerpPolicy
-	Keyset          IDiesisPerpDeployMetadataKeyset
-}
-
-// IDiesisPerpDeployInitializePricedPerpMarketParams holds the arguments of initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[])).
-//
-// Initialize a priced market and its first policy/keyset atomically.
-// Requires the retained accepted version-one listing identity and matching nonzero denominator. The denominator divides lotSize. maxOpenInterest is full-width canonical q/priceDenominator size; initialMark is p in immutable market price units. Clearing stores its scaled p*PRICE_SCALE mirror. This returns one bytes32 market id.
-type IDiesisPerpDeployInitializePricedPerpMarketParams struct {
-	BaseToken        common.Address
-	QuoteToken       common.Address
-	TickSize         uint64
-	LotSize          uint64
-	PriceDenominator uint64
-	MaxOpenInterest  *big.Int
-	InitialMark      *big.Int
-	Policy           IDiesisPerpDeployPerpPolicy
-	Keyset           IDiesisPerpDeployMetadataKeyset
+	Policy          IDiesisPerpDeployPerpPolicyV1
+	Keyset          IDiesisPerpDeployMetadataKeysetV1
 }
 
 // IDiesisPerpDeployInitiateDelistParams holds the arguments of initiateDelist(bytes32).
@@ -285,23 +265,11 @@ type IDiesisPerpDeployInitiateDelistParams struct {
 	MarketId [32]byte
 }
 
-// IDiesisPerpDeployInstallPricedOracleDescriptorParams holds the arguments of installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32).
-//
-// Install the immutable authenticated priced oracle descriptor.
-// Caller must be the accepted operator of an initialized Live priced deployment. Decimals are explicit and at most 77. roundingPolicy must be one, nearest tick with ties toward the lower tick. sourceSetHash must be nonzero. Its descriptor-bound configuration commitment must equal accepted deployment evidence.sourceListHash. Identical retries return no data; conflicting metadata reverts.
-type IDiesisPerpDeployInstallPricedOracleDescriptorParams struct {
-	MarketId       [32]byte
-	BaseDecimals   uint8
-	QuoteDecimals  uint8
-	RoundingPolicy uint8
-	SourceSetHash  [32]byte
-}
-
-// IDiesisPerpDeployPreparePerpMarketCloseParams holds the arguments of preparePerpMarketClose(bytes32,uint16,uint16).
+// IDiesisPerpDeployPreparePerpMarketCloseV1Params holds the arguments of preparePerpMarketCloseV1(bytes32,uint16,uint16).
 //
 // Advance one bounded step of market-close preparation.
 // Cancels open orders with exact reserve release, settles funding, and closes or transfers residual positions in restart-safe chunks, charging a hard bound before mutation. Progress is persisted to the canonical close cursor so repeated calls resume deterministically. A `Slashed` market may be progressed permissionlessly because no caller-controlled economic transition remains after slashing. `finalizeClose` may only succeed once this returns `true`. Later tasks implement the continuation; this freezes the release selector and bounded argument layout.
-type IDiesisPerpDeployPreparePerpMarketCloseParams struct {
+type IDiesisPerpDeployPreparePerpMarketCloseV1Params struct {
 	MarketId     [32]byte
 	MaxOrders    uint16
 	MaxPositions uint16
@@ -315,19 +283,19 @@ type IDiesisPerpDeployPromoteToLiveParams struct {
 	MarketId [32]byte
 }
 
-// IDiesisPerpDeployProposePerpPolicyParams holds the arguments of proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[]).
+// IDiesisPerpDeployProposePerpPolicyV1Params holds the arguments of proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[]).
 //
 // Propose a timelocked, current-keyset-attested policy update.
 // Signature validation and timelock persistence are introduced by X4b M2; this packet intentionally freezes only the ABI.
-type IDiesisPerpDeployProposePerpPolicyParams struct {
+type IDiesisPerpDeployProposePerpPolicyV1Params struct {
 	MarketId            [32]byte
 	ExpectedRevision    uint64
 	ExpectedKeysetEpoch uint64
 	BackstopTopupBps    uint16
-	Tiers               []IDiesisPerpDeployRiskTierInput
+	Tiers               []IDiesisPerpDeployRiskTierInputV1
 	NextSigners         []common.Address
 	NextThreshold       uint8
-	Signatures          []IDiesisPerpDeployMetadataSignature
+	Signatures          []IDiesisPerpDeployMetadataSignatureV1
 }
 
 // IDiesisPerpDeployRecordAuctionWinParams holds the arguments of recordAuctionWin(bytes32,address,bytes32,bytes32).
@@ -353,11 +321,6 @@ type IDiesisPerpDeployAuctionWinRecordedEvent struct {
 	Operator common.Address
 }
 
-// IDiesisPerpDeployBasicPerpMarketInitializedEvent holds the fields of the BasicPerpMarketInitialized(bytes32) event.
-type IDiesisPerpDeployBasicPerpMarketInitializedEvent struct {
-	MarketId [32]byte
-}
-
 // IDiesisPerpDeployClosedEvent holds the fields of the Closed(bytes32) event.
 type IDiesisPerpDeployClosedEvent struct {
 	MarketId [32]byte
@@ -374,16 +337,21 @@ type IDiesisPerpDeployLiveStartedEvent struct {
 	MarketId [32]byte
 }
 
-// IDiesisPerpDeployPerpMarketClosePreparedEvent holds the fields of the PerpMarketClosePrepared(bytes32,uint16,uint16,bool) event.
-type IDiesisPerpDeployPerpMarketClosePreparedEvent struct {
+// IDiesisPerpDeployPerpMarketClosePreparedV1Event holds the fields of the PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool) event.
+type IDiesisPerpDeployPerpMarketClosePreparedV1Event struct {
 	MarketId         [32]byte
 	OrdersCancelled  uint16
 	PositionsSettled uint16
 	ReadyToFinalize  bool
 }
 
-// IDiesisPerpDeployPolicyPerpMarketInitializedEvent holds the fields of the PolicyPerpMarketInitialized(bytes32,bytes32,bytes32) event.
-type IDiesisPerpDeployPolicyPerpMarketInitializedEvent struct {
+// IDiesisPerpDeployPerpMarketInitializedV1Event holds the fields of the PerpMarketInitializedV1(bytes32) event.
+type IDiesisPerpDeployPerpMarketInitializedV1Event struct {
+	MarketId [32]byte
+}
+
+// IDiesisPerpDeployPerpMarketInitializedV2Event holds the fields of the PerpMarketInitializedV2(bytes32,bytes32,bytes32) event.
+type IDiesisPerpDeployPerpMarketInitializedV2Event struct {
 	MarketId   [32]byte
 	PolicyHash [32]byte
 	KeysetHash [32]byte
@@ -492,25 +460,25 @@ func DeployIDiesisPerpDeployBinding(opts *bind.TransactOpts, backend bind.Contra
 	return address, tx, binding, nil
 }
 
-// EncodeApplyPerpAbandonment encodes calldata for "applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)".
-func (c *IDiesisPerpDeployBinding) EncodeApplyPerpAbandonment(params IDiesisPerpDeployApplyPerpAbandonmentParams) ([]byte, error) {
-	method, err := c.method("applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
+// EncodeApplyPerpAbandonmentV1 encodes calldata for "applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)".
+func (c *IDiesisPerpDeployBinding) EncodeApplyPerpAbandonmentV1(params IDiesisPerpDeployApplyPerpAbandonmentV1Params) ([]byte, error) {
+	method, err := c.method("applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.ParentHash, params.BlockNumber, params.PolicyEpoch, params.PolicyHash, params.WindowStart, params.WindowEnd, params.FilledVolume, params.OperatorFees, params.LastMetadataUpdate, params.InputHash, params.CommitteeEpoch, params.CommitteeIdentity, params.QuorumPower, params.AttestingPower, params.VoterCount, params.EvidenceHash)
 }
 
-// DecodeApplyPerpAbandonmentResult validates the empty return data of "applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)".
-func (c *IDiesisPerpDeployBinding) DecodeApplyPerpAbandonmentResult(data []byte) error {
+// DecodeApplyPerpAbandonmentV1Result validates the empty return data of "applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)".
+func (c *IDiesisPerpDeployBinding) DecodeApplyPerpAbandonmentV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
+		return fmt.Errorf("unexpected return data for %s", "applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
 	}
 	return nil
 }
 
-// ApplyPerpAbandonment submits "applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) ApplyPerpAbandonment(opts *bind.TransactOpts, params IDiesisPerpDeployApplyPerpAbandonmentParams) (*types.Transaction, error) {
+// ApplyPerpAbandonmentV1 submits "applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) ApplyPerpAbandonmentV1(opts *bind.TransactOpts, params IDiesisPerpDeployApplyPerpAbandonmentV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -518,9 +486,9 @@ func (c *IDiesisPerpDeployBinding) ApplyPerpAbandonment(opts *bind.TransactOpts,
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
 	}
-	method, err := c.method("applyPerpAbandonment(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
+	method, err := c.method("applyPerpAbandonmentV1(bytes32,bytes32,uint64,uint64,bytes32,uint64,uint64,uint256,uint256,uint64,bytes32,uint64,bytes32,uint64,uint64,uint16,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -616,25 +584,25 @@ func (c *IDiesisPerpDeployBinding) DeployPerp(opts *bind.TransactOpts, params ID
 	return c.bound.Transact(opts, method.Name, params.SlotId, params.MarketId, params.SourceList, params.Metadata, params.Signatures)
 }
 
-// EncodeExpireNextUnactivatedPerp encodes calldata for "expireNextUnactivatedPerp()".
-func (c *IDiesisPerpDeployBinding) EncodeExpireNextUnactivatedPerp() ([]byte, error) {
-	method, err := c.method("expireNextUnactivatedPerp()")
+// EncodeExpireNextUnactivatedPerpV1 encodes calldata for "expireNextUnactivatedPerpV1()".
+func (c *IDiesisPerpDeployBinding) EncodeExpireNextUnactivatedPerpV1() ([]byte, error) {
+	method, err := c.method("expireNextUnactivatedPerpV1()")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name)
 }
 
-// DecodeExpireNextUnactivatedPerpResult validates the empty return data of "expireNextUnactivatedPerp()".
-func (c *IDiesisPerpDeployBinding) DecodeExpireNextUnactivatedPerpResult(data []byte) error {
+// DecodeExpireNextUnactivatedPerpV1Result validates the empty return data of "expireNextUnactivatedPerpV1()".
+func (c *IDiesisPerpDeployBinding) DecodeExpireNextUnactivatedPerpV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "expireNextUnactivatedPerp()")
+		return fmt.Errorf("unexpected return data for %s", "expireNextUnactivatedPerpV1()")
 	}
 	return nil
 }
 
-// ExpireNextUnactivatedPerp submits "expireNextUnactivatedPerp()"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) ExpireNextUnactivatedPerp(opts *bind.TransactOpts) (*types.Transaction, error) {
+// ExpireNextUnactivatedPerpV1 submits "expireNextUnactivatedPerpV1()"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) ExpireNextUnactivatedPerpV1(opts *bind.TransactOpts) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -642,34 +610,34 @@ func (c *IDiesisPerpDeployBinding) ExpireNextUnactivatedPerp(opts *bind.Transact
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "expireNextUnactivatedPerp()")
+		return nil, fmt.Errorf("%s is not payable", "expireNextUnactivatedPerpV1()")
 	}
-	method, err := c.method("expireNextUnactivatedPerp()")
+	method, err := c.method("expireNextUnactivatedPerpV1()")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name)
 }
 
-// EncodeExpireUnactivatedPerp encodes calldata for "expireUnactivatedPerp(bytes32)".
-func (c *IDiesisPerpDeployBinding) EncodeExpireUnactivatedPerp(params IDiesisPerpDeployExpireUnactivatedPerpParams) ([]byte, error) {
-	method, err := c.method("expireUnactivatedPerp(bytes32)")
+// EncodeExpireUnactivatedPerpV1 encodes calldata for "expireUnactivatedPerpV1(bytes32)".
+func (c *IDiesisPerpDeployBinding) EncodeExpireUnactivatedPerpV1(params IDiesisPerpDeployExpireUnactivatedPerpV1Params) ([]byte, error) {
+	method, err := c.method("expireUnactivatedPerpV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId)
 }
 
-// DecodeExpireUnactivatedPerpResult validates the empty return data of "expireUnactivatedPerp(bytes32)".
-func (c *IDiesisPerpDeployBinding) DecodeExpireUnactivatedPerpResult(data []byte) error {
+// DecodeExpireUnactivatedPerpV1Result validates the empty return data of "expireUnactivatedPerpV1(bytes32)".
+func (c *IDiesisPerpDeployBinding) DecodeExpireUnactivatedPerpV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "expireUnactivatedPerp(bytes32)")
+		return fmt.Errorf("unexpected return data for %s", "expireUnactivatedPerpV1(bytes32)")
 	}
 	return nil
 }
 
-// ExpireUnactivatedPerp submits "expireUnactivatedPerp(bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) ExpireUnactivatedPerp(opts *bind.TransactOpts, params IDiesisPerpDeployExpireUnactivatedPerpParams) (*types.Transaction, error) {
+// ExpireUnactivatedPerpV1 submits "expireUnactivatedPerpV1(bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) ExpireUnactivatedPerpV1(opts *bind.TransactOpts, params IDiesisPerpDeployExpireUnactivatedPerpV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -677,9 +645,9 @@ func (c *IDiesisPerpDeployBinding) ExpireUnactivatedPerp(opts *bind.TransactOpts
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "expireUnactivatedPerp(bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "expireUnactivatedPerpV1(bytes32)")
 	}
-	method, err := c.method("expireUnactivatedPerp(bytes32)")
+	method, err := c.method("expireUnactivatedPerpV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -721,25 +689,25 @@ func (c *IDiesisPerpDeployBinding) FinalizeClose(opts *bind.TransactOpts, params
 	return c.bound.Transact(opts, method.Name, params.MarketId)
 }
 
-// EncodeFinalizePerpPolicy encodes calldata for "finalizePerpPolicy(bytes32,uint64,bytes32)".
-func (c *IDiesisPerpDeployBinding) EncodeFinalizePerpPolicy(params IDiesisPerpDeployFinalizePerpPolicyParams) ([]byte, error) {
-	method, err := c.method("finalizePerpPolicy(bytes32,uint64,bytes32)")
+// EncodeFinalizePerpPolicyV1 encodes calldata for "finalizePerpPolicyV1(bytes32,uint64,bytes32)".
+func (c *IDiesisPerpDeployBinding) EncodeFinalizePerpPolicyV1(params IDiesisPerpDeployFinalizePerpPolicyV1Params) ([]byte, error) {
+	method, err := c.method("finalizePerpPolicyV1(bytes32,uint64,bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.Revision, params.ProposalId)
 }
 
-// DecodeFinalizePerpPolicyResult validates the empty return data of "finalizePerpPolicy(bytes32,uint64,bytes32)".
-func (c *IDiesisPerpDeployBinding) DecodeFinalizePerpPolicyResult(data []byte) error {
+// DecodeFinalizePerpPolicyV1Result validates the empty return data of "finalizePerpPolicyV1(bytes32,uint64,bytes32)".
+func (c *IDiesisPerpDeployBinding) DecodeFinalizePerpPolicyV1Result(data []byte) error {
 	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "finalizePerpPolicy(bytes32,uint64,bytes32)")
+		return fmt.Errorf("unexpected return data for %s", "finalizePerpPolicyV1(bytes32,uint64,bytes32)")
 	}
 	return nil
 }
 
-// FinalizePerpPolicy submits "finalizePerpPolicy(bytes32,uint64,bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) FinalizePerpPolicy(opts *bind.TransactOpts, params IDiesisPerpDeployFinalizePerpPolicyParams) (*types.Transaction, error) {
+// FinalizePerpPolicyV1 submits "finalizePerpPolicyV1(bytes32,uint64,bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) FinalizePerpPolicyV1(opts *bind.TransactOpts, params IDiesisPerpDeployFinalizePerpPolicyV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -747,9 +715,9 @@ func (c *IDiesisPerpDeployBinding) FinalizePerpPolicy(opts *bind.TransactOpts, p
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "finalizePerpPolicy(bytes32,uint64,bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "finalizePerpPolicyV1(bytes32,uint64,bytes32)")
 	}
-	method, err := c.method("finalizePerpPolicy(bytes32,uint64,bytes32)")
+	method, err := c.method("finalizePerpPolicyV1(bytes32,uint64,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -915,29 +883,29 @@ func (c *IDiesisPerpDeployBinding) GetOperatorBalance(opts *bind.CallOpts, param
 	return c.DecodeGetOperatorBalanceResult(output)
 }
 
-// EncodeGetPerpPolicy encodes calldata for "getPerpPolicy(bytes32)".
-func (c *IDiesisPerpDeployBinding) EncodeGetPerpPolicy(params IDiesisPerpDeployGetPerpPolicyParams) ([]byte, error) {
-	method, err := c.method("getPerpPolicy(bytes32)")
+// EncodeGetPerpPolicyV1 encodes calldata for "getPerpPolicyV1(bytes32)".
+func (c *IDiesisPerpDeployBinding) EncodeGetPerpPolicyV1(params IDiesisPerpDeployGetPerpPolicyV1Params) ([]byte, error) {
+	method, err := c.method("getPerpPolicyV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId)
 }
 
-// IDiesisPerpDeployGetPerpPolicyResult holds the outputs of "getPerpPolicy(bytes32)".
-type IDiesisPerpDeployGetPerpPolicyResult struct {
-	Policy IDiesisPerpDeployPerpPolicy
-	Keyset IDiesisPerpDeployMetadataKeyset
+// IDiesisPerpDeployGetPerpPolicyV1Result holds the outputs of "getPerpPolicyV1(bytes32)".
+type IDiesisPerpDeployGetPerpPolicyV1Result struct {
+	Policy IDiesisPerpDeployPerpPolicyV1
+	Keyset IDiesisPerpDeployMetadataKeysetV1
 }
 
-// DecodeGetPerpPolicyResult decodes the return data of "getPerpPolicy(bytes32)".
-func (c *IDiesisPerpDeployBinding) DecodeGetPerpPolicyResult(data []byte) (out IDiesisPerpDeployGetPerpPolicyResult, err error) {
+// DecodeGetPerpPolicyV1Result decodes the return data of "getPerpPolicyV1(bytes32)".
+func (c *IDiesisPerpDeployBinding) DecodeGetPerpPolicyV1Result(data []byte) (out IDiesisPerpDeployGetPerpPolicyV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("getPerpPolicy(bytes32)")
+	method, err := c.method("getPerpPolicyV1(bytes32)")
 	if err != nil {
 		return out, err
 	}
@@ -948,18 +916,18 @@ func (c *IDiesisPerpDeployBinding) DecodeGetPerpPolicyResult(data []byte) (out I
 	if len(values) != 2 {
 		return out, fmt.Errorf("result value count mismatch")
 	}
-	out.Policy = *abi.ConvertType(values[0], new(IDiesisPerpDeployPerpPolicy)).(*IDiesisPerpDeployPerpPolicy)
-	out.Keyset = *abi.ConvertType(values[1], new(IDiesisPerpDeployMetadataKeyset)).(*IDiesisPerpDeployMetadataKeyset)
+	out.Policy = *abi.ConvertType(values[0], new(IDiesisPerpDeployPerpPolicyV1)).(*IDiesisPerpDeployPerpPolicyV1)
+	out.Keyset = *abi.ConvertType(values[1], new(IDiesisPerpDeployMetadataKeysetV1)).(*IDiesisPerpDeployMetadataKeysetV1)
 	return out, nil
 }
 
-// GetPerpPolicy calls "getPerpPolicy(bytes32)" on the bound backend.
-func (c *IDiesisPerpDeployBinding) GetPerpPolicy(opts *bind.CallOpts, params IDiesisPerpDeployGetPerpPolicyParams) (IDiesisPerpDeployGetPerpPolicyResult, error) {
-	var zero IDiesisPerpDeployGetPerpPolicyResult
+// GetPerpPolicyV1 calls "getPerpPolicyV1(bytes32)" on the bound backend.
+func (c *IDiesisPerpDeployBinding) GetPerpPolicyV1(opts *bind.CallOpts, params IDiesisPerpDeployGetPerpPolicyV1Params) (IDiesisPerpDeployGetPerpPolicyV1Result, error) {
+	var zero IDiesisPerpDeployGetPerpPolicyV1Result
 	if c.bound == nil {
 		return zero, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
-	input, err := c.EncodeGetPerpPolicy(params)
+	input, err := c.EncodeGetPerpPolicyV1(params)
 	if err != nil {
 		return zero, err
 	}
@@ -967,31 +935,31 @@ func (c *IDiesisPerpDeployBinding) GetPerpPolicy(opts *bind.CallOpts, params IDi
 	if err != nil {
 		return zero, err
 	}
-	return c.DecodeGetPerpPolicyResult(output)
+	return c.DecodeGetPerpPolicyV1Result(output)
 }
 
-// EncodeInitializeBasicPerpMarket encodes calldata for "initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)".
-func (c *IDiesisPerpDeployBinding) EncodeInitializeBasicPerpMarket(params IDiesisPerpDeployInitializeBasicPerpMarketParams) ([]byte, error) {
-	method, err := c.method("initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)")
+// EncodeInitializePerpMarketV1 encodes calldata for "initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)".
+func (c *IDiesisPerpDeployBinding) EncodeInitializePerpMarketV1(params IDiesisPerpDeployInitializePerpMarketV1Params) ([]byte, error) {
+	method, err := c.method("initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.MaxOpenInterest, params.InitialMark, params.MaxLeverage)
 }
 
-// IDiesisPerpDeployInitializeBasicPerpMarketResult holds the outputs of "initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)".
-type IDiesisPerpDeployInitializeBasicPerpMarketResult struct {
+// IDiesisPerpDeployInitializePerpMarketV1Result holds the outputs of "initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)".
+type IDiesisPerpDeployInitializePerpMarketV1Result struct {
 	MarketId [32]byte
 }
 
-// DecodeInitializeBasicPerpMarketResult decodes the return data of "initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)".
-func (c *IDiesisPerpDeployBinding) DecodeInitializeBasicPerpMarketResult(data []byte) (out IDiesisPerpDeployInitializeBasicPerpMarketResult, err error) {
+// DecodeInitializePerpMarketV1Result decodes the return data of "initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)".
+func (c *IDiesisPerpDeployBinding) DecodeInitializePerpMarketV1Result(data []byte) (out IDiesisPerpDeployInitializePerpMarketV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)")
+	method, err := c.method("initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)")
 	if err != nil {
 		return out, err
 	}
@@ -1006,8 +974,8 @@ func (c *IDiesisPerpDeployBinding) DecodeInitializeBasicPerpMarketResult(data []
 	return out, nil
 }
 
-// InitializeBasicPerpMarket submits "initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) InitializeBasicPerpMarket(opts *bind.TransactOpts, params IDiesisPerpDeployInitializeBasicPerpMarketParams) (*types.Transaction, error) {
+// InitializePerpMarketV1 submits "initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) InitializePerpMarketV1(opts *bind.TransactOpts, params IDiesisPerpDeployInitializePerpMarketV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -1015,37 +983,37 @@ func (c *IDiesisPerpDeployBinding) InitializeBasicPerpMarket(opts *bind.Transact
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)")
+		return nil, fmt.Errorf("%s is not payable", "initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)")
 	}
-	method, err := c.method("initializeBasicPerpMarket(address,address,uint64,uint64,uint256,uint256,uint8)")
+	method, err := c.method("initializePerpMarketV1(address,address,uint64,uint64,uint256,uint256,uint8)")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.MaxOpenInterest, params.InitialMark, params.MaxLeverage)
 }
 
-// EncodeInitializePolicyPerpMarket encodes calldata for "initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
-func (c *IDiesisPerpDeployBinding) EncodeInitializePolicyPerpMarket(params IDiesisPerpDeployInitializePolicyPerpMarketParams) ([]byte, error) {
-	method, err := c.method("initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
+// EncodeInitializePerpMarketV2 encodes calldata for "initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
+func (c *IDiesisPerpDeployBinding) EncodeInitializePerpMarketV2(params IDiesisPerpDeployInitializePerpMarketV2Params) ([]byte, error) {
+	method, err := c.method("initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.MaxOpenInterest, params.InitialMark, params.Policy, params.Keyset)
 }
 
-// IDiesisPerpDeployInitializePolicyPerpMarketResult holds the outputs of "initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
-type IDiesisPerpDeployInitializePolicyPerpMarketResult struct {
+// IDiesisPerpDeployInitializePerpMarketV2Result holds the outputs of "initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
+type IDiesisPerpDeployInitializePerpMarketV2Result struct {
 	MarketId [32]byte
 }
 
-// DecodeInitializePolicyPerpMarketResult decodes the return data of "initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
-func (c *IDiesisPerpDeployBinding) DecodeInitializePolicyPerpMarketResult(data []byte) (out IDiesisPerpDeployInitializePolicyPerpMarketResult, err error) {
+// DecodeInitializePerpMarketV2Result decodes the return data of "initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
+func (c *IDiesisPerpDeployBinding) DecodeInitializePerpMarketV2Result(data []byte) (out IDiesisPerpDeployInitializePerpMarketV2Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
+	method, err := c.method("initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
 	if err != nil {
 		return out, err
 	}
@@ -1060,8 +1028,8 @@ func (c *IDiesisPerpDeployBinding) DecodeInitializePolicyPerpMarketResult(data [
 	return out, nil
 }
 
-// InitializePolicyPerpMarket submits "initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) InitializePolicyPerpMarket(opts *bind.TransactOpts, params IDiesisPerpDeployInitializePolicyPerpMarketParams) (*types.Transaction, error) {
+// InitializePerpMarketV2 submits "initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) InitializePerpMarketV2(opts *bind.TransactOpts, params IDiesisPerpDeployInitializePerpMarketV2Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -1069,67 +1037,13 @@ func (c *IDiesisPerpDeployBinding) InitializePolicyPerpMarket(opts *bind.Transac
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
+		return nil, fmt.Errorf("%s is not payable", "initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
 	}
-	method, err := c.method("initializePolicyPerpMarket(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
+	method, err := c.method("initializePerpMarketV2(address,address,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
 	if err != nil {
 		return nil, err
 	}
 	return c.bound.Transact(opts, method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.MaxOpenInterest, params.InitialMark, params.Policy, params.Keyset)
-}
-
-// EncodeInitializePricedPerpMarket encodes calldata for "initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
-func (c *IDiesisPerpDeployBinding) EncodeInitializePricedPerpMarket(params IDiesisPerpDeployInitializePricedPerpMarketParams) ([]byte, error) {
-	method, err := c.method("initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.PriceDenominator, params.MaxOpenInterest, params.InitialMark, params.Policy, params.Keyset)
-}
-
-// IDiesisPerpDeployInitializePricedPerpMarketResult holds the outputs of "initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
-type IDiesisPerpDeployInitializePricedPerpMarketResult struct {
-	MarketId [32]byte
-}
-
-// DecodeInitializePricedPerpMarketResult decodes the return data of "initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))".
-func (c *IDiesisPerpDeployBinding) DecodeInitializePricedPerpMarketResult(data []byte) (out IDiesisPerpDeployInitializePricedPerpMarketResult, err error) {
-	defer func() {
-		if failure := recover(); failure != nil {
-			err = fmt.Errorf("invalid ABI result: %v", failure)
-		}
-	}()
-	method, err := c.method("initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
-	if err != nil {
-		return out, err
-	}
-	values, err := method.Outputs.Unpack(data)
-	if err != nil {
-		return out, err
-	}
-	if len(values) != 1 {
-		return out, fmt.Errorf("result value count mismatch")
-	}
-	out.MarketId = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
-	return out, nil
-}
-
-// InitializePricedPerpMarket submits "initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) InitializePricedPerpMarket(opts *bind.TransactOpts, params IDiesisPerpDeployInitializePricedPerpMarketParams) (*types.Transaction, error) {
-	if c.bound == nil {
-		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
-	}
-	if opts == nil {
-		return nil, fmt.Errorf("transaction options are required")
-	}
-	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
-	}
-	method, err := c.method("initializePricedPerpMarket(address,address,uint64,uint64,uint64,uint256,uint256,(uint64,uint16,(uint64,uint8,uint16)[]),(uint64,uint8,address[]))")
-	if err != nil {
-		return nil, err
-	}
-	return c.bound.Transact(opts, method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.PriceDenominator, params.MaxOpenInterest, params.InitialMark, params.Policy, params.Keyset)
 }
 
 // EncodeInitiateDelist encodes calldata for "initiateDelist(bytes32)".
@@ -1167,63 +1081,28 @@ func (c *IDiesisPerpDeployBinding) InitiateDelist(opts *bind.TransactOpts, param
 	return c.bound.Transact(opts, method.Name, params.MarketId)
 }
 
-// EncodeInstallPricedOracleDescriptor encodes calldata for "installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)".
-func (c *IDiesisPerpDeployBinding) EncodeInstallPricedOracleDescriptor(params IDiesisPerpDeployInstallPricedOracleDescriptorParams) ([]byte, error) {
-	method, err := c.method("installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)")
-	if err != nil {
-		return nil, err
-	}
-	return c.abi.Pack(method.Name, params.MarketId, params.BaseDecimals, params.QuoteDecimals, params.RoundingPolicy, params.SourceSetHash)
-}
-
-// DecodeInstallPricedOracleDescriptorResult validates the empty return data of "installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)".
-func (c *IDiesisPerpDeployBinding) DecodeInstallPricedOracleDescriptorResult(data []byte) error {
-	if len(data) != 0 {
-		return fmt.Errorf("unexpected return data for %s", "installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)")
-	}
-	return nil
-}
-
-// InstallPricedOracleDescriptor submits "installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) InstallPricedOracleDescriptor(opts *bind.TransactOpts, params IDiesisPerpDeployInstallPricedOracleDescriptorParams) (*types.Transaction, error) {
-	if c.bound == nil {
-		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
-	}
-	if opts == nil {
-		return nil, fmt.Errorf("transaction options are required")
-	}
-	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)")
-	}
-	method, err := c.method("installPricedOracleDescriptor(bytes32,uint8,uint8,uint8,bytes32)")
-	if err != nil {
-		return nil, err
-	}
-	return c.bound.Transact(opts, method.Name, params.MarketId, params.BaseDecimals, params.QuoteDecimals, params.RoundingPolicy, params.SourceSetHash)
-}
-
-// EncodePreparePerpMarketClose encodes calldata for "preparePerpMarketClose(bytes32,uint16,uint16)".
-func (c *IDiesisPerpDeployBinding) EncodePreparePerpMarketClose(params IDiesisPerpDeployPreparePerpMarketCloseParams) ([]byte, error) {
-	method, err := c.method("preparePerpMarketClose(bytes32,uint16,uint16)")
+// EncodePreparePerpMarketCloseV1 encodes calldata for "preparePerpMarketCloseV1(bytes32,uint16,uint16)".
+func (c *IDiesisPerpDeployBinding) EncodePreparePerpMarketCloseV1(params IDiesisPerpDeployPreparePerpMarketCloseV1Params) ([]byte, error) {
+	method, err := c.method("preparePerpMarketCloseV1(bytes32,uint16,uint16)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.MaxOrders, params.MaxPositions)
 }
 
-// IDiesisPerpDeployPreparePerpMarketCloseResult holds the outputs of "preparePerpMarketClose(bytes32,uint16,uint16)".
-type IDiesisPerpDeployPreparePerpMarketCloseResult struct {
+// IDiesisPerpDeployPreparePerpMarketCloseV1Result holds the outputs of "preparePerpMarketCloseV1(bytes32,uint16,uint16)".
+type IDiesisPerpDeployPreparePerpMarketCloseV1Result struct {
 	ReadyToFinalize bool
 }
 
-// DecodePreparePerpMarketCloseResult decodes the return data of "preparePerpMarketClose(bytes32,uint16,uint16)".
-func (c *IDiesisPerpDeployBinding) DecodePreparePerpMarketCloseResult(data []byte) (out IDiesisPerpDeployPreparePerpMarketCloseResult, err error) {
+// DecodePreparePerpMarketCloseV1Result decodes the return data of "preparePerpMarketCloseV1(bytes32,uint16,uint16)".
+func (c *IDiesisPerpDeployBinding) DecodePreparePerpMarketCloseV1Result(data []byte) (out IDiesisPerpDeployPreparePerpMarketCloseV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("preparePerpMarketClose(bytes32,uint16,uint16)")
+	method, err := c.method("preparePerpMarketCloseV1(bytes32,uint16,uint16)")
 	if err != nil {
 		return out, err
 	}
@@ -1238,8 +1117,8 @@ func (c *IDiesisPerpDeployBinding) DecodePreparePerpMarketCloseResult(data []byt
 	return out, nil
 }
 
-// PreparePerpMarketClose submits "preparePerpMarketClose(bytes32,uint16,uint16)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) PreparePerpMarketClose(opts *bind.TransactOpts, params IDiesisPerpDeployPreparePerpMarketCloseParams) (*types.Transaction, error) {
+// PreparePerpMarketCloseV1 submits "preparePerpMarketCloseV1(bytes32,uint16,uint16)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) PreparePerpMarketCloseV1(opts *bind.TransactOpts, params IDiesisPerpDeployPreparePerpMarketCloseV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -1247,9 +1126,9 @@ func (c *IDiesisPerpDeployBinding) PreparePerpMarketClose(opts *bind.TransactOpt
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "preparePerpMarketClose(bytes32,uint16,uint16)")
+		return nil, fmt.Errorf("%s is not payable", "preparePerpMarketCloseV1(bytes32,uint16,uint16)")
 	}
-	method, err := c.method("preparePerpMarketClose(bytes32,uint16,uint16)")
+	method, err := c.method("preparePerpMarketCloseV1(bytes32,uint16,uint16)")
 	if err != nil {
 		return nil, err
 	}
@@ -1291,29 +1170,29 @@ func (c *IDiesisPerpDeployBinding) PromoteToLive(opts *bind.TransactOpts, params
 	return c.bound.Transact(opts, method.Name, params.MarketId)
 }
 
-// EncodeProposePerpPolicy encodes calldata for "proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])".
-func (c *IDiesisPerpDeployBinding) EncodeProposePerpPolicy(params IDiesisPerpDeployProposePerpPolicyParams) ([]byte, error) {
-	method, err := c.method("proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
+// EncodeProposePerpPolicyV1 encodes calldata for "proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])".
+func (c *IDiesisPerpDeployBinding) EncodeProposePerpPolicyV1(params IDiesisPerpDeployProposePerpPolicyV1Params) ([]byte, error) {
+	method, err := c.method("proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.ExpectedRevision, params.ExpectedKeysetEpoch, params.BackstopTopupBps, params.Tiers, params.NextSigners, params.NextThreshold, params.Signatures)
 }
 
-// IDiesisPerpDeployProposePerpPolicyResult holds the outputs of "proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])".
-type IDiesisPerpDeployProposePerpPolicyResult struct {
+// IDiesisPerpDeployProposePerpPolicyV1Result holds the outputs of "proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])".
+type IDiesisPerpDeployProposePerpPolicyV1Result struct {
 	ProposalId   [32]byte
 	ExecuteAfter uint64
 }
 
-// DecodeProposePerpPolicyResult decodes the return data of "proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])".
-func (c *IDiesisPerpDeployBinding) DecodeProposePerpPolicyResult(data []byte) (out IDiesisPerpDeployProposePerpPolicyResult, err error) {
+// DecodeProposePerpPolicyV1Result decodes the return data of "proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])".
+func (c *IDiesisPerpDeployBinding) DecodeProposePerpPolicyV1Result(data []byte) (out IDiesisPerpDeployProposePerpPolicyV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
+	method, err := c.method("proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
 	if err != nil {
 		return out, err
 	}
@@ -1329,8 +1208,8 @@ func (c *IDiesisPerpDeployBinding) DecodeProposePerpPolicyResult(data []byte) (o
 	return out, nil
 }
 
-// ProposePerpPolicy submits "proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])"; opts supplies signer, gas, and optional value.
-func (c *IDiesisPerpDeployBinding) ProposePerpPolicy(opts *bind.TransactOpts, params IDiesisPerpDeployProposePerpPolicyParams) (*types.Transaction, error) {
+// ProposePerpPolicyV1 submits "proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])"; opts supplies signer, gas, and optional value.
+func (c *IDiesisPerpDeployBinding) ProposePerpPolicyV1(opts *bind.TransactOpts, params IDiesisPerpDeployProposePerpPolicyV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
@@ -1338,9 +1217,9 @@ func (c *IDiesisPerpDeployBinding) ProposePerpPolicy(opts *bind.TransactOpts, pa
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
+		return nil, fmt.Errorf("%s is not payable", "proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
 	}
-	method, err := c.method("proposePerpPolicy(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
+	method, err := c.method("proposePerpPolicyV1(bytes32,uint64,uint64,uint16,(uint64,uint8,uint16)[],address[],uint8,(address,bytes32,bytes32,uint8)[])")
 	if err != nil {
 		return nil, err
 	}
@@ -1653,148 +1532,6 @@ func (c *IDiesisPerpDeployBinding) WatchAuctionWinRecorded(ctx context.Context, 
 					return nil
 				}
 				decoded, err := c.DecodeAuctionWinRecordedEvent(log)
-				if err != nil {
-					return err
-				}
-				select {
-				case events <- decoded:
-				case <-quit:
-					return nil
-				case <-ctx.Done():
-					return ctx.Err()
-				}
-			}
-		}
-	})
-	return events, subscription, nil
-}
-
-// DecodeBasicPerpMarketInitializedEvent decodes a "BasicPerpMarketInitialized(bytes32)" log.
-func (c *IDiesisPerpDeployBinding) DecodeBasicPerpMarketInitializedEvent(log types.Log) (out IDiesisPerpDeployBasicPerpMarketInitializedEvent, err error) {
-	defer func() {
-		if failure := recover(); failure != nil {
-			err = fmt.Errorf("invalid ABI event: %v", failure)
-		}
-	}()
-	definition, err := c.event("BasicPerpMarketInitialized(bytes32)")
-	if err != nil {
-		return out, err
-	}
-	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "BasicPerpMarketInitialized(bytes32)")
-	}
-	if len(log.Topics) != 2 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "BasicPerpMarketInitialized(bytes32)")
-	}
-	if len(definition.Inputs.NonIndexed()) > 0 {
-		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
-		if err != nil {
-			return out, err
-		}
-		if len(values) != 0 {
-			return out, fmt.Errorf("event value count mismatch")
-		}
-	} else if len(log.Data) != 0 {
-		return out, fmt.Errorf("unexpected event data")
-	}
-	var indexed abi.Arguments
-	var indexedTopics []common.Hash
-	indexed = append(indexed, definition.Inputs[0])
-	indexedTopics = append(indexedTopics, log.Topics[1])
-	if err := abi.ParseTopics(&out, indexed, indexedTopics); err != nil {
-		return out, err
-	}
-	return out, nil
-}
-
-// FilterBasicPerpMarketInitialized retrieves and decodes "BasicPerpMarketInitialized(bytes32)" logs. Indexed filters follow ABI order.
-func (c *IDiesisPerpDeployBinding) FilterBasicPerpMarketInitialized(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpDeployBasicPerpMarketInitializedEvent, error) {
-	if c.backend == nil {
-		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
-	}
-	definition, err := c.event("BasicPerpMarketInitialized(bytes32)")
-	if err != nil {
-		return nil, err
-	}
-	count := 0
-	for _, arg := range definition.Inputs {
-		if arg.Indexed {
-			count++
-		}
-	}
-	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "BasicPerpMarketInitialized(bytes32)")
-	}
-	queries := indexed
-	queries = append([][]any{{definition.ID}}, queries...)
-	topics, err := abi.MakeTopics(queries...)
-	if err != nil {
-		return nil, err
-	}
-	logs, err := c.backend.FilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics, FromBlock: from, ToBlock: to})
-	if err != nil {
-		return nil, err
-	}
-	out := make([]IDiesisPerpDeployBasicPerpMarketInitializedEvent, 0, len(logs))
-	for _, log := range logs {
-		decoded, err := c.DecodeBasicPerpMarketInitializedEvent(log)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, decoded)
-	}
-	return out, nil
-}
-
-// WatchBasicPerpMarketInitialized subscribes to new "BasicPerpMarketInitialized(bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisPerpDeployBinding) WatchBasicPerpMarketInitialized(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpDeployBasicPerpMarketInitializedEvent, event.Subscription, error) {
-	if c.backend == nil {
-		return nil, nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
-	}
-	definition, err := c.event("BasicPerpMarketInitialized(bytes32)")
-	if err != nil {
-		return nil, nil, err
-	}
-	count := 0
-	for _, arg := range definition.Inputs {
-		if arg.Indexed {
-			count++
-		}
-	}
-	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "BasicPerpMarketInitialized(bytes32)")
-	}
-	queries := indexed
-	queries = append([][]any{{definition.ID}}, queries...)
-	topics, err := abi.MakeTopics(queries...)
-	if err != nil {
-		return nil, nil, err
-	}
-	logs := make(chan types.Log)
-	upstream, err := c.backend.SubscribeFilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics}, logs)
-	if err != nil {
-		return nil, nil, err
-	}
-	events := make(chan IDiesisPerpDeployBasicPerpMarketInitializedEvent)
-	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
-		defer upstream.Unsubscribe()
-		defer close(events)
-		for {
-			select {
-			case <-quit:
-				return nil
-			case <-ctx.Done():
-				return ctx.Err()
-			case err, ok := <-upstream.Err():
-				if !ok {
-					return nil
-				}
-				return err
-			case log, ok := <-logs:
-				if !ok {
-					return nil
-				}
-				decoded, err := c.DecodeBasicPerpMarketInitializedEvent(log)
 				if err != nil {
 					return err
 				}
@@ -2238,22 +1975,22 @@ func (c *IDiesisPerpDeployBinding) WatchLiveStarted(ctx context.Context, indexed
 	return events, subscription, nil
 }
 
-// DecodePerpMarketClosePreparedEvent decodes a "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)" log.
-func (c *IDiesisPerpDeployBinding) DecodePerpMarketClosePreparedEvent(log types.Log) (out IDiesisPerpDeployPerpMarketClosePreparedEvent, err error) {
+// DecodePerpMarketClosePreparedV1Event decodes a "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)" log.
+func (c *IDiesisPerpDeployBinding) DecodePerpMarketClosePreparedV1Event(log types.Log) (out IDiesisPerpDeployPerpMarketClosePreparedV1Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("PerpMarketClosePrepared(bytes32,uint16,uint16,bool)")
+	definition, err := c.event("PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)")
+		return out, fmt.Errorf("event signature mismatch for %s", "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)")
 	}
 	if len(log.Topics) != 2 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -2279,12 +2016,12 @@ func (c *IDiesisPerpDeployBinding) DecodePerpMarketClosePreparedEvent(log types.
 	return out, nil
 }
 
-// FilterPerpMarketClosePrepared retrieves and decodes "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)" logs. Indexed filters follow ABI order.
-func (c *IDiesisPerpDeployBinding) FilterPerpMarketClosePrepared(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpDeployPerpMarketClosePreparedEvent, error) {
+// FilterPerpMarketClosePreparedV1 retrieves and decodes "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)" logs. Indexed filters follow ABI order.
+func (c *IDiesisPerpDeployBinding) FilterPerpMarketClosePreparedV1(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpDeployPerpMarketClosePreparedV1Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
-	definition, err := c.event("PerpMarketClosePrepared(bytes32,uint16,uint16,bool)")
+	definition, err := c.event("PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)")
 	if err != nil {
 		return nil, err
 	}
@@ -2295,7 +2032,7 @@ func (c *IDiesisPerpDeployBinding) FilterPerpMarketClosePrepared(ctx context.Con
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -2307,9 +2044,9 @@ func (c *IDiesisPerpDeployBinding) FilterPerpMarketClosePrepared(ctx context.Con
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisPerpDeployPerpMarketClosePreparedEvent, 0, len(logs))
+	out := make([]IDiesisPerpDeployPerpMarketClosePreparedV1Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodePerpMarketClosePreparedEvent(log)
+		decoded, err := c.DecodePerpMarketClosePreparedV1Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -2318,12 +2055,12 @@ func (c *IDiesisPerpDeployBinding) FilterPerpMarketClosePrepared(ctx context.Con
 	return out, nil
 }
 
-// WatchPerpMarketClosePrepared subscribes to new "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisPerpDeployBinding) WatchPerpMarketClosePrepared(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpDeployPerpMarketClosePreparedEvent, event.Subscription, error) {
+// WatchPerpMarketClosePreparedV1 subscribes to new "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisPerpDeployBinding) WatchPerpMarketClosePreparedV1(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpDeployPerpMarketClosePreparedV1Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
-	definition, err := c.event("PerpMarketClosePrepared(bytes32,uint16,uint16,bool)")
+	definition, err := c.event("PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -2334,7 +2071,7 @@ func (c *IDiesisPerpDeployBinding) WatchPerpMarketClosePrepared(ctx context.Cont
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketClosePrepared(bytes32,uint16,uint16,bool)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketClosePreparedV1(bytes32,uint16,uint16,bool)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -2347,7 +2084,7 @@ func (c *IDiesisPerpDeployBinding) WatchPerpMarketClosePrepared(ctx context.Cont
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisPerpDeployPerpMarketClosePreparedEvent)
+	events := make(chan IDiesisPerpDeployPerpMarketClosePreparedV1Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -2366,7 +2103,7 @@ func (c *IDiesisPerpDeployBinding) WatchPerpMarketClosePrepared(ctx context.Cont
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodePerpMarketClosePreparedEvent(log)
+				decoded, err := c.DecodePerpMarketClosePreparedV1Event(log)
 				if err != nil {
 					return err
 				}
@@ -2383,22 +2120,164 @@ func (c *IDiesisPerpDeployBinding) WatchPerpMarketClosePrepared(ctx context.Cont
 	return events, subscription, nil
 }
 
-// DecodePolicyPerpMarketInitializedEvent decodes a "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)" log.
-func (c *IDiesisPerpDeployBinding) DecodePolicyPerpMarketInitializedEvent(log types.Log) (out IDiesisPerpDeployPolicyPerpMarketInitializedEvent, err error) {
+// DecodePerpMarketInitializedV1Event decodes a "PerpMarketInitializedV1(bytes32)" log.
+func (c *IDiesisPerpDeployBinding) DecodePerpMarketInitializedV1Event(log types.Log) (out IDiesisPerpDeployPerpMarketInitializedV1Event, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI event: %v", failure)
 		}
 	}()
-	definition, err := c.event("PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)")
+	definition, err := c.event("PerpMarketInitializedV1(bytes32)")
 	if err != nil {
 		return out, err
 	}
 	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
-		return out, fmt.Errorf("event signature mismatch for %s", "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)")
+		return out, fmt.Errorf("event signature mismatch for %s", "PerpMarketInitializedV1(bytes32)")
 	}
 	if len(log.Topics) != 2 {
-		return out, fmt.Errorf("event topic count mismatch for %s", "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)")
+		return out, fmt.Errorf("event topic count mismatch for %s", "PerpMarketInitializedV1(bytes32)")
+	}
+	if len(definition.Inputs.NonIndexed()) > 0 {
+		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
+		if err != nil {
+			return out, err
+		}
+		if len(values) != 0 {
+			return out, fmt.Errorf("event value count mismatch")
+		}
+	} else if len(log.Data) != 0 {
+		return out, fmt.Errorf("unexpected event data")
+	}
+	var indexed abi.Arguments
+	var indexedTopics []common.Hash
+	indexed = append(indexed, definition.Inputs[0])
+	indexedTopics = append(indexedTopics, log.Topics[1])
+	if err := abi.ParseTopics(&out, indexed, indexedTopics); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// FilterPerpMarketInitializedV1 retrieves and decodes "PerpMarketInitializedV1(bytes32)" logs. Indexed filters follow ABI order.
+func (c *IDiesisPerpDeployBinding) FilterPerpMarketInitializedV1(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpDeployPerpMarketInitializedV1Event, error) {
+	if c.backend == nil {
+		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
+	}
+	definition, err := c.event("PerpMarketInitializedV1(bytes32)")
+	if err != nil {
+		return nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketInitializedV1(bytes32)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, err
+	}
+	logs, err := c.backend.FilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics, FromBlock: from, ToBlock: to})
+	if err != nil {
+		return nil, err
+	}
+	out := make([]IDiesisPerpDeployPerpMarketInitializedV1Event, 0, len(logs))
+	for _, log := range logs {
+		decoded, err := c.DecodePerpMarketInitializedV1Event(log)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, decoded)
+	}
+	return out, nil
+}
+
+// WatchPerpMarketInitializedV1 subscribes to new "PerpMarketInitializedV1(bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisPerpDeployBinding) WatchPerpMarketInitializedV1(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpDeployPerpMarketInitializedV1Event, event.Subscription, error) {
+	if c.backend == nil {
+		return nil, nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
+	}
+	definition, err := c.event("PerpMarketInitializedV1(bytes32)")
+	if err != nil {
+		return nil, nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketInitializedV1(bytes32)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, nil, err
+	}
+	logs := make(chan types.Log)
+	upstream, err := c.backend.SubscribeFilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics}, logs)
+	if err != nil {
+		return nil, nil, err
+	}
+	events := make(chan IDiesisPerpDeployPerpMarketInitializedV1Event)
+	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
+		defer upstream.Unsubscribe()
+		defer close(events)
+		for {
+			select {
+			case <-quit:
+				return nil
+			case <-ctx.Done():
+				return ctx.Err()
+			case err, ok := <-upstream.Err():
+				if !ok {
+					return nil
+				}
+				return err
+			case log, ok := <-logs:
+				if !ok {
+					return nil
+				}
+				decoded, err := c.DecodePerpMarketInitializedV1Event(log)
+				if err != nil {
+					return err
+				}
+				select {
+				case events <- decoded:
+				case <-quit:
+					return nil
+				case <-ctx.Done():
+					return ctx.Err()
+				}
+			}
+		}
+	})
+	return events, subscription, nil
+}
+
+// DecodePerpMarketInitializedV2Event decodes a "PerpMarketInitializedV2(bytes32,bytes32,bytes32)" log.
+func (c *IDiesisPerpDeployBinding) DecodePerpMarketInitializedV2Event(log types.Log) (out IDiesisPerpDeployPerpMarketInitializedV2Event, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI event: %v", failure)
+		}
+	}()
+	definition, err := c.event("PerpMarketInitializedV2(bytes32,bytes32,bytes32)")
+	if err != nil {
+		return out, err
+	}
+	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
+		return out, fmt.Errorf("event signature mismatch for %s", "PerpMarketInitializedV2(bytes32,bytes32,bytes32)")
+	}
+	if len(log.Topics) != 2 {
+		return out, fmt.Errorf("event topic count mismatch for %s", "PerpMarketInitializedV2(bytes32,bytes32,bytes32)")
 	}
 	if len(definition.Inputs.NonIndexed()) > 0 {
 		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
@@ -2423,12 +2302,12 @@ func (c *IDiesisPerpDeployBinding) DecodePolicyPerpMarketInitializedEvent(log ty
 	return out, nil
 }
 
-// FilterPolicyPerpMarketInitialized retrieves and decodes "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)" logs. Indexed filters follow ABI order.
-func (c *IDiesisPerpDeployBinding) FilterPolicyPerpMarketInitialized(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpDeployPolicyPerpMarketInitializedEvent, error) {
+// FilterPerpMarketInitializedV2 retrieves and decodes "PerpMarketInitializedV2(bytes32,bytes32,bytes32)" logs. Indexed filters follow ABI order.
+func (c *IDiesisPerpDeployBinding) FilterPerpMarketInitializedV2(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisPerpDeployPerpMarketInitializedV2Event, error) {
 	if c.backend == nil {
 		return nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
-	definition, err := c.event("PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)")
+	definition, err := c.event("PerpMarketInitializedV2(bytes32,bytes32,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -2439,7 +2318,7 @@ func (c *IDiesisPerpDeployBinding) FilterPolicyPerpMarketInitialized(ctx context
 		}
 	}
 	if len(indexed) > count {
-		return nil, fmt.Errorf("too many indexed filters for %s", "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)")
+		return nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketInitializedV2(bytes32,bytes32,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -2451,9 +2330,9 @@ func (c *IDiesisPerpDeployBinding) FilterPolicyPerpMarketInitialized(ctx context
 	if err != nil {
 		return nil, err
 	}
-	out := make([]IDiesisPerpDeployPolicyPerpMarketInitializedEvent, 0, len(logs))
+	out := make([]IDiesisPerpDeployPerpMarketInitializedV2Event, 0, len(logs))
 	for _, log := range logs {
-		decoded, err := c.DecodePolicyPerpMarketInitializedEvent(log)
+		decoded, err := c.DecodePerpMarketInitializedV2Event(log)
 		if err != nil {
 			return nil, err
 		}
@@ -2462,12 +2341,12 @@ func (c *IDiesisPerpDeployBinding) FilterPolicyPerpMarketInitialized(ctx context
 	return out, nil
 }
 
-// WatchPolicyPerpMarketInitialized subscribes to new "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
-func (c *IDiesisPerpDeployBinding) WatchPolicyPerpMarketInitialized(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpDeployPolicyPerpMarketInitializedEvent, event.Subscription, error) {
+// WatchPerpMarketInitializedV2 subscribes to new "PerpMarketInitializedV2(bytes32,bytes32,bytes32)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisPerpDeployBinding) WatchPerpMarketInitializedV2(ctx context.Context, indexed ...[]any) (<-chan IDiesisPerpDeployPerpMarketInitializedV2Event, event.Subscription, error) {
 	if c.backend == nil {
 		return nil, nil, fmt.Errorf("IDiesisPerpDeployBinding has no backend")
 	}
-	definition, err := c.event("PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)")
+	definition, err := c.event("PerpMarketInitializedV2(bytes32,bytes32,bytes32)")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -2478,7 +2357,7 @@ func (c *IDiesisPerpDeployBinding) WatchPolicyPerpMarketInitialized(ctx context.
 		}
 	}
 	if len(indexed) > count {
-		return nil, nil, fmt.Errorf("too many indexed filters for %s", "PolicyPerpMarketInitialized(bytes32,bytes32,bytes32)")
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "PerpMarketInitializedV2(bytes32,bytes32,bytes32)")
 	}
 	queries := indexed
 	queries = append([][]any{{definition.ID}}, queries...)
@@ -2491,7 +2370,7 @@ func (c *IDiesisPerpDeployBinding) WatchPolicyPerpMarketInitialized(ctx context.
 	if err != nil {
 		return nil, nil, err
 	}
-	events := make(chan IDiesisPerpDeployPolicyPerpMarketInitializedEvent)
+	events := make(chan IDiesisPerpDeployPerpMarketInitializedV2Event)
 	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
 		defer upstream.Unsubscribe()
 		defer close(events)
@@ -2510,7 +2389,7 @@ func (c *IDiesisPerpDeployBinding) WatchPolicyPerpMarketInitialized(ctx context.
 				if !ok {
 					return nil
 				}
-				decoded, err := c.DecodePolicyPerpMarketInitializedEvent(log)
+				decoded, err := c.DecodePerpMarketInitializedV2Event(log)
 				if err != nil {
 					return err
 				}

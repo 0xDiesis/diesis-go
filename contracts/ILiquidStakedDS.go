@@ -87,6 +87,9 @@ type ILiquidStakedDSBurnParams struct {
 }
 
 // ILiquidStakedDSBurnFromParams holds the arguments of burnFrom(address,uint256).
+//
+// Burn holder tokens. Callers other than `from` must have allowance, including DiesisPosition.
+// Finite allowance decreases by the burn; maximum allowance is unchanged. Failed burns preserve allowance.
 type ILiquidStakedDSBurnFromParams struct {
 	From   common.Address
 	Amount *big.Int

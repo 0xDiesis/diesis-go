@@ -17,22 +17,23 @@ import (
 )
 
 // IDiesisSettlementABI is the JSON ABI of the IDiesisSettlement contract.
-const IDiesisSettlementABI = `[{"inputs":[{"internalType":"address","name":"sessionKey","type":"address"},{"internalType":"uint256","name":"actionScope","type":"uint256"},{"internalType":"uint64","name":"validUntil","type":"uint64"},{"internalType":"uint256","name":"maxNotionalOrSpend","type":"uint256"},{"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"}],"name":"authorizeSessionKey","outputs":[{"internalType":"uint64","name":"generation","type":"uint64"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"}],"name":"availableBalance","outputs":[{"internalType":"uint256","name":"available","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint248","name":"wordPos","type":"uint248"}],"name":"cancelNonceWord","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"cancelOrderNonce","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"creditRouterDeposit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"debitRouterWithdrawal","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"deposit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"fundPerpBackstop","outputs":[{"internalType":"bytes32","name":"transactionId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"owner","type":"address"},{"internalType":"address","name":"tradingKey","type":"address"}],"name":"getTradingKeyAuth","outputs":[{"components":[{"internalType":"bytes32","name":"header","type":"bytes32"},{"internalType":"uint256","name":"maxOrderNotional","type":"uint256"},{"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"}],"internalType":"struct IDiesisSettlement.TradingKeyAuth","name":"auth","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"isNonceUsed","outputs":[{"internalType":"bool","name":"used","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"tradingKey","type":"address"},{"internalType":"uint64","name":"validUntil","type":"uint64"},{"internalType":"uint128","name":"maxOrderNotional","type":"uint128"},{"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"},{"internalType":"bool","name":"canWithdraw","type":"bool"}],"name":"registerTradingKey","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"sessionKey","type":"address"}],"name":"revokeSessionKey","outputs":[{"internalType":"uint64","name":"generation","type":"uint64"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"tradingKey","type":"address"}],"name":"revokeTradingKey","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"}],"name":"totalBalance","outputs":[{"internalType":"uint256","name":"total","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"address","name":"token","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Deposit","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":false,"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"NonceCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"funder","type":"address"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"quoteToken","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"bytes32","name":"transactionId","type":"bytes32"}],"name":"PerpBackstopFunded","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"tradingKey","type":"address"},{"indexed":false,"internalType":"uint64","name":"validUntil","type":"uint64"},{"indexed":false,"internalType":"uint128","name":"maxOrderNotional","type":"uint128"},{"indexed":false,"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"},{"indexed":false,"internalType":"bool","name":"canWithdraw","type":"bool"}],"name":"TradingKeyRegistered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"tradingKey","type":"address"}],"name":"TradingKeyRevoked","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"address","name":"token","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Withdrawal","type":"event"}]`
+const IDiesisSettlementABI = `[{"inputs":[{"internalType":"address","name":"principal","type":"address"},{"internalType":"uint256","name":"actionScope","type":"uint256"},{"internalType":"uint64","name":"validUntil","type":"uint64"},{"internalType":"uint256","name":"maxNotionalOrSpend","type":"uint256"},{"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"}],"name":"acceptSessionKeyV2","outputs":[{"internalType":"uint64","name":"generation","type":"uint64"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"sessionKey","type":"address"},{"internalType":"uint256","name":"actionScope","type":"uint256"},{"internalType":"uint64","name":"validUntil","type":"uint64"},{"internalType":"uint256","name":"maxNotionalOrSpend","type":"uint256"},{"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"}],"name":"authorizeSessionKeyV2","outputs":[{"internalType":"uint64","name":"generation","type":"uint64"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"}],"name":"availableBalance","outputs":[{"internalType":"uint256","name":"available","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint248","name":"wordPos","type":"uint248"}],"name":"cancelNonceWord","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"cancelOrderNonce","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"creditRouterDeposit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"debitRouterWithdrawal","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"deposit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"fundPerpBackstopV1","outputs":[{"internalType":"bytes32","name":"transactionId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"owner","type":"address"},{"internalType":"address","name":"tradingKey","type":"address"}],"name":"getTradingKeyAuth","outputs":[{"components":[{"internalType":"bytes32","name":"header","type":"bytes32"},{"internalType":"uint256","name":"maxOrderNotional","type":"uint256"},{"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"}],"internalType":"struct IDiesisSettlement.TradingKeyAuth","name":"auth","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"isNonceUsed","outputs":[{"internalType":"bool","name":"used","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"tradingKey","type":"address"},{"internalType":"uint64","name":"validUntil","type":"uint64"},{"internalType":"uint128","name":"maxOrderNotional","type":"uint128"},{"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"},{"internalType":"bool","name":"canWithdraw","type":"bool"}],"name":"registerTradingKey","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"sessionKey","type":"address"}],"name":"revokeSessionKeyV2","outputs":[{"internalType":"uint64","name":"generation","type":"uint64"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"tradingKey","type":"address"}],"name":"revokeTradingKey","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"token","type":"address"}],"name":"totalBalance","outputs":[{"internalType":"uint256","name":"total","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"token","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"address","name":"token","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Deposit","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":false,"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"NonceCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"funder","type":"address"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"quoteToken","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"bytes32","name":"transactionId","type":"bytes32"}],"name":"PerpBackstopFunded","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"tradingKey","type":"address"},{"indexed":false,"internalType":"uint64","name":"validUntil","type":"uint64"},{"indexed":false,"internalType":"uint128","name":"maxOrderNotional","type":"uint128"},{"indexed":false,"internalType":"bytes32","name":"allowedMarketsMask","type":"bytes32"},{"indexed":false,"internalType":"bool","name":"canWithdraw","type":"bool"}],"name":"TradingKeyRegistered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"tradingKey","type":"address"}],"name":"TradingKeyRevoked","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"address","name":"token","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Withdrawal","type":"event"}]`
 
 // Canonical signatures of the IDiesisSettlement contract's functions, events, and errors.
 const (
-	IDiesisSettlementAuthorizeSessionKeySignature       = "authorizeSessionKey(address,uint256,uint64,uint256,bytes32)"
+	IDiesisSettlementAcceptSessionKeyV2Signature        = "acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)"
+	IDiesisSettlementAuthorizeSessionKeyV2Signature     = "authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)"
 	IDiesisSettlementAvailableBalanceSignature          = "availableBalance(address,address)"
 	IDiesisSettlementCancelNonceWordSignature           = "cancelNonceWord(uint248)"
 	IDiesisSettlementCancelOrderNonceSignature          = "cancelOrderNonce(uint256)"
 	IDiesisSettlementCreditRouterDepositSignature       = "creditRouterDeposit(address,address,uint256)"
 	IDiesisSettlementDebitRouterWithdrawalSignature     = "debitRouterWithdrawal(address,address,uint256)"
 	IDiesisSettlementDepositSignature                   = "deposit(address,uint256)"
-	IDiesisSettlementFundPerpBackstopSignature          = "fundPerpBackstop(bytes32,uint256,uint256)"
+	IDiesisSettlementFundPerpBackstopV1Signature        = "fundPerpBackstopV1(bytes32,uint256,uint256)"
 	IDiesisSettlementGetTradingKeyAuthSignature         = "getTradingKeyAuth(address,address)"
 	IDiesisSettlementIsNonceUsedSignature               = "isNonceUsed(address,uint256)"
 	IDiesisSettlementRegisterTradingKeySignature        = "registerTradingKey(address,uint64,uint128,bytes32,bool)"
-	IDiesisSettlementRevokeSessionKeySignature          = "revokeSessionKey(address)"
+	IDiesisSettlementRevokeSessionKeyV2Signature        = "revokeSessionKeyV2(address)"
 	IDiesisSettlementRevokeTradingKeySignature          = "revokeTradingKey(address)"
 	IDiesisSettlementTotalBalanceSignature              = "totalBalance(address,address)"
 	IDiesisSettlementWithdrawSignature                  = "withdraw(address,uint256)"
@@ -46,18 +47,19 @@ const (
 
 // Selectors and event topics of the IDiesisSettlement contract.
 var (
-	IDiesisSettlementAuthorizeSessionKeySelector    = [4]byte{0x52, 0xf0, 0x07, 0x2f}
+	IDiesisSettlementAcceptSessionKeyV2Selector     = [4]byte{0xca, 0x2b, 0xba, 0x63}
+	IDiesisSettlementAuthorizeSessionKeyV2Selector  = [4]byte{0xd1, 0xdf, 0x73, 0x6a}
 	IDiesisSettlementAvailableBalanceSelector       = [4]byte{0x3c, 0xcb, 0x64, 0xae}
 	IDiesisSettlementCancelNonceWordSelector        = [4]byte{0xc0, 0x6a, 0x2e, 0x60}
 	IDiesisSettlementCancelOrderNonceSelector       = [4]byte{0x31, 0xe7, 0xa4, 0x2c}
 	IDiesisSettlementCreditRouterDepositSelector    = [4]byte{0xde, 0xe4, 0x69, 0x3d}
 	IDiesisSettlementDebitRouterWithdrawalSelector  = [4]byte{0x16, 0x90, 0x81, 0x8c}
 	IDiesisSettlementDepositSelector                = [4]byte{0x47, 0xe7, 0xef, 0x24}
-	IDiesisSettlementFundPerpBackstopSelector       = [4]byte{0x04, 0x24, 0x47, 0x58}
+	IDiesisSettlementFundPerpBackstopV1Selector     = [4]byte{0xb8, 0x03, 0x26, 0x46}
 	IDiesisSettlementGetTradingKeyAuthSelector      = [4]byte{0x09, 0xe6, 0xa3, 0x9a}
 	IDiesisSettlementIsNonceUsedSelector            = [4]byte{0xca, 0xb7, 0xe8, 0xeb}
 	IDiesisSettlementRegisterTradingKeySelector     = [4]byte{0xb5, 0xad, 0x16, 0xba}
-	IDiesisSettlementRevokeSessionKeySelector       = [4]byte{0x84, 0xf4, 0xfc, 0x6a}
+	IDiesisSettlementRevokeSessionKeyV2Selector     = [4]byte{0xa8, 0x16, 0x30, 0x70}
 	IDiesisSettlementRevokeTradingKeySelector       = [4]byte{0x01, 0x8f, 0x47, 0x84}
 	IDiesisSettlementTotalBalanceSelector           = [4]byte{0x14, 0x53, 0xb9, 0x87}
 	IDiesisSettlementWithdrawSelector               = [4]byte{0xf3, 0xfe, 0xf3, 0xa3}
@@ -76,11 +78,23 @@ type IDiesisSettlementTradingKeyAuth struct {
 	AllowedMarketsMask [32]byte
 }
 
-// IDiesisSettlementAuthorizeSessionKeyParams holds the arguments of authorizeSessionKey(address,uint256,uint64,uint256,bytes32).
+// IDiesisSettlementAcceptSessionKeyV2Params holds the arguments of acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32).
 //
-// Authorize one ordinary Ethereum sender as a scoped V2 session key.
-// A zero maximum is uncapped. Principal is always `msg.sender`.
-type IDiesisSettlementAuthorizeSessionKeyParams struct {
+// Accept exact authorization terms as the session key before principal activation.
+// One-use consent binds chain, endpoint, principal, key, terms and next generation. This call changes neither sender identity nor the principal's active-session count.
+type IDiesisSettlementAcceptSessionKeyV2Params struct {
+	Principal          common.Address
+	ActionScope        *big.Int
+	ValidUntil         uint64
+	MaxNotionalOrSpend *big.Int
+	AllowedMarketsMask [32]byte
+}
+
+// IDiesisSettlementAuthorizeSessionKeyV2Params holds the arguments of authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32).
+//
+// Activate one scoped V2 session after its key accepted these exact terms.
+// A zero maximum is uncapped. Principal is always `msg.sender`; consent is consumed.
+type IDiesisSettlementAuthorizeSessionKeyV2Params struct {
 	SessionKey         common.Address
 	ActionScope        *big.Int
 	ValidUntil         uint64
@@ -133,11 +147,11 @@ type IDiesisSettlementDepositParams struct {
 	Amount *big.Int
 }
 
-// IDiesisSettlementFundPerpBackstopParams holds the arguments of fundPerpBackstop(bytes32,uint256,uint256).
+// IDiesisSettlementFundPerpBackstopV1Params holds the arguments of fundPerpBackstopV1(bytes32,uint256,uint256).
 //
 // Permanently contribute already-deposited quote collateral to a perpetual market's canonical liquidation backstop.
 // `nonce` shares the settlement replay bitmap with other user-owned actions.
-type IDiesisSettlementFundPerpBackstopParams struct {
+type IDiesisSettlementFundPerpBackstopV1Params struct {
 	MarketId [32]byte
 	Amount   *big.Int
 	Nonce    *big.Int
@@ -164,10 +178,11 @@ type IDiesisSettlementRegisterTradingKeyParams struct {
 	CanWithdraw        bool
 }
 
-// IDiesisSettlementRevokeSessionKeyParams holds the arguments of revokeSessionKey(address).
+// IDiesisSettlementRevokeSessionKeyV2Params holds the arguments of revokeSessionKeyV2(address).
 //
-// Revoke a V2 session key and advance its invalidating generation.
-type IDiesisSettlementRevokeSessionKeyParams struct {
+// Principal or key may revoke an active session and advance its generation.
+// A key may also cancel its pending consent. Expiry restores direct sender identity; explicit revocation releases the principal's retained capacity.
+type IDiesisSettlementRevokeSessionKeyV2Params struct {
 	SessionKey common.Address
 }
 
@@ -317,28 +332,28 @@ func DeployIDiesisSettlementBinding(opts *bind.TransactOpts, backend bind.Contra
 	return address, tx, binding, nil
 }
 
-// EncodeAuthorizeSessionKey encodes calldata for "authorizeSessionKey(address,uint256,uint64,uint256,bytes32)".
-func (c *IDiesisSettlementBinding) EncodeAuthorizeSessionKey(params IDiesisSettlementAuthorizeSessionKeyParams) ([]byte, error) {
-	method, err := c.method("authorizeSessionKey(address,uint256,uint64,uint256,bytes32)")
+// EncodeAcceptSessionKeyV2 encodes calldata for "acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)".
+func (c *IDiesisSettlementBinding) EncodeAcceptSessionKeyV2(params IDiesisSettlementAcceptSessionKeyV2Params) ([]byte, error) {
+	method, err := c.method("acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
 	if err != nil {
 		return nil, err
 	}
-	return c.abi.Pack(method.Name, params.SessionKey, params.ActionScope, params.ValidUntil, params.MaxNotionalOrSpend, params.AllowedMarketsMask)
+	return c.abi.Pack(method.Name, params.Principal, params.ActionScope, params.ValidUntil, params.MaxNotionalOrSpend, params.AllowedMarketsMask)
 }
 
-// IDiesisSettlementAuthorizeSessionKeyResult holds the outputs of "authorizeSessionKey(address,uint256,uint64,uint256,bytes32)".
-type IDiesisSettlementAuthorizeSessionKeyResult struct {
+// IDiesisSettlementAcceptSessionKeyV2Result holds the outputs of "acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)".
+type IDiesisSettlementAcceptSessionKeyV2Result struct {
 	Generation uint64
 }
 
-// DecodeAuthorizeSessionKeyResult decodes the return data of "authorizeSessionKey(address,uint256,uint64,uint256,bytes32)".
-func (c *IDiesisSettlementBinding) DecodeAuthorizeSessionKeyResult(data []byte) (out IDiesisSettlementAuthorizeSessionKeyResult, err error) {
+// DecodeAcceptSessionKeyV2Result decodes the return data of "acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)".
+func (c *IDiesisSettlementBinding) DecodeAcceptSessionKeyV2Result(data []byte) (out IDiesisSettlementAcceptSessionKeyV2Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("authorizeSessionKey(address,uint256,uint64,uint256,bytes32)")
+	method, err := c.method("acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
 	if err != nil {
 		return out, err
 	}
@@ -353,8 +368,8 @@ func (c *IDiesisSettlementBinding) DecodeAuthorizeSessionKeyResult(data []byte) 
 	return out, nil
 }
 
-// AuthorizeSessionKey submits "authorizeSessionKey(address,uint256,uint64,uint256,bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisSettlementBinding) AuthorizeSessionKey(opts *bind.TransactOpts, params IDiesisSettlementAuthorizeSessionKeyParams) (*types.Transaction, error) {
+// AcceptSessionKeyV2 submits "acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisSettlementBinding) AcceptSessionKeyV2(opts *bind.TransactOpts, params IDiesisSettlementAcceptSessionKeyV2Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisSettlementBinding has no backend")
 	}
@@ -362,9 +377,63 @@ func (c *IDiesisSettlementBinding) AuthorizeSessionKey(opts *bind.TransactOpts, 
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "authorizeSessionKey(address,uint256,uint64,uint256,bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
 	}
-	method, err := c.method("authorizeSessionKey(address,uint256,uint64,uint256,bytes32)")
+	method, err := c.method("acceptSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
+	if err != nil {
+		return nil, err
+	}
+	return c.bound.Transact(opts, method.Name, params.Principal, params.ActionScope, params.ValidUntil, params.MaxNotionalOrSpend, params.AllowedMarketsMask)
+}
+
+// EncodeAuthorizeSessionKeyV2 encodes calldata for "authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)".
+func (c *IDiesisSettlementBinding) EncodeAuthorizeSessionKeyV2(params IDiesisSettlementAuthorizeSessionKeyV2Params) ([]byte, error) {
+	method, err := c.method("authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.SessionKey, params.ActionScope, params.ValidUntil, params.MaxNotionalOrSpend, params.AllowedMarketsMask)
+}
+
+// IDiesisSettlementAuthorizeSessionKeyV2Result holds the outputs of "authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)".
+type IDiesisSettlementAuthorizeSessionKeyV2Result struct {
+	Generation uint64
+}
+
+// DecodeAuthorizeSessionKeyV2Result decodes the return data of "authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)".
+func (c *IDiesisSettlementBinding) DecodeAuthorizeSessionKeyV2Result(data []byte) (out IDiesisSettlementAuthorizeSessionKeyV2Result, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.Generation = *abi.ConvertType(values[0], new(uint64)).(*uint64)
+	return out, nil
+}
+
+// AuthorizeSessionKeyV2 submits "authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisSettlementBinding) AuthorizeSessionKeyV2(opts *bind.TransactOpts, params IDiesisSettlementAuthorizeSessionKeyV2Params) (*types.Transaction, error) {
+	if c.bound == nil {
+		return nil, fmt.Errorf("IDiesisSettlementBinding has no backend")
+	}
+	if opts == nil {
+		return nil, fmt.Errorf("transaction options are required")
+	}
+	if opts.Value != nil && opts.Value.Sign() != 0 {
+		return nil, fmt.Errorf("%s is not payable", "authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
+	}
+	method, err := c.method("authorizeSessionKeyV2(address,uint256,uint64,uint256,bytes32)")
 	if err != nil {
 		return nil, err
 	}
@@ -599,28 +668,28 @@ func (c *IDiesisSettlementBinding) Deposit(opts *bind.TransactOpts, params IDies
 	return c.bound.Transact(opts, method.Name, params.Token, params.Amount)
 }
 
-// EncodeFundPerpBackstop encodes calldata for "fundPerpBackstop(bytes32,uint256,uint256)".
-func (c *IDiesisSettlementBinding) EncodeFundPerpBackstop(params IDiesisSettlementFundPerpBackstopParams) ([]byte, error) {
-	method, err := c.method("fundPerpBackstop(bytes32,uint256,uint256)")
+// EncodeFundPerpBackstopV1 encodes calldata for "fundPerpBackstopV1(bytes32,uint256,uint256)".
+func (c *IDiesisSettlementBinding) EncodeFundPerpBackstopV1(params IDiesisSettlementFundPerpBackstopV1Params) ([]byte, error) {
+	method, err := c.method("fundPerpBackstopV1(bytes32,uint256,uint256)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId, params.Amount, params.Nonce)
 }
 
-// IDiesisSettlementFundPerpBackstopResult holds the outputs of "fundPerpBackstop(bytes32,uint256,uint256)".
-type IDiesisSettlementFundPerpBackstopResult struct {
+// IDiesisSettlementFundPerpBackstopV1Result holds the outputs of "fundPerpBackstopV1(bytes32,uint256,uint256)".
+type IDiesisSettlementFundPerpBackstopV1Result struct {
 	TransactionId [32]byte
 }
 
-// DecodeFundPerpBackstopResult decodes the return data of "fundPerpBackstop(bytes32,uint256,uint256)".
-func (c *IDiesisSettlementBinding) DecodeFundPerpBackstopResult(data []byte) (out IDiesisSettlementFundPerpBackstopResult, err error) {
+// DecodeFundPerpBackstopV1Result decodes the return data of "fundPerpBackstopV1(bytes32,uint256,uint256)".
+func (c *IDiesisSettlementBinding) DecodeFundPerpBackstopV1Result(data []byte) (out IDiesisSettlementFundPerpBackstopV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("fundPerpBackstop(bytes32,uint256,uint256)")
+	method, err := c.method("fundPerpBackstopV1(bytes32,uint256,uint256)")
 	if err != nil {
 		return out, err
 	}
@@ -635,8 +704,8 @@ func (c *IDiesisSettlementBinding) DecodeFundPerpBackstopResult(data []byte) (ou
 	return out, nil
 }
 
-// FundPerpBackstop submits "fundPerpBackstop(bytes32,uint256,uint256)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisSettlementBinding) FundPerpBackstop(opts *bind.TransactOpts, params IDiesisSettlementFundPerpBackstopParams) (*types.Transaction, error) {
+// FundPerpBackstopV1 submits "fundPerpBackstopV1(bytes32,uint256,uint256)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisSettlementBinding) FundPerpBackstopV1(opts *bind.TransactOpts, params IDiesisSettlementFundPerpBackstopV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisSettlementBinding has no backend")
 	}
@@ -644,9 +713,9 @@ func (c *IDiesisSettlementBinding) FundPerpBackstop(opts *bind.TransactOpts, par
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "fundPerpBackstop(bytes32,uint256,uint256)")
+		return nil, fmt.Errorf("%s is not payable", "fundPerpBackstopV1(bytes32,uint256,uint256)")
 	}
-	method, err := c.method("fundPerpBackstop(bytes32,uint256,uint256)")
+	method, err := c.method("fundPerpBackstopV1(bytes32,uint256,uint256)")
 	if err != nil {
 		return nil, err
 	}
@@ -794,28 +863,28 @@ func (c *IDiesisSettlementBinding) RegisterTradingKey(opts *bind.TransactOpts, p
 	return c.bound.Transact(opts, method.Name, params.TradingKey, params.ValidUntil, params.MaxOrderNotional, params.AllowedMarketsMask, params.CanWithdraw)
 }
 
-// EncodeRevokeSessionKey encodes calldata for "revokeSessionKey(address)".
-func (c *IDiesisSettlementBinding) EncodeRevokeSessionKey(params IDiesisSettlementRevokeSessionKeyParams) ([]byte, error) {
-	method, err := c.method("revokeSessionKey(address)")
+// EncodeRevokeSessionKeyV2 encodes calldata for "revokeSessionKeyV2(address)".
+func (c *IDiesisSettlementBinding) EncodeRevokeSessionKeyV2(params IDiesisSettlementRevokeSessionKeyV2Params) ([]byte, error) {
+	method, err := c.method("revokeSessionKeyV2(address)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.SessionKey)
 }
 
-// IDiesisSettlementRevokeSessionKeyResult holds the outputs of "revokeSessionKey(address)".
-type IDiesisSettlementRevokeSessionKeyResult struct {
+// IDiesisSettlementRevokeSessionKeyV2Result holds the outputs of "revokeSessionKeyV2(address)".
+type IDiesisSettlementRevokeSessionKeyV2Result struct {
 	Generation uint64
 }
 
-// DecodeRevokeSessionKeyResult decodes the return data of "revokeSessionKey(address)".
-func (c *IDiesisSettlementBinding) DecodeRevokeSessionKeyResult(data []byte) (out IDiesisSettlementRevokeSessionKeyResult, err error) {
+// DecodeRevokeSessionKeyV2Result decodes the return data of "revokeSessionKeyV2(address)".
+func (c *IDiesisSettlementBinding) DecodeRevokeSessionKeyV2Result(data []byte) (out IDiesisSettlementRevokeSessionKeyV2Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("revokeSessionKey(address)")
+	method, err := c.method("revokeSessionKeyV2(address)")
 	if err != nil {
 		return out, err
 	}
@@ -830,8 +899,8 @@ func (c *IDiesisSettlementBinding) DecodeRevokeSessionKeyResult(data []byte) (ou
 	return out, nil
 }
 
-// RevokeSessionKey submits "revokeSessionKey(address)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisSettlementBinding) RevokeSessionKey(opts *bind.TransactOpts, params IDiesisSettlementRevokeSessionKeyParams) (*types.Transaction, error) {
+// RevokeSessionKeyV2 submits "revokeSessionKeyV2(address)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisSettlementBinding) RevokeSessionKeyV2(opts *bind.TransactOpts, params IDiesisSettlementRevokeSessionKeyV2Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisSettlementBinding has no backend")
 	}
@@ -839,9 +908,9 @@ func (c *IDiesisSettlementBinding) RevokeSessionKey(opts *bind.TransactOpts, par
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "revokeSessionKey(address)")
+		return nil, fmt.Errorf("%s is not payable", "revokeSessionKeyV2(address)")
 	}
-	method, err := c.method("revokeSessionKey(address)")
+	method, err := c.method("revokeSessionKeyV2(address)")
 	if err != nil {
 		return nil, err
 	}

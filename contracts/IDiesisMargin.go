@@ -17,26 +17,26 @@ import (
 )
 
 // IDiesisMarginABI is the JSON ABI of the IDiesisMargin contract.
-const IDiesisMarginABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"resolvePerpProtection","outputs":[{"internalType":"bytes32","name":"transactionId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"deleveraged","type":"address"},{"indexed":true,"internalType":"address","name":"counterparty","type":"address"},{"indexed":false,"internalType":"uint256","name":"size","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"}],"name":"AutoDeleverage","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"size","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"penalty","type":"uint256"}],"name":"Liquidation","type":"event"}]`
+const IDiesisMarginABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"resolvePerpProtectionV1","outputs":[{"internalType":"bytes32","name":"transactionId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"deleveraged","type":"address"},{"indexed":true,"internalType":"address","name":"counterparty","type":"address"},{"indexed":false,"internalType":"uint256","name":"size","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"}],"name":"AutoDeleverage","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"size","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"penalty","type":"uint256"}],"name":"Liquidation","type":"event"}]`
 
 // Canonical signatures of the IDiesisMargin contract's functions, events, and errors.
 const (
-	IDiesisMarginResolvePerpProtectionSignature = "resolvePerpProtection(bytes32)"
-	IDiesisMarginAutoDeleverageEventSignature   = "AutoDeleverage(bytes32,address,address,uint256,uint256)"
-	IDiesisMarginLiquidationEventSignature      = "Liquidation(bytes32,address,uint256,uint256,uint256)"
+	IDiesisMarginResolvePerpProtectionV1Signature = "resolvePerpProtectionV1(bytes32)"
+	IDiesisMarginAutoDeleverageEventSignature     = "AutoDeleverage(bytes32,address,address,uint256,uint256)"
+	IDiesisMarginLiquidationEventSignature        = "Liquidation(bytes32,address,uint256,uint256,uint256)"
 )
 
 // Selectors and event topics of the IDiesisMargin contract.
 var (
-	IDiesisMarginResolvePerpProtectionSelector = [4]byte{0x94, 0x48, 0x12, 0x98}
-	IDiesisMarginAutoDeleverageEventTopic      = common.HexToHash("0xa313ba5ab2a04b36e5925a4d9166509adc0e0b74f2fb3080801b862d143a0cb6")
-	IDiesisMarginLiquidationEventTopic         = common.HexToHash("0x3ba36e5650f62551141712b1c51bb87efe733d5e06ba74059260acc44e998448")
+	IDiesisMarginResolvePerpProtectionV1Selector = [4]byte{0x31, 0x0d, 0x20, 0xc3}
+	IDiesisMarginAutoDeleverageEventTopic        = common.HexToHash("0xa313ba5ab2a04b36e5925a4d9166509adc0e0b74f2fb3080801b862d143a0cb6")
+	IDiesisMarginLiquidationEventTopic           = common.HexToHash("0x3ba36e5650f62551141712b1c51bb87efe733d5e06ba74059260acc44e998448")
 )
 
-// IDiesisMarginResolvePerpProtectionParams holds the arguments of resolvePerpProtection(bytes32).
+// IDiesisMarginResolvePerpProtectionV1Params holds the arguments of resolvePerpProtectionV1(bytes32).
 //
 // System-owned canonical frontier resolution. External callers are rejected.
-type IDiesisMarginResolvePerpProtectionParams struct {
+type IDiesisMarginResolvePerpProtectionV1Params struct {
 	MarketId [32]byte
 }
 
@@ -140,28 +140,28 @@ func DeployIDiesisMarginBinding(opts *bind.TransactOpts, backend bind.ContractBa
 	return address, tx, binding, nil
 }
 
-// EncodeResolvePerpProtection encodes calldata for "resolvePerpProtection(bytes32)".
-func (c *IDiesisMarginBinding) EncodeResolvePerpProtection(params IDiesisMarginResolvePerpProtectionParams) ([]byte, error) {
-	method, err := c.method("resolvePerpProtection(bytes32)")
+// EncodeResolvePerpProtectionV1 encodes calldata for "resolvePerpProtectionV1(bytes32)".
+func (c *IDiesisMarginBinding) EncodeResolvePerpProtectionV1(params IDiesisMarginResolvePerpProtectionV1Params) ([]byte, error) {
+	method, err := c.method("resolvePerpProtectionV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}
 	return c.abi.Pack(method.Name, params.MarketId)
 }
 
-// IDiesisMarginResolvePerpProtectionResult holds the outputs of "resolvePerpProtection(bytes32)".
-type IDiesisMarginResolvePerpProtectionResult struct {
+// IDiesisMarginResolvePerpProtectionV1Result holds the outputs of "resolvePerpProtectionV1(bytes32)".
+type IDiesisMarginResolvePerpProtectionV1Result struct {
 	TransactionId [32]byte
 }
 
-// DecodeResolvePerpProtectionResult decodes the return data of "resolvePerpProtection(bytes32)".
-func (c *IDiesisMarginBinding) DecodeResolvePerpProtectionResult(data []byte) (out IDiesisMarginResolvePerpProtectionResult, err error) {
+// DecodeResolvePerpProtectionV1Result decodes the return data of "resolvePerpProtectionV1(bytes32)".
+func (c *IDiesisMarginBinding) DecodeResolvePerpProtectionV1Result(data []byte) (out IDiesisMarginResolvePerpProtectionV1Result, err error) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			err = fmt.Errorf("invalid ABI result: %v", failure)
 		}
 	}()
-	method, err := c.method("resolvePerpProtection(bytes32)")
+	method, err := c.method("resolvePerpProtectionV1(bytes32)")
 	if err != nil {
 		return out, err
 	}
@@ -176,8 +176,8 @@ func (c *IDiesisMarginBinding) DecodeResolvePerpProtectionResult(data []byte) (o
 	return out, nil
 }
 
-// ResolvePerpProtection submits "resolvePerpProtection(bytes32)"; opts supplies signer, gas, and optional value.
-func (c *IDiesisMarginBinding) ResolvePerpProtection(opts *bind.TransactOpts, params IDiesisMarginResolvePerpProtectionParams) (*types.Transaction, error) {
+// ResolvePerpProtectionV1 submits "resolvePerpProtectionV1(bytes32)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisMarginBinding) ResolvePerpProtectionV1(opts *bind.TransactOpts, params IDiesisMarginResolvePerpProtectionV1Params) (*types.Transaction, error) {
 	if c.bound == nil {
 		return nil, fmt.Errorf("IDiesisMarginBinding has no backend")
 	}
@@ -185,9 +185,9 @@ func (c *IDiesisMarginBinding) ResolvePerpProtection(opts *bind.TransactOpts, pa
 		return nil, fmt.Errorf("transaction options are required")
 	}
 	if opts.Value != nil && opts.Value.Sign() != 0 {
-		return nil, fmt.Errorf("%s is not payable", "resolvePerpProtection(bytes32)")
+		return nil, fmt.Errorf("%s is not payable", "resolvePerpProtectionV1(bytes32)")
 	}
-	method, err := c.method("resolvePerpProtection(bytes32)")
+	method, err := c.method("resolvePerpProtectionV1(bytes32)")
 	if err != nil {
 		return nil, err
 	}

@@ -8,13 +8,12 @@ script would produce.
 
 Inputs:
   DIESIS_CONTRACTS_DIR  contracts checkout (default ../../diesis-core/diesis/contracts)
-  ABI_TYPEGEN           abi-typegen 0.8.0 or newer (default <contracts>/node_modules/.bin/abi-typegen)
+  ABI_TYPEGEN           abi-typegen 0.9.1 or newer (default <contracts>/node_modules/.bin/abi-typegen)
   GOFMT                 gofmt binary (default gofmt on PATH)
 """
 
 from __future__ import annotations
 
-from typegen_inputs import ordered_artifacts
 
 import argparse
 import json
@@ -105,7 +104,7 @@ def gofmt(source: str) -> str:
     return result.stdout
 
 
-MIN_TYPEGEN = (0, 8, 0)
+MIN_TYPEGEN = (0, 9, 1)
 GO_PACKAGE = "contracts"
 
 
@@ -130,7 +129,8 @@ def run_typegen() -> dict[str, str]:
     if not artifacts.is_dir():
         sys.exit(f"compiled artifacts not found at {artifacts}; build the contracts")
     names = [contract for _, contract, _ in PUBLIC_CONTRACTS]
-    with tempfile.TemporaryDirectory() as tmp, ordered_artifacts(artifacts, names) as inputs:
+    inputs = artifacts
+    with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(
             [
                 str(TYPEGEN),

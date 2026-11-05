@@ -80,8 +80,8 @@ type IDiesisBundleEscrowReservation struct {
 
 // IDiesisBundleEscrowCancelBundleParams holds the arguments of cancelBundle(address,bytes32,uint256).
 //
-// Cancel a reservation and credit the full locked amount to the payer.
-// Node-only (`msg.sender == address(0)`). Used when a bundle is rejected or terminalized before settlement. Exactly-once via `settled`.
+// Cancel a reservation and credit the full locked amount to the payer. or terminalized before settlement. Exactly-once via `settled`.
+// Node-only (`msg.sender == address(0)`). Used when a bundle is rejected
 type IDiesisBundleEscrowCancelBundleParams struct {
 	Payer       common.Address
 	PlanHash    [32]byte
@@ -97,8 +97,8 @@ type IDiesisBundleEscrowClaimableParams struct {
 
 // IDiesisBundleEscrowFinalizeBundleParams holds the arguments of finalizeBundle(address,bytes32,uint256,uint256,address).
 //
-// Finalize a reservation after the member outcome is known.
-// Node-only (`msg.sender == address(0)`). Credits `beneficiary` the committed builder payment and the payer the capped skipped-work refund plus the unearned reserve. Purely mutates claimable balances with saturating arithmetic, so it can never revert on hostile terms or a hostile recipient. Exactly-once via the `settled` guard.
+// Finalize a reservation after the member outcome is known. committed builder payment and the payer the capped skipped-work refund plus the unearned reserve. Purely mutates claimable balances with saturating arithmetic, so it can never revert on hostile terms or a hostile recipient. Exactly-once via the `settled` guard.
+// Node-only (`msg.sender == address(0)`). Credits `beneficiary` the
 type IDiesisBundleEscrowFinalizeBundleParams struct {
 	Payer       common.Address
 	PlanHash    [32]byte
@@ -109,8 +109,8 @@ type IDiesisBundleEscrowFinalizeBundleParams struct {
 
 // IDiesisBundleEscrowReclaimExpiredBundleParams holds the arguments of reclaimExpiredBundle(bytes32,uint256).
 //
-// Payer-initiated reclaim of an expired, unsettled reservation.
-// Callable only by the reservation's payer (`msg.sender`), and only once the committed expiry has passed. Credits the payer the full locked amount. Exactly-once via `settled`.
+// Payer-initiated reclaim of an expired, unsettled reservation. the committed expiry has passed. Credits the payer the full locked amount. Exactly-once via `settled`.
+// Callable only by the reservation's payer (`msg.sender`), and only once
 type IDiesisBundleEscrowReclaimExpiredBundleParams struct {
 	PlanHash    [32]byte
 	EscrowNonce *big.Int
@@ -127,8 +127,8 @@ type IDiesisBundleEscrowReservationOfParams struct {
 
 // IDiesisBundleEscrowReserveBundleParams holds the arguments of reserveBundle(bytes32,uint256,uint256,uint256,uint256,uint64).
 //
-// Lock `maximumBuilderPayment + maximumRefund` for a bundle plan.
-// Called by the payer as the bundle's reservation transaction. Must be funded with exactly `maximumBuilderPayment + maximumRefund` native wei. The reservation is keyed by `(msg.sender, planHash, escrowNonce)`; a live reservation for that triple rejects nonce replay.
+// Lock `maximumBuilderPayment + maximumRefund` for a bundle plan. funded with exactly `maximumBuilderPayment + maximumRefund` native wei. The reservation is keyed by `(msg.sender, planHash, escrowNonce)`; a live reservation for that triple rejects nonce replay. and plan hash.
+// Called by the payer as the bundle's reservation transaction. Must be
 type IDiesisBundleEscrowReserveBundleParams struct {
 	PlanHash              [32]byte
 	MaximumBuilderPayment *big.Int

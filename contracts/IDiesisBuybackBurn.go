@@ -65,24 +65,24 @@ type IDiesisBuybackBurnWindowState struct {
 
 // IDiesisBuybackBurnLastTwapAveragePriceParams holds the arguments of lastTwapAveragePrice(address).
 //
-// Last TWAP-average execution price recorded for `token`.
-// DS-quote, oracle scale. Updated incrementally on each successful chunk emission; zero if no chunks have executed yet.
+// Last TWAP-average execution price recorded for `token`. chunk emission; zero if no chunks have executed yet.
+// DS-quote, oracle scale. Updated incrementally on each successful
 type IDiesisBuybackBurnLastTwapAveragePriceParams struct {
 	Token common.Address
 }
 
 // IDiesisBuybackBurnNextWindowStartBlockParams holds the arguments of nextWindowStartBlock(address).
 //
-// Block at which the next TWAP window for `token` opens.
-// When a window is active, this returns the active window's end block (the earliest block at which a fresh window may begin). Returns zero when no window has ever been scheduled for `token`.
+// Block at which the next TWAP window for `token` opens. block (the earliest block at which a fresh window may begin). Returns zero when no window has ever been scheduled for `token`.
+// When a window is active, this returns the active window's end
 type IDiesisBuybackBurnNextWindowStartBlockParams struct {
 	Token common.Address
 }
 
 // IDiesisBuybackBurnPendingPurchaseByAssetParams holds the arguments of pendingPurchaseByAsset(address).
 //
-// Read the pending (non-DS) accumulator for `token`.
-// DS deposits burn immediately and never accumulate; this returns zero for DS.
+// Read the pending (non-DS) accumulator for `token`. zero for DS.
+// DS deposits burn immediately and never accumulate; this returns
 type IDiesisBuybackBurnPendingPurchaseByAssetParams struct {
 	Token common.Address
 }

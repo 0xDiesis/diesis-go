@@ -68,8 +68,8 @@ type IDiesisIssuanceAuctionPerpListingSlotV1 struct {
 
 // IDiesisIssuanceAuctionBidPerpListingV1Params holds the arguments of bidPerpListingV1((bytes32,address,address,bytes32)).
 //
-// Place a canonical-USDC bid bound to one perpetual registration.
-// The native runtime debits USDC; this selector is intentionally not payable and accepts no caller-supplied winner.
+// Place a canonical-USDC bid bound to one perpetual registration. payable and accepts no caller-supplied winner.
+// The native runtime debits USDC; this selector is intentionally not
 type IDiesisIssuanceAuctionBidPerpListingV1Params struct {
 	Registration IDiesisIssuanceAuctionPerpRegistrationV1
 }

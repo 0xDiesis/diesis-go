@@ -14,6 +14,8 @@ Inputs:
 
 from __future__ import annotations
 
+from typegen_inputs import ordered_artifacts
+
 import argparse
 import json
 import os
@@ -124,17 +126,17 @@ def run_typegen() -> dict[str, str]:
     if not TYPEGEN.exists():
         sys.exit(f"abi-typegen not found at {TYPEGEN}; set ABI_TYPEGEN")
     check_typegen_version()
-    artifacts = CONTRACTS_DIR / "out"
+    artifacts = Path(os.environ.get("DIESIS_ARTIFACTS_DIR", CONTRACTS_DIR / "out"))
     if not artifacts.is_dir():
         sys.exit(f"compiled artifacts not found at {artifacts}; build the contracts")
     names = [contract for _, contract, _ in PUBLIC_CONTRACTS]
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, ordered_artifacts(artifacts, names) as inputs:
         subprocess.run(
             [
                 str(TYPEGEN),
                 "generate",
                 "--artifacts",
-                str(artifacts),
+                str(inputs),
                 "--out",
                 tmp,
                 "--target",

@@ -269,7 +269,8 @@ type DiesisConfigSetValidatorBondFloorParams struct {
 
 // DiesisConfigTransferOwnershipParams holds the arguments of transferOwnership(address).
 //
-// Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.
+// Transfers ownership of the contract to a new account (`newOwner`).
+// * Can only be called by the current owner.
 type DiesisConfigTransferOwnershipParams struct {
 	NewOwner common.Address
 }

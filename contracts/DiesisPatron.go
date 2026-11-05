@@ -288,8 +288,8 @@ type DiesisPatronConstructorParams struct {
 
 // DiesisPatronAccrueSettledBurnV2Params holds the arguments of accrueSettledBurnV2(uint64,uint256).
 //
-// Accrue the block's total settled Patron fees into the burn accumulator exactly once, before block finalization.
-// The Rust executor sums the actual fees it settled in this block and dispatches one system call. Requiring `blockNumber == block.number` and `blockNumber > lastAccruedBlock` makes double accrual unrepresentable, while canonical reorg rollback restores the prior latch and accumulator.
+// Accrue the block's total settled Patron fees into the burn accumulator exactly once, before block finalization. dispatches one system call. Requiring `blockNumber == block.number` and `blockNumber > lastAccruedBlock` makes double accrual unrepresentable, while canonical reorg rollback restores the prior latch and accumulator.
+// The Rust executor sums the actual fees it settled in this block and
 type DiesisPatronAccrueSettledBurnV2Params struct {
 	BlockNumber    uint64
 	TotalActualFee *big.Int
@@ -306,8 +306,8 @@ type DiesisPatronAssignAccountGrantParams struct {
 
 // DiesisPatronCampaignIdForParams holds the arguments of campaignIdFor(address,bytes32).
 //
-// Deterministic, owner-bound campaign id for a `(owner, salt)` pair.
-// Binding the owner into the id means only that owner can register it, so a front-running registration cannot capture a victim's planned campaign.
+// Deterministic, owner-bound campaign id for a `(owner, salt)` pair. so a front-running registration cannot capture a victim's planned campaign.
+// Binding the owner into the id means only that owner can register it,
 type DiesisPatronCampaignIdForParams struct {
 	Owner common.Address
 	Salt  [32]byte
@@ -352,8 +352,8 @@ type DiesisPatronCancelGrantV2Params struct {
 
 // DiesisPatronClaimCampaignVoucherV1Params holds the arguments of claimCampaignVoucherV1((bytes32,address,address,bytes4,uint32,uint256,uint64,uint256),bytes).
 //
-// Claim a signed campaign voucher, atomically assigning the campaign jar to the beneficiary and installing the exact bounded authorization.
-// Callable only by the voucher's beneficiary. A bootstrap reserve for this same claim transaction may already have consumed the fresh authorization's first transaction and provisional spend, so the voucher bounds are held to at least what is already consumed and the counters are preserved: the claim transaction itself is the first sponsored draw.
+// Claim a signed campaign voucher, atomically assigning the campaign jar to the beneficiary and installing the exact bounded authorization. this same claim transaction may already have consumed the fresh authorization's first transaction and provisional spend, so the voucher bounds are held to at least what is already consumed and the counters are preserved: the claim transaction itself is the first sponsored draw.
+// Callable only by the voucher's beneficiary. A bootstrap reserve for
 type DiesisPatronClaimCampaignVoucherV1Params struct {
 	Voucher   DiesisPatronIDiesisPatronCampaignVoucherV1
 	Signature []byte
@@ -417,8 +417,8 @@ type DiesisPatronPendingReservationsParams struct {
 
 // DiesisPatronRegisterCampaignV1Params holds the arguments of registerCampaignV1(bytes32).
 //
-// Register a campaign, deriving an owner-bound id from `salt`.
-// Permissionless and zero-value. The campaign id is `campaignIdFor(msg.sender, salt)`, so a foreign registration derives a different id and can never collide with — and capture — another account's planned campaign. Existing funding retains its contributor ownership. Funding remains the separate `contribute` action against `grantIdForCampaign(campaignId)`.
+// Register a campaign, deriving an owner-bound id from `salt`. `campaignIdFor(msg.sender, salt)`, so a foreign registration derives a different id and can never collide with — and capture — another account's planned campaign. Existing funding retains its contributor ownership. Funding remains the separate `contribute` action against `grantIdForCampaign(campaignId)`.
+// Permissionless and zero-value. The campaign id is
 type DiesisPatronRegisterCampaignV1Params struct {
 	Salt [32]byte
 }
@@ -436,7 +436,7 @@ type DiesisPatronReservationExitSnapshotParams struct {
 
 // DiesisPatronReserveGrantV2Params holds the arguments of reserveGrantV2(bytes32,address,address,bytes,uint256).
 //
-// Reserve a grant's maximum transaction fee before user execution. Only callable by the Rust node (msg.sender == address(0)).
+// Reserve a grant's maximum transaction fee before user execution. Only callable by the Rust node (msg.sender == address(0)). settle, and cancel write only the selected grant, beneficiary authorization, and this unique reservation slot, so disjoint transactions never contend for a shared reservation cell.
 type DiesisPatronReserveGrantV2Params struct {
 	ReservationId [32]byte
 	Sender        common.Address
@@ -457,8 +457,8 @@ type DiesisPatronResolveGrantParams struct {
 
 // DiesisPatronResolveGrantContextParams holds the arguments of resolveGrantContext(address,address,bytes,uint256).
 //
-// Resolve a grant and return the effective jar and authorization bounds the node needs for pool-admission accounting in one system call.
-// For an ordinary grant the bounds are the stored beneficiary authorization. For a campaign voucher claim (`target == this`) there is no stored authorization yet, so the bounds come from the voucher itself: the single bootstrap transaction is admitted against the voucher's declared maximum transactions and lifetime spend with zero already consumed.
+// Resolve a grant and return the effective jar and authorization bounds the node needs for pool-admission accounting in one system call. authorization. For a campaign voucher claim (`target == this`) there is no stored authorization yet, so the bounds come from the voucher itself: the single bootstrap transaction is admitted against the voucher's declared maximum transactions and lifetime spend with zero already consumed.
+// For an ordinary grant the bounds are the stored beneficiary
 type DiesisPatronResolveGrantContextParams struct {
 	Sender common.Address
 	Target common.Address
@@ -527,8 +527,8 @@ type DiesisPatronSetReferralParams struct {
 
 // DiesisPatronSettleGrantV2Params holds the arguments of settleGrantV2(bytes32,uint256).
 //
-// Finalize one reservation at its actual transaction fee.
-// Settlement updates jar and authorization accounting only. It does not return a value and never touches the shared burn accumulator; block-final `accrueSettledBurnV2` reduces settled fees into `accruedBurn` exactly once. This path performs no external calls and is total for every `actualFee <= maximumFee`.
+// Finalize one reservation at its actual transaction fee. return a value and never touches the shared burn accumulator; block-final `accrueSettledBurnV2` reduces settled fees into `accruedBurn` exactly once. This path performs no external calls and is total for every `actualFee <= maximumFee`.
+// Settlement updates jar and authorization accounting only. It does not
 type DiesisPatronSettleGrantV2Params struct {
 	ReservationId [32]byte
 	ActualFee     *big.Int
@@ -536,7 +536,8 @@ type DiesisPatronSettleGrantV2Params struct {
 
 // DiesisPatronTransferOwnershipParams holds the arguments of transferOwnership(address).
 //
-// Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.
+// Transfers ownership of the contract to a new account (`newOwner`).
+// * Can only be called by the current owner.
 type DiesisPatronTransferOwnershipParams struct {
 	NewOwner common.Address
 }
@@ -554,8 +555,8 @@ type DiesisPatronUpdateStakingAddressParams struct {
 
 // DiesisPatronWithdrawContributionParams holds the arguments of withdrawContribution(bytes32,uint256).
 //
-// Reclaim a proportional share of a grant's remaining balance.
-// A withdrawal during an active reservation is a complete contributor exit: it records every live reservation-time claim before removing the caller's live share. This prevents a later refund from moving to a contributor who was never exposed to that reservation.
+// Reclaim a proportional share of a grant's remaining balance. exit: it records every live reservation-time claim before removing the caller's live share. This prevents a later refund from moving to a contributor who was never exposed to that reservation.
+// A withdrawal during an active reservation is a complete contributor
 type DiesisPatronWithdrawContributionParams struct {
 	GrantId [32]byte
 	Amount  *big.Int
@@ -563,8 +564,8 @@ type DiesisPatronWithdrawContributionParams struct {
 
 // DiesisPatronWithdrawContributionStepParams holds the arguments of withdrawContributionStep(bytes32).
 //
-// Advance a contribution exit without traversing all held cohorts.
-// Repeat until complete. Each call either compacts idle roots, resolves one dormant alias, or snapshots and exits one live cohort. Detached reservation claims remain separately withdrawable.
+// Advance a contribution exit without traversing all held cohorts. resolves one dormant alias, or snapshots and exits one live cohort. Detached reservation claims remain separately withdrawable.
+// Repeat until complete. Each call either compacts idle roots,
 type DiesisPatronWithdrawContributionStepParams struct {
 	GrantId [32]byte
 }

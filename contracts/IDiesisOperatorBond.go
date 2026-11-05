@@ -68,16 +68,16 @@ type IDiesisOperatorBondGetBondParams struct {
 
 // IDiesisOperatorBondPostBondParams holds the arguments of postBond(bytes32).
 //
-// Post the operator bond for `marketId` with `msg.value` DS.
-// `msg.value` must equal exactly 50,000 DS. Reverts if a bond already exists for `marketId`.
+// Post the operator bond for `marketId` with `msg.value` DS. exists for `marketId`.
+// `msg.value` must equal exactly 50,000 DS. Reverts if a bond already
 type IDiesisOperatorBondPostBondParams struct {
 	MarketId [32]byte
 }
 
 // IDiesisOperatorBondRequestReleaseParams holds the arguments of requestRelease(bytes32).
 //
-// Request voluntary release of the bond.
-// Subject to a 30-day timelock. Pending claims against the backstop must be resolved before the operator can finalize.
+// Request voluntary release of the bond. must be resolved before the operator can finalize.
+// Subject to a 30-day timelock. Pending claims against the backstop
 type IDiesisOperatorBondRequestReleaseParams struct {
 	MarketId [32]byte
 }

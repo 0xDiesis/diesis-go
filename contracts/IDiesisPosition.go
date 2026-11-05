@@ -227,7 +227,17 @@ type IDiesisPositionPositionInfo struct {
 
 // IDiesisPositionApproveParams holds the arguments of approve(address,uint256).
 //
-// Gives permission to `to` to transfer `tokenId` token to another account. The approval is cleared when the token is transferred. Only a single account can be approved at a time, so approving the zero address clears previous approvals. Requirements: - The caller must own the token or be an approved operator. - `tokenId` must exist. Emits an {Approval} event.
+// Gives permission to `to` to transfer `tokenId` token to another account.
+// * The approval is cleared when the token is transferred.
+// *
+// * Only a single account can be approved at a time, so approving the zero address clears previous approvals.
+// *
+// * Requirements:
+// *
+// * - The caller must own the token or be an approved operator.
+// * - `tokenId` must exist.
+// *
+// * Emits an {Approval} event.
 type IDiesisPositionApproveParams struct {
 	To      common.Address
 	TokenId *big.Int
@@ -248,8 +258,8 @@ type IDiesisPositionClaimRewardsParams struct {
 
 // IDiesisPositionCreateRedemptionPositionParams holds the arguments of createRedemptionPosition(uint32).
 //
-// Create a zero-stake position to receive existing backing on a registered validator.
-// Nonpayable. Inactive validators are allowed; funded delegation remains subject to its active gate. Creates the backing staking NFT before the public NFT. Adds no principal or debt.
+// Create a zero-stake position to receive existing backing on a registered validator. Creates the backing staking NFT before the public NFT. Adds no principal or debt.
+// Nonpayable. Inactive validators are allowed; funded delegation remains subject to its active gate.
 type IDiesisPositionCreateRedemptionPositionParams struct {
 	Validator uint32
 }
@@ -275,7 +285,11 @@ type IDiesisPositionFreeCollateralOfParams struct {
 
 // IDiesisPositionGetApprovedParams holds the arguments of getApproved(uint256).
 //
-// Returns the account approved for `tokenId` token. Requirements: - `tokenId` must exist.
+// Returns the account approved for `tokenId` token.
+// *
+// * Requirements:
+// *
+// * - `tokenId` must exist.
 type IDiesisPositionGetApprovedParams struct {
 	TokenId *big.Int
 }
@@ -291,7 +305,9 @@ type IDiesisPositionHasLockCapacityParams struct {
 
 // IDiesisPositionIsApprovedForAllParams holds the arguments of isApprovedForAll(address,address).
 //
-// Returns if the `operator` is allowed to manage all of the assets of `owner`. See {setApprovalForAll}
+// Returns if the `operator` is allowed to manage all of the assets of `owner`.
+// *
+// * See {setApprovalForAll}
 type IDiesisPositionIsApprovedForAllParams struct {
 	Owner    common.Address
 	Operator common.Address
@@ -315,8 +331,8 @@ type IDiesisPositionLockPositionParams struct {
 
 // IDiesisPositionLockPositionForParams holds the arguments of lockPositionFor(uint256,bytes32,uint40).
 //
-// Lock a position on behalf of its owner.
-// Callable by authorized lock managers. Outstanding records remain enumerable after expiry until their manager removes them; at most `MAX_LOCK_RECORDS` may exist per position. A zero duration or a deadline that does not strictly extend the same record reverts.
+// Lock a position on behalf of its owner. until their manager removes them; at most `MAX_LOCK_RECORDS` may exist per position. A zero duration or a deadline that does not strictly extend the same record reverts.
+// Callable by authorized lock managers. Outstanding records remain enumerable after expiry
 type IDiesisPositionLockPositionForParams struct {
 	TokenId      *big.Int
 	LockId       [32]byte
@@ -349,8 +365,8 @@ type IDiesisPositionLockUntilForParams struct {
 
 // IDiesisPositionMergePositionParams holds the arguments of mergePosition(uint256,uint256).
 //
-// Atomically merge two positions on the same validator.
-// Source must have no debt and not be locked. Uses swapDelegate for atomic re-delegation. Burns the source NFT.
+// Atomically merge two positions on the same validator. Burns the source NFT.
+// Source must have no debt and not be locked. Uses swapDelegate for atomic re-delegation.
 type IDiesisPositionMergePositionParams struct {
 	FromTokenId *big.Int
 	IntoTokenId *big.Int
@@ -376,7 +392,11 @@ type IDiesisPositionMintShareDebtParams struct {
 
 // IDiesisPositionOwnerOfParams holds the arguments of ownerOf(uint256).
 //
-// Returns the owner of the `tokenId` token. Requirements: - `tokenId` must exist.
+// Returns the owner of the `tokenId` token.
+// *
+// * Requirements:
+// *
+// * - `tokenId` must exist.
 type IDiesisPositionOwnerOfParams struct {
 	TokenId *big.Int
 }
@@ -415,7 +435,20 @@ type IDiesisPositionRevokeFunctionApprovalParams struct {
 
 // IDiesisPositionSafeTransferFromParams holds the arguments of safeTransferFrom(address,address,uint256).
 //
-// Safely transfers `tokenId` token from `from` to `to`, checking first that contract recipients are aware of the ERC-721 protocol to prevent tokens from being forever locked. Requirements: - `from` cannot be the zero address. - `to` cannot be the zero address. - `tokenId` token must exist and be owned by `from`. - If the caller is not `from`, it must have been allowed to move this token by either {approve} or {setApprovalForAll}. - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon a safe transfer. Emits a {Transfer} event.
+// Safely transfers `tokenId` token from `from` to `to`, checking first that contract recipients
+// * are aware of the ERC-721 protocol to prevent tokens from being forever locked.
+// *
+// * Requirements:
+// *
+// * - `from` cannot be the zero address.
+// * - `to` cannot be the zero address.
+// * - `tokenId` token must exist and be owned by `from`.
+// * - If the caller is not `from`, it must have been allowed to move this token by either {approve} or
+// * {setApprovalForAll}.
+// * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon
+// * a safe transfer.
+// *
+// * Emits a {Transfer} event.
 type IDiesisPositionSafeTransferFromParams struct {
 	From    common.Address
 	To      common.Address
@@ -424,7 +457,18 @@ type IDiesisPositionSafeTransferFromParams struct {
 
 // IDiesisPositionSafeTransferFrom0Params holds the arguments of safeTransferFrom(address,address,uint256,bytes).
 //
-// Safely transfers `tokenId` token from `from` to `to`. Requirements: - `from` cannot be the zero address. - `to` cannot be the zero address. - `tokenId` token must exist and be owned by `from`. - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}. - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon a safe transfer. Emits a {Transfer} event.
+// Safely transfers `tokenId` token from `from` to `to`.
+// *
+// * Requirements:
+// *
+// * - `from` cannot be the zero address.
+// * - `to` cannot be the zero address.
+// * - `tokenId` token must exist and be owned by `from`.
+// * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.
+// * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon
+// * a safe transfer.
+// *
+// * Emits a {Transfer} event.
 type IDiesisPositionSafeTransferFrom0Params struct {
 	From    common.Address
 	To      common.Address
@@ -434,7 +478,14 @@ type IDiesisPositionSafeTransferFrom0Params struct {
 
 // IDiesisPositionSetApprovalForAllParams holds the arguments of setApprovalForAll(address,bool).
 //
-// Approve or remove `operator` as an operator for the caller. Operators can call {transferFrom} or {safeTransferFrom} for any token owned by the caller. Requirements: - The `operator` cannot be the address zero. Emits an {ApprovalForAll} event.
+// Approve or remove `operator` as an operator for the caller.
+// * Operators can call {transferFrom} or {safeTransferFrom} for any token owned by the caller.
+// *
+// * Requirements:
+// *
+// * - The `operator` cannot be the address zero.
+// *
+// * Emits an {ApprovalForAll} event.
 type IDiesisPositionSetApprovalForAllParams struct {
 	Operator common.Address
 	Approved bool
@@ -458,7 +509,7 @@ type IDiesisPositionShareDebtOfParams struct {
 
 // IDiesisPositionSplitPositionParams holds the arguments of splitPosition(uint256,uint256).
 //
-// Atomically split a position into two on the same validator (no unbonding delay).
+// Atomically split a position into two on the same validator (no unbonding delay). source remainder must be 0 or ≥ MIN_STAKE).
 // Uses swapDelegate for instant re-delegation between positions.
 type IDiesisPositionSplitPositionParams struct {
 	FromTokenId *big.Int
@@ -474,7 +525,12 @@ type IDiesisPositionStakedAmountOfParams struct {
 
 // IDiesisPositionSupportsInterfaceParams holds the arguments of supportsInterface(bytes4).
 //
-// Returns true if this contract implements the interface defined by `interfaceId`. See the corresponding https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section] to learn more about how these ids are created. This function call must use less than 30 000 gas.
+// Returns true if this contract implements the interface defined by
+// * `interfaceId`. See the corresponding
+// * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section]
+// * to learn more about how these ids are created.
+// *
+// * This function call must use less than 30 000 gas.
 type IDiesisPositionSupportsInterfaceParams struct {
 	InterfaceId [4]byte
 }
@@ -505,7 +561,20 @@ type IDiesisPositionTotalStakedByValidatorParams struct {
 
 // IDiesisPositionTransferFromParams holds the arguments of transferFrom(address,address,uint256).
 //
-// Transfers `tokenId` token from `from` to `to`. WARNING: Note that the caller is responsible to confirm that the recipient is capable of receiving ERC-721 or else they may be permanently lost. Usage of {safeTransferFrom} prevents loss, though the caller must understand this adds an external call which potentially creates a reentrancy vulnerability. Requirements: - `from` cannot be the zero address. - `to` cannot be the zero address. - `tokenId` token must be owned by `from`. - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}. Emits a {Transfer} event.
+// Transfers `tokenId` token from `from` to `to`.
+// *
+// * WARNING: Note that the caller is responsible to confirm that the recipient is capable of receiving ERC-721
+// * or else they may be permanently lost. Usage of {safeTransferFrom} prevents loss, though the caller must
+// * understand this adds an external call which potentially creates a reentrancy vulnerability.
+// *
+// * Requirements:
+// *
+// * - `from` cannot be the zero address.
+// * - `to` cannot be the zero address.
+// * - `tokenId` token must be owned by `from`.
+// * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.
+// *
+// * Emits a {Transfer} event.
 type IDiesisPositionTransferFromParams struct {
 	From    common.Address
 	To      common.Address
@@ -541,8 +610,8 @@ type IDiesisPositionWithdrawParams struct {
 
 // IDiesisPositionWithdrawToParams holds the arguments of withdrawTo(uint256,uint256,address).
 //
-// Complete a matured withdrawal and forward the native tokens directly to `recipient`.
-// The amount is determined by DiesisStaking's stored unstake request; callers cannot supply a partial amount. `recipient` must be non-zero.
+// Complete a matured withdrawal and forward the native tokens directly to `recipient`. supply a partial amount. `recipient` must be non-zero.
+// The amount is determined by DiesisStaking's stored unstake request; callers cannot
 type IDiesisPositionWithdrawToParams struct {
 	TokenId   *big.Int
 	WrId      *big.Int

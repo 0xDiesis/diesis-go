@@ -78,8 +78,8 @@ type DiesisSettlementRouterConstructorParams struct {
 
 // DiesisSettlementRouterDepositParams holds the arguments of deposit(address,uint256,address).
 //
-// Deposit `amount` of `token`, crediting `beneficiary`'s settlement balance.
-// Pulls tokens from `msg.sender` into router custody, verifies the exact received amount, then credits the settlement ledger. A balance-delta mismatch reverts before any ledger mutation.
+// Deposit `amount` of `token`, crediting `beneficiary`'s settlement balance. exact received amount, then credits the settlement ledger. A balance-delta mismatch reverts before any ledger mutation.
+// Pulls tokens from `msg.sender` into router custody, verifies the
 type DiesisSettlementRouterDepositParams struct {
 	Token       common.Address
 	Amount      *big.Int
@@ -88,8 +88,8 @@ type DiesisSettlementRouterDepositParams struct {
 
 // DiesisSettlementRouterSetTokenAllowedParams holds the arguments of setTokenAllowed(address,bool).
 //
-// Add or remove a token from the standard-collateral allowlist.
-// PRECONDITION: governance MUST only admit a token that is standard ERC-20, exact-balance-accounted, and neither fee-on-transfer nor rebasing (no supply-elastic or balance-mutating hooks). The router's single-transaction delta checks catch synchronous fee/rebase behavior, but an asynchronously rebasing token can still render pooled custody insolvent; admitting one is a governance error that only the vetting at admission time can prevent.
+// Add or remove a token from the standard-collateral allowlist. ERC-20, exact-balance-accounted, and neither fee-on-transfer nor rebasing (no supply-elastic or balance-mutating hooks). The router's single-transaction delta checks catch synchronous fee/rebase behavior, but an asynchronously rebasing token can still render pooled custody insolvent; admitting one is a governance error that only the vetting at admission time can prevent.
+// PRECONDITION: governance MUST only admit a token that is standard
 type DiesisSettlementRouterSetTokenAllowedParams struct {
 	Token   common.Address
 	Allowed bool
@@ -111,15 +111,16 @@ type DiesisSettlementRouterTotalCustodiedParams struct {
 
 // DiesisSettlementRouterTransferOwnershipParams holds the arguments of transferOwnership(address).
 //
-// Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.
+// Transfers ownership of the contract to a new account (`newOwner`).
+// * Can only be called by the current owner.
 type DiesisSettlementRouterTransferOwnershipParams struct {
 	NewOwner common.Address
 }
 
 // DiesisSettlementRouterWithdrawParams holds the arguments of withdraw(address,uint256,address).
 //
-// Withdraw `amount` of `token` from the caller's settlement balance to `recipient`.
-// Debits the settlement ledger and the aggregate liability first, then releases custody. A failed token transfer reverts both mutations atomically. Verifies the exact released amount against BOTH the router's balance delta and the recipient's balance delta: the recipient-delta check rejects outbound fee-on-transfer tokens that would deliver less than the debited amount. An asynchronous shortfall in pooled custody makes the releasing transfer revert on insufficient balance, so the withdrawal fails closed for the affected caller rather than corrupting other users' balances.
+// Withdraw `amount` of `token` from the caller's settlement balance to `recipient`. releases custody. A failed token transfer reverts both mutations atomically. Verifies the exact released amount against BOTH the router's balance delta and the recipient's balance delta: the recipient-delta check rejects outbound fee-on-transfer tokens that would deliver less than the debited amount. An asynchronous shortfall in pooled custody makes the releasing transfer revert on insufficient balance, so the withdrawal fails closed for the affected caller rather than corrupting other users' balances.
+// Debits the settlement ledger and the aggregate liability first, then
 type DiesisSettlementRouterWithdrawParams struct {
 	Token     common.Address
 	Amount    *big.Int

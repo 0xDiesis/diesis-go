@@ -64,16 +64,16 @@ type IDiesisErc20FactoryDeployParams struct {
 
 // IDiesisErc20FactoryDeployParams2 holds the arguments of deploy((bytes11,string,uint256,address)).
 //
-// Deploy a new ERC-20 at the deterministic address.
-// Reverts with `DuplicateDeployment` if the `(deployer, symbol)` pair has already been used, with `InvalidSymbolLength` or `InvalidSupply` on parameter validation, and with `FactoryCallFailed` for any other precompile-side failure.External callers must equal `params.deployer`.
+// Deploy a new ERC-20 at the deterministic address. has already been used, with `InvalidSymbolLength` or `InvalidSupply` on parameter validation, and with `FactoryCallFailed` for any other precompile-side failure.
+// Reverts with `DuplicateDeployment` if the `(deployer, symbol)` pairExternal callers must equal `params.deployer`.
 type IDiesisErc20FactoryDeployParams2 struct {
 	Params IDiesisErc20FactoryDeployParams
 }
 
 // IDiesisErc20FactoryPredictAddressParams holds the arguments of predictAddress(address,bytes11).
 //
-// Predict the address the factory will deploy for `(deployer, symbol)`.
-// The address is `keccak256(0xFF || factory || salt || keccak256(initCode))[12:]` where `salt = keccak256(deployer || symbol)` and `initCode` is the pinned template constructor bytecode wrapping `(name, symbol, initialSupply, deployer)`.
+// Predict the address the factory will deploy for `(deployer, symbol)`. where `salt = keccak256(deployer || symbol)` and `initCode` is the pinned template constructor bytecode wrapping `(name, symbol, initialSupply, deployer)`.
+// The address is `keccak256(0xFF || factory || salt || keccak256(initCode))[12:]`
 type IDiesisErc20FactoryPredictAddressParams struct {
 	Deployer common.Address
 	Symbol   [11]byte
@@ -81,8 +81,8 @@ type IDiesisErc20FactoryPredictAddressParams struct {
 
 // IDiesisErc20FactoryProposeTemplateUpdateParams holds the arguments of proposeTemplateUpdate(bytes32).
 //
-// Propose a new template bytecode hash. Subject to a 604,800-block delay.
-// The current Config owner must propose a runtime embedded in this node build. Multiple proposals overwrite the pending hash and reset the block delay.
+// Propose a new template bytecode hash. Subject to a 604,800-block delay. Multiple proposals overwrite the pending hash and reset the block delay.
+// The current Config owner must propose a runtime embedded in this node build.
 type IDiesisErc20FactoryProposeTemplateUpdateParams struct {
 	NewHash [32]byte
 }

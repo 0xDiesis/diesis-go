@@ -17,7 +17,7 @@ ABIs already in place. Built on
 [go-ethereum](https://github.com/ethereum/go-ethereum), so your existing
 `ethclient` and signers still work.
 
-Chain ID `1980` · Token **DS** · Runtime **go-ethereum 1.17** · Go **1.25+**
+Chain ID `1980` · Token **DS** · Runtime **go-ethereum 1.17** · Go **1.26.11+**
 
 _Greek δίεσις: the smallest interval in music.<br>Diesis aims for the smallest interval between blocks._
 

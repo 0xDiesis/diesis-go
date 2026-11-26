@@ -17,28 +17,34 @@ import (
 )
 
 // IDiesisMarketsABI is the JSON ABI of the IDiesisMarkets contract.
-const IDiesisMarketsABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"currentPrice","type":"uint256"},{"internalType":"uint256","name":"referencePrice","type":"uint256"},{"internalType":"uint256","name":"thresholdBps","type":"uint256"}],"name":"checkCircuitBreaker","outputs":[{"internalType":"uint256","name":"tripped","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint256","name":"bond","type":"uint256"}],"name":"createSpotMarket","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes11","name":"symbol","type":"bytes11"},{"internalType":"string","name":"name","type":"string"},{"internalType":"uint256","name":"initialSupply","type":"uint256"},{"internalType":"uint256","name":"dsBond","type":"uint256"},{"internalType":"uint256","name":"usdcFee","type":"uint256"}],"name":"deployTokenAndSpotBook","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"address","name":"token","type":"address"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getMarket","outputs":[{"components":[{"internalType":"bytes32","name":"slot0","type":"bytes32"},{"internalType":"bytes32","name":"slot1","type":"bytes32"},{"internalType":"uint256","name":"maxOpenInterest","type":"uint256"}],"internalType":"struct IDiesisMarkets.PackedMarket","name":"market","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"resumeMarket","outputs":[{"internalType":"uint256","name":"success","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"priceDeviation","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"threshold","type":"uint256"}],"name":"CircuitBreakerTriggered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"baseToken","type":"address"},{"indexed":false,"internalType":"address","name":"quoteToken","type":"address"},{"indexed":false,"internalType":"uint8","name":"marketType","type":"uint8"}],"name":"MarketCreated","type":"event"}]`
+const IDiesisMarketsABI = `[{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint256","name":"currentPrice","type":"uint256"},{"internalType":"uint256","name":"referencePrice","type":"uint256"},{"internalType":"uint256","name":"thresholdBps","type":"uint256"}],"name":"checkCircuitBreaker","outputs":[{"internalType":"uint256","name":"tripped","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint256","name":"bond","type":"uint256"}],"name":"createSpotMarket","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"baseToken","type":"address"},{"internalType":"address","name":"quoteToken","type":"address"},{"internalType":"uint64","name":"tickSize","type":"uint64"},{"internalType":"uint64","name":"lotSize","type":"uint64"},{"internalType":"uint64","name":"priceDenominator","type":"uint64"},{"internalType":"uint256","name":"bond","type":"uint256"}],"name":"createSpotMarketV1","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes11","name":"symbol","type":"bytes11"},{"internalType":"string","name":"name","type":"string"},{"internalType":"uint256","name":"initialSupply","type":"uint256"},{"internalType":"uint256","name":"dsBond","type":"uint256"},{"internalType":"uint256","name":"usdcFee","type":"uint256"}],"name":"deployTokenAndSpotBook","outputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"address","name":"token","type":"address"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getMarket","outputs":[{"components":[{"internalType":"bytes32","name":"slot0","type":"bytes32"},{"internalType":"bytes32","name":"slot1","type":"bytes32"},{"internalType":"uint256","name":"maxOpenInterest","type":"uint256"}],"internalType":"struct IDiesisMarkets.PackedMarket","name":"market","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getMarketPricing","outputs":[{"internalType":"uint8","name":"pricingVersion","type":"uint8"},{"internalType":"uint64","name":"priceDenominator","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"resumeMarket","outputs":[{"internalType":"uint256","name":"success","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"priceDeviation","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"threshold","type":"uint256"}],"name":"CircuitBreakerTriggered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"baseToken","type":"address"},{"indexed":false,"internalType":"address","name":"quoteToken","type":"address"},{"indexed":false,"internalType":"uint8","name":"marketType","type":"uint8"}],"name":"MarketCreated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint8","name":"pricingVersion","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceDenominator","type":"uint64"}],"name":"MarketPricingDefinedV1","type":"event"}]`
 
 // Canonical signatures of the IDiesisMarkets contract's functions, events, and errors.
 const (
 	IDiesisMarketsCheckCircuitBreakerSignature          = "checkCircuitBreaker(bytes32,uint256,uint256,uint256)"
 	IDiesisMarketsCreateSpotMarketSignature             = "createSpotMarket(address,address,uint64,uint64,uint256)"
+	IDiesisMarketsCreateSpotMarketV1Signature           = "createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)"
 	IDiesisMarketsDeployTokenAndSpotBookSignature       = "deployTokenAndSpotBook(bytes11,string,uint256,uint256,uint256)"
 	IDiesisMarketsGetMarketSignature                    = "getMarket(bytes32)"
+	IDiesisMarketsGetMarketPricingSignature             = "getMarketPricing(bytes32)"
 	IDiesisMarketsResumeMarketSignature                 = "resumeMarket(bytes32)"
 	IDiesisMarketsCircuitBreakerTriggeredEventSignature = "CircuitBreakerTriggered(bytes32,uint256,uint256)"
 	IDiesisMarketsMarketCreatedEventSignature           = "MarketCreated(bytes32,address,address,uint8)"
+	IDiesisMarketsMarketPricingDefinedV1EventSignature  = "MarketPricingDefinedV1(bytes32,uint8,uint64)"
 )
 
 // Selectors and event topics of the IDiesisMarkets contract.
 var (
 	IDiesisMarketsCheckCircuitBreakerSelector       = [4]byte{0x9d, 0xe2, 0x4f, 0xc6}
 	IDiesisMarketsCreateSpotMarketSelector          = [4]byte{0x6f, 0xc2, 0xe4, 0x70}
+	IDiesisMarketsCreateSpotMarketV1Selector        = [4]byte{0x33, 0x40, 0x7c, 0x52}
 	IDiesisMarketsDeployTokenAndSpotBookSelector    = [4]byte{0x9d, 0xe1, 0x40, 0xfc}
 	IDiesisMarketsGetMarketSelector                 = [4]byte{0xc3, 0xc9, 0x5c, 0x7b}
+	IDiesisMarketsGetMarketPricingSelector          = [4]byte{0x6f, 0x71, 0x04, 0x90}
 	IDiesisMarketsResumeMarketSelector              = [4]byte{0x86, 0x5e, 0xc3, 0x5e}
 	IDiesisMarketsCircuitBreakerTriggeredEventTopic = common.HexToHash("0x87d09f8d113537ba54657d441869c64eaabd7d0ab7790d880eada2e451379822")
 	IDiesisMarketsMarketCreatedEventTopic           = common.HexToHash("0xf0824d22d1e2dcd5de4f4124f6fc116f8b849a77751e04c5d24c89534ab6ce79")
+	IDiesisMarketsMarketPricingDefinedV1EventTopic  = common.HexToHash("0x6ccc92d45a08140bf9f7e0c70ee7a9d6fde1a454dc56e70a9ce66031d1b4acaf")
 )
 
 // IDiesisMarketsPackedMarket is the Go form of the PackedMarket tuple.
@@ -70,6 +76,19 @@ type IDiesisMarketsCreateSpotMarketParams struct {
 	Bond       *big.Int
 }
 
+// IDiesisMarketsCreateSpotMarketV1Params holds the arguments of createSpotMarketV1(address,address,uint64,uint64,uint64,uint256).
+//
+// positive and divides lotSize exactly; identity commits it independently of legacy markets, including when denominator equals one.
+// Config-owner provisioning of immutable Spot V1 units. Denominator is
+type IDiesisMarketsCreateSpotMarketV1Params struct {
+	BaseToken        common.Address
+	QuoteToken       common.Address
+	TickSize         uint64
+	LotSize          uint64
+	PriceDenominator uint64
+	Bond             *big.Int
+}
+
 // IDiesisMarketsDeployTokenAndSpotBookParams holds the arguments of deployTokenAndSpotBook(bytes11,string,uint256,uint256,uint256).
 //
 // Deploys a token through the factory and creates its USDC spot market atomically.
@@ -83,6 +102,14 @@ type IDiesisMarketsDeployTokenAndSpotBookParams struct {
 
 // IDiesisMarketsGetMarketParams holds the arguments of getMarket(bytes32).
 type IDiesisMarketsGetMarketParams struct {
+	MarketId [32]byte
+}
+
+// IDiesisMarketsGetMarketPricingParams holds the arguments of getMarketPricing(bytes32).
+//
+// Unknown or corrupt definitions revert. Legacy markets return (0,1).
+// Validates the full immutable pricing definition and market identity.
+type IDiesisMarketsGetMarketPricingParams struct {
 	MarketId [32]byte
 }
 
@@ -104,6 +131,13 @@ type IDiesisMarketsMarketCreatedEvent struct {
 	BaseToken  common.Address
 	QuoteToken common.Address
 	MarketType uint8
+}
+
+// IDiesisMarketsMarketPricingDefinedV1Event holds the fields of the MarketPricingDefinedV1(bytes32,uint8,uint64) event.
+type IDiesisMarketsMarketPricingDefinedV1Event struct {
+	MarketId         [32]byte
+	PricingVersion   uint8
+	PriceDenominator uint64
 }
 
 // IDiesisMarketsBinding provides typed calls, transactions, logs, and offline ABI encoding.
@@ -296,6 +330,60 @@ func (c *IDiesisMarketsBinding) CreateSpotMarket(opts *bind.TransactOpts, params
 	return c.bound.Transact(opts, method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.Bond)
 }
 
+// EncodeCreateSpotMarketV1 encodes calldata for "createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)".
+func (c *IDiesisMarketsBinding) EncodeCreateSpotMarketV1(params IDiesisMarketsCreateSpotMarketV1Params) ([]byte, error) {
+	method, err := c.method("createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.PriceDenominator, params.Bond)
+}
+
+// IDiesisMarketsCreateSpotMarketV1Result holds the outputs of "createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)".
+type IDiesisMarketsCreateSpotMarketV1Result struct {
+	MarketId [32]byte
+}
+
+// DecodeCreateSpotMarketV1Result decodes the return data of "createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)".
+func (c *IDiesisMarketsBinding) DecodeCreateSpotMarketV1Result(data []byte) (out IDiesisMarketsCreateSpotMarketV1Result, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.MarketId = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
+	return out, nil
+}
+
+// CreateSpotMarketV1 submits "createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisMarketsBinding) CreateSpotMarketV1(opts *bind.TransactOpts, params IDiesisMarketsCreateSpotMarketV1Params) (*types.Transaction, error) {
+	if c.bound == nil {
+		return nil, fmt.Errorf("IDiesisMarketsBinding has no backend")
+	}
+	if opts == nil {
+		return nil, fmt.Errorf("transaction options are required")
+	}
+	if opts.Value != nil && opts.Value.Sign() != 0 {
+		return nil, fmt.Errorf("%s is not payable", "createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)")
+	}
+	method, err := c.method("createSpotMarketV1(address,address,uint64,uint64,uint64,uint256)")
+	if err != nil {
+		return nil, err
+	}
+	return c.bound.Transact(opts, method.Name, params.BaseToken, params.QuoteToken, params.TickSize, params.LotSize, params.PriceDenominator, params.Bond)
+}
+
 // EncodeDeployTokenAndSpotBook encodes calldata for "deployTokenAndSpotBook(bytes11,string,uint256,uint256,uint256)".
 func (c *IDiesisMarketsBinding) EncodeDeployTokenAndSpotBook(params IDiesisMarketsDeployTokenAndSpotBookParams) ([]byte, error) {
 	method, err := c.method("deployTokenAndSpotBook(bytes11,string,uint256,uint256,uint256)")
@@ -403,6 +491,61 @@ func (c *IDiesisMarketsBinding) GetMarket(opts *bind.CallOpts, params IDiesisMar
 		return zero, err
 	}
 	return c.DecodeGetMarketResult(output)
+}
+
+// EncodeGetMarketPricing encodes calldata for "getMarketPricing(bytes32)".
+func (c *IDiesisMarketsBinding) EncodeGetMarketPricing(params IDiesisMarketsGetMarketPricingParams) ([]byte, error) {
+	method, err := c.method("getMarketPricing(bytes32)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.MarketId)
+}
+
+// IDiesisMarketsGetMarketPricingResult holds the outputs of "getMarketPricing(bytes32)".
+type IDiesisMarketsGetMarketPricingResult struct {
+	PricingVersion   uint8
+	PriceDenominator uint64
+}
+
+// DecodeGetMarketPricingResult decodes the return data of "getMarketPricing(bytes32)".
+func (c *IDiesisMarketsBinding) DecodeGetMarketPricingResult(data []byte) (out IDiesisMarketsGetMarketPricingResult, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("getMarketPricing(bytes32)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 2 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.PricingVersion = *abi.ConvertType(values[0], new(uint8)).(*uint8)
+	out.PriceDenominator = *abi.ConvertType(values[1], new(uint64)).(*uint64)
+	return out, nil
+}
+
+// GetMarketPricing calls "getMarketPricing(bytes32)" on the bound backend.
+func (c *IDiesisMarketsBinding) GetMarketPricing(opts *bind.CallOpts, params IDiesisMarketsGetMarketPricingParams) (IDiesisMarketsGetMarketPricingResult, error) {
+	var zero IDiesisMarketsGetMarketPricingResult
+	if c.bound == nil {
+		return zero, fmt.Errorf("IDiesisMarketsBinding has no backend")
+	}
+	input, err := c.EncodeGetMarketPricing(params)
+	if err != nil {
+		return zero, err
+	}
+	output, err := c.bound.CallRaw(opts, input)
+	if err != nil {
+		return zero, err
+	}
+	return c.DecodeGetMarketPricingResult(output)
 }
 
 // EncodeResumeMarket encodes calldata for "resumeMarket(bytes32)".
@@ -732,6 +875,150 @@ func (c *IDiesisMarketsBinding) WatchMarketCreated(ctx context.Context, indexed 
 					return nil
 				}
 				decoded, err := c.DecodeMarketCreatedEvent(log)
+				if err != nil {
+					return err
+				}
+				select {
+				case events <- decoded:
+				case <-quit:
+					return nil
+				case <-ctx.Done():
+					return ctx.Err()
+				}
+			}
+		}
+	})
+	return events, subscription, nil
+}
+
+// DecodeMarketPricingDefinedV1Event decodes a "MarketPricingDefinedV1(bytes32,uint8,uint64)" log.
+func (c *IDiesisMarketsBinding) DecodeMarketPricingDefinedV1Event(log types.Log) (out IDiesisMarketsMarketPricingDefinedV1Event, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI event: %v", failure)
+		}
+	}()
+	definition, err := c.event("MarketPricingDefinedV1(bytes32,uint8,uint64)")
+	if err != nil {
+		return out, err
+	}
+	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
+		return out, fmt.Errorf("event signature mismatch for %s", "MarketPricingDefinedV1(bytes32,uint8,uint64)")
+	}
+	if len(log.Topics) != 2 {
+		return out, fmt.Errorf("event topic count mismatch for %s", "MarketPricingDefinedV1(bytes32,uint8,uint64)")
+	}
+	if len(definition.Inputs.NonIndexed()) > 0 {
+		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
+		if err != nil {
+			return out, err
+		}
+		if len(values) != 2 {
+			return out, fmt.Errorf("event value count mismatch")
+		}
+		out.PricingVersion = *abi.ConvertType(values[0], new(uint8)).(*uint8)
+		out.PriceDenominator = *abi.ConvertType(values[1], new(uint64)).(*uint64)
+	} else if len(log.Data) != 0 {
+		return out, fmt.Errorf("unexpected event data")
+	}
+	var indexed abi.Arguments
+	var indexedTopics []common.Hash
+	indexed = append(indexed, definition.Inputs[0])
+	indexedTopics = append(indexedTopics, log.Topics[1])
+	if err := abi.ParseTopics(&out, indexed, indexedTopics); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// FilterMarketPricingDefinedV1 retrieves and decodes "MarketPricingDefinedV1(bytes32,uint8,uint64)" logs. Indexed filters follow ABI order.
+func (c *IDiesisMarketsBinding) FilterMarketPricingDefinedV1(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisMarketsMarketPricingDefinedV1Event, error) {
+	if c.backend == nil {
+		return nil, fmt.Errorf("IDiesisMarketsBinding has no backend")
+	}
+	definition, err := c.event("MarketPricingDefinedV1(bytes32,uint8,uint64)")
+	if err != nil {
+		return nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, fmt.Errorf("too many indexed filters for %s", "MarketPricingDefinedV1(bytes32,uint8,uint64)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, err
+	}
+	logs, err := c.backend.FilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics, FromBlock: from, ToBlock: to})
+	if err != nil {
+		return nil, err
+	}
+	out := make([]IDiesisMarketsMarketPricingDefinedV1Event, 0, len(logs))
+	for _, log := range logs {
+		decoded, err := c.DecodeMarketPricingDefinedV1Event(log)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, decoded)
+	}
+	return out, nil
+}
+
+// WatchMarketPricingDefinedV1 subscribes to new "MarketPricingDefinedV1(bytes32,uint8,uint64)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisMarketsBinding) WatchMarketPricingDefinedV1(ctx context.Context, indexed ...[]any) (<-chan IDiesisMarketsMarketPricingDefinedV1Event, event.Subscription, error) {
+	if c.backend == nil {
+		return nil, nil, fmt.Errorf("IDiesisMarketsBinding has no backend")
+	}
+	definition, err := c.event("MarketPricingDefinedV1(bytes32,uint8,uint64)")
+	if err != nil {
+		return nil, nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "MarketPricingDefinedV1(bytes32,uint8,uint64)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, nil, err
+	}
+	logs := make(chan types.Log)
+	upstream, err := c.backend.SubscribeFilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics}, logs)
+	if err != nil {
+		return nil, nil, err
+	}
+	events := make(chan IDiesisMarketsMarketPricingDefinedV1Event)
+	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
+		defer upstream.Unsubscribe()
+		defer close(events)
+		for {
+			select {
+			case <-quit:
+				return nil
+			case <-ctx.Done():
+				return ctx.Err()
+			case err, ok := <-upstream.Err():
+				if !ok {
+					return nil
+				}
+				return err
+			case log, ok := <-logs:
+				if !ok {
+					return nil
+				}
+				decoded, err := c.DecodeMarketPricingDefinedV1Event(log)
 				if err != nil {
 					return err
 				}

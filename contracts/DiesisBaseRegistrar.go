@@ -18,7 +18,7 @@ import (
 )
 
 // DiesisBaseRegistrarABI is the JSON ABI of the DiesisBaseRegistrar contract.
-const DiesisBaseRegistrarABI = `[{"inputs":[{"internalType":"contract IDiesisNameRegistry","name":"registry_","type":"address"},{"internalType":"address payable","name":"treasury_","type":"address"},{"internalType":"address payable","name":"maintenance_","type":"address"},{"internalType":"address","name":"owner_","type":"address"}],"stateMutability":"nonpayable","type":"constructor"},{"inputs":[],"name":"DEFAULT_YEAR_PRICE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"DS_NODE","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"FOUR_CHAR_YEAR_PRICE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"GRACE_PERIOD","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_COMMITMENT_AGE","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_REGISTRATION_DURATION","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_COMMITMENT_AGE","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_REGISTRATION_DURATION","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"PREMIUM_PERIOD","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"START_PREMIUM","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"THREE_CHAR_YEAR_PRICE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"available","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"burnShare","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"burnSink","outputs":[{"internalType":"address payable","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"commit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"commitmentAge","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"commitments","outputs":[{"internalType":"uint64","name":"timestamp","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"currentPremium","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"defaultYearPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"fourCharYearPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"gracePeriod","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maintenance","outputs":[{"internalType":"address payable","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maintenanceShare","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"resolver_","type":"address"},{"internalType":"bytes32","name":"recordsHash","type":"bytes32"},{"internalType":"uint64","name":"duration","type":"uint64"},{"internalType":"bytes32","name":"secret","type":"bytes32"},{"internalType":"bool","name":"reverseRecord","type":"bool"},{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"makeCommitment","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"pure","type":"function"},{"inputs":[],"name":"maxCommitmentAge","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maxRegistrationDuration","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"minCommitmentAge","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"minRegistrationDuration","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"labelhash","type":"bytes32"}],"name":"nameExpires","outputs":[{"internalType":"uint64","name":"expiry","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"normalizeLabel","outputs":[{"internalType":"string","name":"normalized","type":"string"}],"stateMutability":"pure","type":"function"},{"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"premiumPeriod","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"resolver_","type":"address"},{"internalType":"uint64","name":"duration","type":"uint64"},{"internalType":"bytes32","name":"secret","type":"bytes32"},{"internalType":"bool","name":"reverseRecord","type":"bool"},{"internalType":"uint256","name":"nonce","type":"uint256"},{"internalType":"bytes[]","name":"resolverCalls","type":"bytes[]"}],"name":"register","outputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"stateMutability":"payable","type":"function"},{"inputs":[],"name":"registry","outputs":[{"internalType":"contract IDiesisNameRegistry","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"uint64","name":"duration","type":"uint64"}],"name":"renew","outputs":[{"internalType":"uint64","name":"expiry","type":"uint64"}],"stateMutability":"payable","type":"function"},{"inputs":[],"name":"renounceOwnership","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"uint64","name":"duration","type":"uint64"}],"name":"rentPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"labelhash","type":"bytes32"}],"name":"reservedLabels","outputs":[{"internalType":"bool","name":"reserved","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"reverseRegistrar","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"burnShare_","type":"uint256"},{"internalType":"uint256","name":"treasuryShare_","type":"uint256"},{"internalType":"uint256","name":"maintenanceShare_","type":"uint256"}],"name":"setFeeSplit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"threeCharYearPrice_","type":"uint256"},{"internalType":"uint256","name":"fourCharYearPrice_","type":"uint256"},{"internalType":"uint256","name":"defaultYearPrice_","type":"uint256"},{"internalType":"uint256","name":"startPremium_","type":"uint256"}],"name":"setPricing","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"bool","name":"reserved","type":"bool"}],"name":"setReservedLabel","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"reverseRegistrar_","type":"address"}],"name":"setReverseRegistrar","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"minCommitmentAge_","type":"uint256"},{"internalType":"uint256","name":"maxCommitmentAge_","type":"uint256"},{"internalType":"uint256","name":"minRegistrationDuration_","type":"uint256"},{"internalType":"uint256","name":"maxRegistrationDuration_","type":"uint256"},{"internalType":"uint256","name":"gracePeriod_","type":"uint256"},{"internalType":"uint256","name":"premiumPeriod_","type":"uint256"}],"name":"setTiming","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"startPremium","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"threeCharYearPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"newOwner","type":"address"}],"name":"transferOwnership","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"treasury","outputs":[{"internalType":"address payable","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"treasuryShare","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"usedCommitments","outputs":[{"internalType":"bool","name":"used","type":"bool"}],"stateMutability":"view","type":"function"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"burnShare","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"treasuryShare","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maintenanceShare","type":"uint256"}],"name":"FeeSplitUpdated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"commitment","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"timestamp","type":"uint64"}],"name":"NameCommitted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":false,"internalType":"string","name":"label","type":"string"},{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":false,"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"NameRegistered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":false,"internalType":"string","name":"label","type":"string"},{"indexed":false,"internalType":"uint64","name":"expiry","type":"uint64"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"}],"name":"NameRenewed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":false,"internalType":"string","name":"label","type":"string"},{"indexed":false,"internalType":"bool","name":"reserved","type":"bool"}],"name":"NameReserved","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"previousOwner","type":"address"},{"indexed":true,"internalType":"address","name":"newOwner","type":"address"}],"name":"OwnershipTransferred","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"threeCharYearPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fourCharYearPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"defaultYearPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"startPremium","type":"uint256"}],"name":"PricingUpdated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"burnAmount","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"treasuryAmount","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maintenanceAmount","type":"uint256"}],"name":"RentPaid","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"reverseRegistrar","type":"address"}],"name":"ReverseRegistrarChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"minCommitmentAge","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maxCommitmentAge","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"minRegistrationDuration","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maxRegistrationDuration","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"gracePeriod","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"premiumPeriod","type":"uint256"}],"name":"TimingUpdated","type":"event"},{"inputs":[],"name":"CommitmentMissing","type":"error"},{"inputs":[],"name":"CommitmentTooNew","type":"error"},{"inputs":[],"name":"CommitmentTooOld","type":"error"},{"inputs":[],"name":"CommitmentUsed","type":"error"},{"inputs":[],"name":"DurationOutOfRange","type":"error"},{"inputs":[],"name":"InsufficientPayment","type":"error"},{"inputs":[],"name":"InvalidLabel","type":"error"},{"inputs":[],"name":"NameUnavailable","type":"error"},{"inputs":[{"internalType":"address","name":"owner","type":"address"}],"name":"OwnableInvalidOwner","type":"error"},{"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"OwnableUnauthorizedAccount","type":"error"},{"inputs":[],"name":"RecordsHashMismatch","type":"error"},{"inputs":[],"name":"ReservedLabel","type":"error"},{"inputs":[],"name":"ResolverCallFailed","type":"error"},{"inputs":[],"name":"ReverseRecordUnauthorized","type":"error"}]`
+const DiesisBaseRegistrarABI = `[{"inputs":[{"internalType":"contract IDiesisNameRegistry","name":"registry_","type":"address"},{"internalType":"address payable","name":"treasury_","type":"address"},{"internalType":"address payable","name":"maintenance_","type":"address"},{"internalType":"address","name":"owner_","type":"address"}],"stateMutability":"nonpayable","type":"constructor"},{"inputs":[],"name":"DEFAULT_YEAR_PRICE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"DS_NODE","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"FOUR_CHAR_YEAR_PRICE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"GRACE_PERIOD","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_COMMITMENT_AGE","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_REGISTRATION_DURATION","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_COMMITMENT_AGE","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_REGISTRATION_DURATION","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"PREMIUM_PERIOD","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"START_PREMIUM","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"THREE_CHAR_YEAR_PRICE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"available","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"burnShare","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"burnSink","outputs":[{"internalType":"address payable","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"commit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"commitmentAge","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"commitments","outputs":[{"internalType":"uint64","name":"timestamp","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"currentPremium","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"defaultYearPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"fourCharYearPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"gracePeriod","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"labelSkeleton","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"pure","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"lookalikeHolder","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maintenance","outputs":[{"internalType":"address payable","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maintenanceShare","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"resolver_","type":"address"},{"internalType":"bytes32","name":"recordsHash","type":"bytes32"},{"internalType":"uint64","name":"duration","type":"uint64"},{"internalType":"bytes32","name":"secret","type":"bytes32"},{"internalType":"bool","name":"reverseRecord","type":"bool"},{"internalType":"uint256","name":"nonce","type":"uint256"}],"name":"makeCommitment","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"pure","type":"function"},{"inputs":[],"name":"maxCommitmentAge","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maxRegistrationDuration","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"minCommitmentAge","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"minRegistrationDuration","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"labelhash","type":"bytes32"}],"name":"nameExpires","outputs":[{"internalType":"uint64","name":"expiry","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"}],"name":"normalizeLabel","outputs":[{"internalType":"string","name":"normalized","type":"string"}],"stateMutability":"pure","type":"function"},{"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"premiumPeriod","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"resolver_","type":"address"},{"internalType":"uint64","name":"duration","type":"uint64"},{"internalType":"bytes32","name":"secret","type":"bytes32"},{"internalType":"bool","name":"reverseRecord","type":"bool"},{"internalType":"uint256","name":"nonce","type":"uint256"},{"internalType":"bytes[]","name":"resolverCalls","type":"bytes[]"}],"name":"register","outputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"stateMutability":"payable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"skeletonHash","type":"bytes32"}],"name":"registeredSkeletonHolders","outputs":[{"internalType":"bytes32","name":"labelhash","type":"bytes32"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"registry","outputs":[{"internalType":"contract IDiesisNameRegistry","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"uint64","name":"duration","type":"uint64"}],"name":"renew","outputs":[{"internalType":"uint64","name":"expiry","type":"uint64"}],"stateMutability":"payable","type":"function"},{"inputs":[],"name":"renounceOwnership","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"uint64","name":"duration","type":"uint64"}],"name":"rentPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"labelhash","type":"bytes32"}],"name":"reservedLabels","outputs":[{"internalType":"bool","name":"reserved","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"skeletonHash","type":"bytes32"}],"name":"reservedSkeletonHolders","outputs":[{"internalType":"bytes32","name":"labelhash","type":"bytes32"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"reverseRegistrar","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"burnShare_","type":"uint256"},{"internalType":"uint256","name":"treasuryShare_","type":"uint256"},{"internalType":"uint256","name":"maintenanceShare_","type":"uint256"}],"name":"setFeeSplit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"threeCharYearPrice_","type":"uint256"},{"internalType":"uint256","name":"fourCharYearPrice_","type":"uint256"},{"internalType":"uint256","name":"defaultYearPrice_","type":"uint256"},{"internalType":"uint256","name":"startPremium_","type":"uint256"}],"name":"setPricing","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"string","name":"label","type":"string"},{"internalType":"bool","name":"reserved","type":"bool"}],"name":"setReservedLabel","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"reverseRegistrar_","type":"address"}],"name":"setReverseRegistrar","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"minCommitmentAge_","type":"uint256"},{"internalType":"uint256","name":"maxCommitmentAge_","type":"uint256"},{"internalType":"uint256","name":"minRegistrationDuration_","type":"uint256"},{"internalType":"uint256","name":"maxRegistrationDuration_","type":"uint256"},{"internalType":"uint256","name":"gracePeriod_","type":"uint256"},{"internalType":"uint256","name":"premiumPeriod_","type":"uint256"}],"name":"setTiming","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"startPremium","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"threeCharYearPrice","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"newOwner","type":"address"}],"name":"transferOwnership","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"treasury","outputs":[{"internalType":"address payable","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"treasuryShare","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"commitment","type":"bytes32"}],"name":"usedCommitments","outputs":[{"internalType":"bool","name":"used","type":"bool"}],"stateMutability":"view","type":"function"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"burnShare","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"treasuryShare","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maintenanceShare","type":"uint256"}],"name":"FeeSplitUpdated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"commitment","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"timestamp","type":"uint64"}],"name":"NameCommitted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":false,"internalType":"string","name":"label","type":"string"},{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":false,"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"NameRegistered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":false,"internalType":"string","name":"label","type":"string"},{"indexed":false,"internalType":"uint64","name":"expiry","type":"uint64"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"}],"name":"NameRenewed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":false,"internalType":"string","name":"label","type":"string"},{"indexed":false,"internalType":"bool","name":"reserved","type":"bool"}],"name":"NameReserved","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"previousOwner","type":"address"},{"indexed":true,"internalType":"address","name":"newOwner","type":"address"}],"name":"OwnershipTransferred","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"threeCharYearPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fourCharYearPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"defaultYearPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"startPremium","type":"uint256"}],"name":"PricingUpdated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"labelhash","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"burnAmount","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"treasuryAmount","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maintenanceAmount","type":"uint256"}],"name":"RentPaid","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"reverseRegistrar","type":"address"}],"name":"ReverseRegistrarChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"minCommitmentAge","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maxCommitmentAge","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"minRegistrationDuration","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"maxRegistrationDuration","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"gracePeriod","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"premiumPeriod","type":"uint256"}],"name":"TimingUpdated","type":"event"},{"inputs":[],"name":"CommitmentMissing","type":"error"},{"inputs":[],"name":"CommitmentTooNew","type":"error"},{"inputs":[],"name":"CommitmentTooOld","type":"error"},{"inputs":[],"name":"CommitmentUsed","type":"error"},{"inputs":[],"name":"DurationOutOfRange","type":"error"},{"inputs":[],"name":"InsufficientPayment","type":"error"},{"inputs":[],"name":"InvalidLabel","type":"error"},{"inputs":[{"internalType":"bytes32","name":"heldBy","type":"bytes32"}],"name":"LookalikeName","type":"error"},{"inputs":[],"name":"NameUnavailable","type":"error"},{"inputs":[{"internalType":"address","name":"owner","type":"address"}],"name":"OwnableInvalidOwner","type":"error"},{"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"OwnableUnauthorizedAccount","type":"error"},{"inputs":[],"name":"RecordsHashMismatch","type":"error"},{"inputs":[],"name":"ReservedLabel","type":"error"},{"inputs":[],"name":"ResolverCallFailed","type":"error"},{"inputs":[],"name":"ReverseRecordUnauthorized","type":"error"}]`
 
 // Canonical signatures of the DiesisBaseRegistrar contract's functions, events, and errors.
 const (
@@ -43,6 +43,8 @@ const (
 	DiesisBaseRegistrarDefaultYearPriceSignature                = "defaultYearPrice()"
 	DiesisBaseRegistrarFourCharYearPriceSignature               = "fourCharYearPrice()"
 	DiesisBaseRegistrarGracePeriodSignature                     = "gracePeriod()"
+	DiesisBaseRegistrarLabelSkeletonSignature                   = "labelSkeleton(string)"
+	DiesisBaseRegistrarLookalikeHolderSignature                 = "lookalikeHolder(string)"
 	DiesisBaseRegistrarMaintenanceSignature                     = "maintenance()"
 	DiesisBaseRegistrarMaintenanceShareSignature                = "maintenanceShare()"
 	DiesisBaseRegistrarMakeCommitmentSignature                  = "makeCommitment(string,address,address,bytes32,uint64,bytes32,bool,uint256)"
@@ -55,11 +57,13 @@ const (
 	DiesisBaseRegistrarOwnerSignature                           = "owner()"
 	DiesisBaseRegistrarPremiumPeriodSignature                   = "premiumPeriod()"
 	DiesisBaseRegistrarRegisterSignature                        = "register(string,address,address,uint64,bytes32,bool,uint256,bytes[])"
+	DiesisBaseRegistrarRegisteredSkeletonHoldersSignature       = "registeredSkeletonHolders(bytes32)"
 	DiesisBaseRegistrarRegistrySignature                        = "registry()"
 	DiesisBaseRegistrarRenewSignature                           = "renew(string,uint64)"
 	DiesisBaseRegistrarRenounceOwnershipSignature               = "renounceOwnership()"
 	DiesisBaseRegistrarRentPriceSignature                       = "rentPrice(string,uint64)"
 	DiesisBaseRegistrarReservedLabelsSignature                  = "reservedLabels(bytes32)"
+	DiesisBaseRegistrarReservedSkeletonHoldersSignature         = "reservedSkeletonHolders(bytes32)"
 	DiesisBaseRegistrarReverseRegistrarSignature                = "reverseRegistrar()"
 	DiesisBaseRegistrarSetFeeSplitSignature                     = "setFeeSplit(uint256,uint256,uint256)"
 	DiesisBaseRegistrarSetPricingSignature                      = "setPricing(uint256,uint256,uint256,uint256)"
@@ -89,6 +93,7 @@ const (
 	DiesisBaseRegistrarDurationOutOfRangeErrorSignature         = "DurationOutOfRange()"
 	DiesisBaseRegistrarInsufficientPaymentErrorSignature        = "InsufficientPayment()"
 	DiesisBaseRegistrarInvalidLabelErrorSignature               = "InvalidLabel()"
+	DiesisBaseRegistrarLookalikeNameErrorSignature              = "LookalikeName(bytes32)"
 	DiesisBaseRegistrarNameUnavailableErrorSignature            = "NameUnavailable()"
 	DiesisBaseRegistrarOwnableInvalidOwnerErrorSignature        = "OwnableInvalidOwner(address)"
 	DiesisBaseRegistrarOwnableUnauthorizedAccountErrorSignature = "OwnableUnauthorizedAccount(address)"
@@ -121,6 +126,8 @@ var (
 	DiesisBaseRegistrarDefaultYearPriceSelector                = [4]byte{0x82, 0x21, 0xc2, 0xe4}
 	DiesisBaseRegistrarFourCharYearPriceSelector               = [4]byte{0x8d, 0x8e, 0x55, 0x6d}
 	DiesisBaseRegistrarGracePeriodSelector                     = [4]byte{0xa0, 0x6d, 0xb7, 0xdc}
+	DiesisBaseRegistrarLabelSkeletonSelector                   = [4]byte{0xf0, 0xc9, 0x42, 0x64}
+	DiesisBaseRegistrarLookalikeHolderSelector                 = [4]byte{0xee, 0x02, 0xc3, 0x4f}
 	DiesisBaseRegistrarMaintenanceSelector                     = [4]byte{0x6c, 0x37, 0x6c, 0xc5}
 	DiesisBaseRegistrarMaintenanceShareSelector                = [4]byte{0x9a, 0x2f, 0x15, 0xe3}
 	DiesisBaseRegistrarMakeCommitmentSelector                  = [4]byte{0x6d, 0xdf, 0x44, 0x86}
@@ -133,11 +140,13 @@ var (
 	DiesisBaseRegistrarOwnerSelector                           = [4]byte{0x8d, 0xa5, 0xcb, 0x5b}
 	DiesisBaseRegistrarPremiumPeriodSelector                   = [4]byte{0xec, 0xbd, 0xec, 0x81}
 	DiesisBaseRegistrarRegisterSelector                        = [4]byte{0x7e, 0x58, 0xcb, 0x6f}
+	DiesisBaseRegistrarRegisteredSkeletonHoldersSelector       = [4]byte{0xda, 0x69, 0x96, 0xb2}
 	DiesisBaseRegistrarRegistrySelector                        = [4]byte{0x7b, 0x10, 0x39, 0x99}
 	DiesisBaseRegistrarRenewSelector                           = [4]byte{0x5a, 0x70, 0x51, 0x69}
 	DiesisBaseRegistrarRenounceOwnershipSelector               = [4]byte{0x71, 0x50, 0x18, 0xa6}
 	DiesisBaseRegistrarRentPriceSelector                       = [4]byte{0xb2, 0x4b, 0x17, 0xb0}
 	DiesisBaseRegistrarReservedLabelsSelector                  = [4]byte{0x68, 0xe8, 0x11, 0x5b}
+	DiesisBaseRegistrarReservedSkeletonHoldersSelector         = [4]byte{0x92, 0xd0, 0x69, 0x9c}
 	DiesisBaseRegistrarReverseRegistrarSelector                = [4]byte{0x80, 0x86, 0x98, 0x53}
 	DiesisBaseRegistrarSetFeeSplitSelector                     = [4]byte{0xf7, 0x68, 0xe0, 0xce}
 	DiesisBaseRegistrarSetPricingSelector                      = [4]byte{0x5d, 0xeb, 0x52, 0xcb}
@@ -167,6 +176,7 @@ var (
 	DiesisBaseRegistrarDurationOutOfRangeErrorSelector         = [4]byte{0x7c, 0xdd, 0x5a, 0xc5}
 	DiesisBaseRegistrarInsufficientPaymentErrorSelector        = [4]byte{0xcd, 0x1c, 0x88, 0x67}
 	DiesisBaseRegistrarInvalidLabelErrorSelector               = [4]byte{0x3d, 0x36, 0xcb, 0x8d}
+	DiesisBaseRegistrarLookalikeNameErrorSelector              = [4]byte{0xfb, 0x80, 0xe2, 0x13}
 	DiesisBaseRegistrarNameUnavailableErrorSelector            = [4]byte{0x05, 0xa2, 0xa9, 0x6e}
 	DiesisBaseRegistrarOwnableInvalidOwnerErrorSelector        = [4]byte{0x1e, 0x4f, 0xbd, 0xf7}
 	DiesisBaseRegistrarOwnableUnauthorizedAccountErrorSelector = [4]byte{0x11, 0x8c, 0xda, 0xa7}
@@ -209,6 +219,16 @@ type DiesisBaseRegistrarCurrentPremiumParams struct {
 	Label string
 }
 
+// DiesisBaseRegistrarLabelSkeletonParams holds the arguments of labelSkeleton(string).
+type DiesisBaseRegistrarLabelSkeletonParams struct {
+	Label string
+}
+
+// DiesisBaseRegistrarLookalikeHolderParams holds the arguments of lookalikeHolder(string).
+type DiesisBaseRegistrarLookalikeHolderParams struct {
+	Label string
+}
+
 // DiesisBaseRegistrarMakeCommitmentParams holds the arguments of makeCommitment(string,address,address,bytes32,uint64,bytes32,bool,uint256).
 type DiesisBaseRegistrarMakeCommitmentParams struct {
 	Label         string
@@ -243,6 +263,13 @@ type DiesisBaseRegistrarRegisterParams struct {
 	ResolverCalls [][]byte
 }
 
+// DiesisBaseRegistrarRegisteredSkeletonHoldersParams holds the arguments of registeredSkeletonHolders(bytes32).
+//
+// Most recently registered label for each lookalike skeleton hash.
+type DiesisBaseRegistrarRegisteredSkeletonHoldersParams struct {
+	SkeletonHash [32]byte
+}
+
 // DiesisBaseRegistrarRenewParams holds the arguments of renew(string,uint64).
 type DiesisBaseRegistrarRenewParams struct {
 	Label    string
@@ -258,6 +285,13 @@ type DiesisBaseRegistrarRentPriceParams struct {
 // DiesisBaseRegistrarReservedLabelsParams holds the arguments of reservedLabels(bytes32).
 type DiesisBaseRegistrarReservedLabelsParams struct {
 	Labelhash [32]byte
+}
+
+// DiesisBaseRegistrarReservedSkeletonHoldersParams holds the arguments of reservedSkeletonHolders(bytes32).
+//
+// Reserved label currently claiming each lookalike skeleton hash.
+type DiesisBaseRegistrarReservedSkeletonHoldersParams struct {
+	SkeletonHash [32]byte
 }
 
 // DiesisBaseRegistrarSetFeeSplitParams holds the arguments of setFeeSplit(uint256,uint256,uint256).
@@ -404,6 +438,11 @@ type DiesisBaseRegistrarInsufficientPaymentError struct{}
 
 // DiesisBaseRegistrarInvalidLabelError holds the arguments of the InvalidLabel() error.
 type DiesisBaseRegistrarInvalidLabelError struct{}
+
+// DiesisBaseRegistrarLookalikeNameError holds the arguments of the LookalikeName(bytes32) error.
+type DiesisBaseRegistrarLookalikeNameError struct {
+	HeldBy [32]byte
+}
 
 // DiesisBaseRegistrarNameUnavailableError holds the arguments of the NameUnavailable() error.
 type DiesisBaseRegistrarNameUnavailableError struct{}
@@ -1607,6 +1646,112 @@ func (c *DiesisBaseRegistrarBinding) GracePeriod(opts *bind.CallOpts) (DiesisBas
 	return c.DecodeGracePeriodResult(output)
 }
 
+// EncodeLabelSkeleton encodes calldata for "labelSkeleton(string)".
+func (c *DiesisBaseRegistrarBinding) EncodeLabelSkeleton(params DiesisBaseRegistrarLabelSkeletonParams) ([]byte, error) {
+	method, err := c.method("labelSkeleton(string)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.Label)
+}
+
+// DiesisBaseRegistrarLabelSkeletonResult holds the outputs of "labelSkeleton(string)".
+type DiesisBaseRegistrarLabelSkeletonResult struct {
+	String string
+}
+
+// DecodeLabelSkeletonResult decodes the return data of "labelSkeleton(string)".
+func (c *DiesisBaseRegistrarBinding) DecodeLabelSkeletonResult(data []byte) (out DiesisBaseRegistrarLabelSkeletonResult, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("labelSkeleton(string)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.String = *abi.ConvertType(values[0], new(string)).(*string)
+	return out, nil
+}
+
+// LabelSkeleton calls "labelSkeleton(string)" on the bound backend.
+func (c *DiesisBaseRegistrarBinding) LabelSkeleton(opts *bind.CallOpts, params DiesisBaseRegistrarLabelSkeletonParams) (DiesisBaseRegistrarLabelSkeletonResult, error) {
+	var zero DiesisBaseRegistrarLabelSkeletonResult
+	if c.bound == nil {
+		return zero, fmt.Errorf("DiesisBaseRegistrarBinding has no backend")
+	}
+	input, err := c.EncodeLabelSkeleton(params)
+	if err != nil {
+		return zero, err
+	}
+	output, err := c.bound.CallRaw(opts, input)
+	if err != nil {
+		return zero, err
+	}
+	return c.DecodeLabelSkeletonResult(output)
+}
+
+// EncodeLookalikeHolder encodes calldata for "lookalikeHolder(string)".
+func (c *DiesisBaseRegistrarBinding) EncodeLookalikeHolder(params DiesisBaseRegistrarLookalikeHolderParams) ([]byte, error) {
+	method, err := c.method("lookalikeHolder(string)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.Label)
+}
+
+// DiesisBaseRegistrarLookalikeHolderResult holds the outputs of "lookalikeHolder(string)".
+type DiesisBaseRegistrarLookalikeHolderResult struct {
+	Bytes32 [32]byte
+}
+
+// DecodeLookalikeHolderResult decodes the return data of "lookalikeHolder(string)".
+func (c *DiesisBaseRegistrarBinding) DecodeLookalikeHolderResult(data []byte) (out DiesisBaseRegistrarLookalikeHolderResult, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("lookalikeHolder(string)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.Bytes32 = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
+	return out, nil
+}
+
+// LookalikeHolder calls "lookalikeHolder(string)" on the bound backend.
+func (c *DiesisBaseRegistrarBinding) LookalikeHolder(opts *bind.CallOpts, params DiesisBaseRegistrarLookalikeHolderParams) (DiesisBaseRegistrarLookalikeHolderResult, error) {
+	var zero DiesisBaseRegistrarLookalikeHolderResult
+	if c.bound == nil {
+		return zero, fmt.Errorf("DiesisBaseRegistrarBinding has no backend")
+	}
+	input, err := c.EncodeLookalikeHolder(params)
+	if err != nil {
+		return zero, err
+	}
+	output, err := c.bound.CallRaw(opts, input)
+	if err != nil {
+		return zero, err
+	}
+	return c.DecodeLookalikeHolderResult(output)
+}
+
 // EncodeMaintenance encodes calldata for "maintenance()".
 func (c *DiesisBaseRegistrarBinding) EncodeMaintenance() ([]byte, error) {
 	method, err := c.method("maintenance()")
@@ -2241,6 +2386,59 @@ func (c *DiesisBaseRegistrarBinding) Register(opts *bind.TransactOpts, params Di
 	return c.bound.Transact(opts, method.Name, params.Label, params.Owner, params.Resolver, params.Duration, params.Secret, params.ReverseRecord, params.Nonce, params.ResolverCalls)
 }
 
+// EncodeRegisteredSkeletonHolders encodes calldata for "registeredSkeletonHolders(bytes32)".
+func (c *DiesisBaseRegistrarBinding) EncodeRegisteredSkeletonHolders(params DiesisBaseRegistrarRegisteredSkeletonHoldersParams) ([]byte, error) {
+	method, err := c.method("registeredSkeletonHolders(bytes32)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.SkeletonHash)
+}
+
+// DiesisBaseRegistrarRegisteredSkeletonHoldersResult holds the outputs of "registeredSkeletonHolders(bytes32)".
+type DiesisBaseRegistrarRegisteredSkeletonHoldersResult struct {
+	Labelhash [32]byte
+}
+
+// DecodeRegisteredSkeletonHoldersResult decodes the return data of "registeredSkeletonHolders(bytes32)".
+func (c *DiesisBaseRegistrarBinding) DecodeRegisteredSkeletonHoldersResult(data []byte) (out DiesisBaseRegistrarRegisteredSkeletonHoldersResult, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("registeredSkeletonHolders(bytes32)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.Labelhash = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
+	return out, nil
+}
+
+// RegisteredSkeletonHolders calls "registeredSkeletonHolders(bytes32)" on the bound backend.
+func (c *DiesisBaseRegistrarBinding) RegisteredSkeletonHolders(opts *bind.CallOpts, params DiesisBaseRegistrarRegisteredSkeletonHoldersParams) (DiesisBaseRegistrarRegisteredSkeletonHoldersResult, error) {
+	var zero DiesisBaseRegistrarRegisteredSkeletonHoldersResult
+	if c.bound == nil {
+		return zero, fmt.Errorf("DiesisBaseRegistrarBinding has no backend")
+	}
+	input, err := c.EncodeRegisteredSkeletonHolders(params)
+	if err != nil {
+		return zero, err
+	}
+	output, err := c.bound.CallRaw(opts, input)
+	if err != nil {
+		return zero, err
+	}
+	return c.DecodeRegisteredSkeletonHoldersResult(output)
+}
+
 // EncodeRegistry encodes calldata for "registry()".
 func (c *DiesisBaseRegistrarBinding) EncodeRegistry() ([]byte, error) {
 	method, err := c.method("registry()")
@@ -2484,6 +2682,59 @@ func (c *DiesisBaseRegistrarBinding) ReservedLabels(opts *bind.CallOpts, params 
 		return zero, err
 	}
 	return c.DecodeReservedLabelsResult(output)
+}
+
+// EncodeReservedSkeletonHolders encodes calldata for "reservedSkeletonHolders(bytes32)".
+func (c *DiesisBaseRegistrarBinding) EncodeReservedSkeletonHolders(params DiesisBaseRegistrarReservedSkeletonHoldersParams) ([]byte, error) {
+	method, err := c.method("reservedSkeletonHolders(bytes32)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.SkeletonHash)
+}
+
+// DiesisBaseRegistrarReservedSkeletonHoldersResult holds the outputs of "reservedSkeletonHolders(bytes32)".
+type DiesisBaseRegistrarReservedSkeletonHoldersResult struct {
+	Labelhash [32]byte
+}
+
+// DecodeReservedSkeletonHoldersResult decodes the return data of "reservedSkeletonHolders(bytes32)".
+func (c *DiesisBaseRegistrarBinding) DecodeReservedSkeletonHoldersResult(data []byte) (out DiesisBaseRegistrarReservedSkeletonHoldersResult, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("reservedSkeletonHolders(bytes32)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.Labelhash = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
+	return out, nil
+}
+
+// ReservedSkeletonHolders calls "reservedSkeletonHolders(bytes32)" on the bound backend.
+func (c *DiesisBaseRegistrarBinding) ReservedSkeletonHolders(opts *bind.CallOpts, params DiesisBaseRegistrarReservedSkeletonHoldersParams) (DiesisBaseRegistrarReservedSkeletonHoldersResult, error) {
+	var zero DiesisBaseRegistrarReservedSkeletonHoldersResult
+	if c.bound == nil {
+		return zero, fmt.Errorf("DiesisBaseRegistrarBinding has no backend")
+	}
+	input, err := c.EncodeReservedSkeletonHolders(params)
+	if err != nil {
+		return zero, err
+	}
+	output, err := c.bound.CallRaw(opts, input)
+	if err != nil {
+		return zero, err
+	}
+	return c.DecodeReservedSkeletonHoldersResult(output)
 }
 
 // EncodeReverseRegistrar encodes calldata for "reverseRegistrar()".
@@ -4627,6 +4878,31 @@ func (c *DiesisBaseRegistrarBinding) DecodeInvalidLabelError(raw []byte) (out Di
 	return out, nil
 }
 
+// DecodeLookalikeNameError decodes a "LookalikeName(bytes32)" revert payload, including its selector.
+func (c *DiesisBaseRegistrarBinding) DecodeLookalikeNameError(raw []byte) (out DiesisBaseRegistrarLookalikeNameError, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI error: %v", failure)
+		}
+	}()
+	definition, err := c.customError("LookalikeName(bytes32)")
+	if err != nil {
+		return out, err
+	}
+	if len(raw) < 4 || !bytes.Equal(raw[:4], definition.ID[:4]) {
+		return out, fmt.Errorf("error selector mismatch for %s", "LookalikeName(bytes32)")
+	}
+	values, err := definition.Inputs.Unpack(raw[4:])
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("error value count mismatch")
+	}
+	out.HeldBy = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
+	return out, nil
+}
+
 // DecodeNameUnavailableError decodes a "NameUnavailable()" revert payload, including its selector.
 func (c *DiesisBaseRegistrarBinding) DecodeNameUnavailableError(raw []byte) (out DiesisBaseRegistrarNameUnavailableError, err error) {
 	defer func() {
@@ -4822,6 +5098,9 @@ func (c *DiesisBaseRegistrarBinding) DecodeError(raw []byte) (any, error) {
 	}
 	if definition, err := c.customError("InvalidLabel()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
 		return c.DecodeInvalidLabelError(raw)
+	}
+	if definition, err := c.customError("LookalikeName(bytes32)"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
+		return c.DecodeLookalikeNameError(raw)
 	}
 	if definition, err := c.customError("NameUnavailable()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
 		return c.DecodeNameUnavailableError(raw)

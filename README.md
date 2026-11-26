@@ -231,8 +231,10 @@ All of these examples compile as `Example` functions in `example_test.go`.
 **In short.** The bindings, addresses, chains, and contract table are
 generated. Don't edit them by hand. Rerun the script instead.
 
-**Details.** `scripts/generate.py` needs only Python 3, `gofmt`, abi-typegen
-0.9.1 or newer, and a built contracts checkout. It runs
+**Details.** `scripts/generate.py` uses Python 3, `gofmt`, abi-typegen
+0.9.3, and a clean contracts checkout built at the revision in
+[`contracts-provenance.json`](contracts-provenance.json). It checks the
+generator executable, compiler version, and normalized ABI hashes before running
 `abi-typegen generate --target go --package contracts` for the public
 contracts into a temporary directory, formats the result with `gofmt`, and
 writes it to `contracts/`. It then copies
@@ -246,8 +248,10 @@ python3 scripts/generate.py --check  # fail if anything is stale
 ```
 
 The contracts checkout defaults to `../../diesis-core/diesis/contracts`. Set
-`DIESIS_CONTRACTS_DIR` to use another one, and `ABI_TYPEGEN` to use a
-different `abi-typegen` binary than `<contracts>/node_modules/.bin/abi-typegen`.
+`DIESIS_CONTRACTS_DIR` to use another checkout at the pinned revision. The
+script finds the release executable in the contracts checkout's installed
+`@0xdoublesharp/abi-typegen` package. Set `ABI_TYPEGEN` to use a copy of that
+release executable from another location.
 
 ## Develop
 
@@ -265,5 +269,4 @@ MIT
 For a build stored outside the source checkout, set `DIESIS_ARTIFACTS_DIR`
 to the compiled artifact directory. The generator uses it instead of `out/`.
 
-Numbered overload aliases retain selector order across compiler versions. Generation
-uses temporary copies ordered by compiler method identifiers; original artifacts stay intact.
+Numbered overload aliases follow the compiler method selectors.

@@ -17,7 +17,7 @@ import (
 )
 
 // IDiesisSpotBookABI is the JSON ABI of the IDiesisSpotBook contract.
-const IDiesisSpotBookABI = `[{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"newPrice","type":"uint256"},{"internalType":"uint256","name":"newAmount","type":"uint256"},{"internalType":"uint8","name":"newFlags","type":"uint8"}],"name":"amendOrder","outputs":[{"internalType":"bytes32","name":"newOrderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"cancelOrder","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotFill","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotTrade","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"finalizeOpeningAuction","outputs":[{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestAsk","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestBid","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getOpeningAuction","outputs":[{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"},{"internalType":"bool","name":"finalized","type":"bool"},{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"levels","type":"uint8"}],"name":"getOrderBookDepth","outputs":[{"internalType":"uint256[]","name":"bidPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"bidAmounts","type":"uint256[]"},{"internalType":"uint256[]","name":"askPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"askAmounts","type":"uint256[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getUserOrders","outputs":[{"internalType":"bytes32[]","name":"orderIds","type":"bytes32[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"}],"name":"startOpeningAuction","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedActions","type":"bytes"}],"name":"submitExchangeActionsV2","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"},{"internalType":"uint8","name":"flags","type":"uint8"}],"name":"submitLimitOrder","outputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"name":"submitMarketOrder","outputs":[{"internalType":"uint256","name":"filledAmount","type":"uint256"},{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedCancelAllJson","type":"bytes"}],"name":"submitSignedCancelAllSpotIntent","outputs":[{"internalType":"uint256","name":"cancelled","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedIntentJson","type":"bytes"}],"name":"submitSignedSpotIntent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint16","name":"maxOrders","type":"uint16"}],"name":"triggerSpotStops","outputs":[{"internalType":"uint16","name":"activated","type":"uint16"},{"internalType":"bool","name":"hasMore","type":"bool"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"totalVolume","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"residualOrders","type":"uint256"}],"name":"BatchAuctionCleared","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"bytes32","name":"resultId","type":"bytes32"}],"name":"ExchangeActionAcceptedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"uint16","name":"reasonCode","type":"uint16"},{"indexed":false,"internalType":"bytes32","name":"context","type":"bytes32"}],"name":"ExchangeActionRejectedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"mutation","type":"uint8"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"remainingLots","type":"uint64"}],"name":"ExchangeL3MutationV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"maker","type":"address"},{"indexed":false,"internalType":"address","name":"taker","type":"address"},{"indexed":false,"internalType":"uint8","name":"aggressorSide","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"}],"name":"ExchangeTradeFillV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"}],"name":"OrderCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"fillQty","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fillPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"remainingAmount","type":"uint256"},{"indexed":false,"internalType":"bool","name":"complete","type":"bool"}],"name":"OrderFilled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint8","name":"flags","type":"uint8"}],"name":"OrderPlaced","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"triggerPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"activationPrice","type":"uint256"}],"name":"StopOrderTriggered","type":"event"}]`
+const IDiesisSpotBookABI = `[{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"newPrice","type":"uint256"},{"internalType":"uint256","name":"newAmount","type":"uint256"},{"internalType":"uint8","name":"newFlags","type":"uint8"}],"name":"amendOrder","outputs":[{"internalType":"bytes32","name":"newOrderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"name":"cancelOrder","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotFill","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"internalType":"uint256","name":"fillPrice","type":"uint256"},{"internalType":"uint256","name":"fillQty","type":"uint256"}],"name":"executeSpotTrade","outputs":[{"internalType":"uint256","name":"filledQty","type":"uint256"},{"internalType":"uint256","name":"executionPrice","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"finalizeOpeningAuction","outputs":[{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestAsk","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getBestBid","outputs":[{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getOpeningAuction","outputs":[{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"},{"internalType":"bool","name":"finalized","type":"bool"},{"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"internalType":"uint256","name":"totalVolume","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"levels","type":"uint8"}],"name":"getOrderBookDepth","outputs":[{"internalType":"uint256[]","name":"bidPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"bidAmounts","type":"uint256[]"},{"internalType":"uint256[]","name":"askPrices","type":"uint256[]"},{"internalType":"uint256[]","name":"askAmounts","type":"uint256[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"bytes32","name":"marketId","type":"bytes32"}],"name":"getUserOrders","outputs":[{"internalType":"bytes32[]","name":"orderIds","type":"bytes32[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint64","name":"startBlock","type":"uint64"},{"internalType":"uint64","name":"endBlock","type":"uint64"},{"internalType":"uint256","name":"referencePrice","type":"uint256"}],"name":"startOpeningAuction","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"encodedActions","type":"bytes"}],"name":"submitExchangeActionsV2","outputs":[{"internalType":"bytes32","name":"resultHash","type":"bytes32"},{"internalType":"uint16","name":"acceptedCount","type":"uint16"},{"internalType":"uint16","name":"rejectedCount","type":"uint16"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"priceTicks","type":"uint256"},{"internalType":"uint256","name":"amountLots","type":"uint256"},{"internalType":"uint8","name":"flags","type":"uint8"}],"name":"submitLimitOrder","outputs":[{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint8","name":"side","type":"uint8"},{"internalType":"uint256","name":"amountLots","type":"uint256"}],"name":"submitMarketOrder","outputs":[{"internalType":"uint256","name":"filledAmount","type":"uint256"},{"internalType":"bytes32","name":"orderId","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedCancelAllJson","type":"bytes"}],"name":"submitSignedCancelAllSpotIntent","outputs":[{"internalType":"uint256","name":"cancelled","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes","name":"signedIntentJson","type":"bytes"}],"name":"submitSignedSpotIntent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"marketId","type":"bytes32"},{"internalType":"uint16","name":"maxOrders","type":"uint16"}],"name":"triggerSpotStops","outputs":[{"internalType":"uint16","name":"activated","type":"uint16"},{"internalType":"bool","name":"hasMore","type":"bool"}],"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"uint256","name":"clearingPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"totalVolume","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"residualOrders","type":"uint256"}],"name":"BatchAuctionCleared","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"bytes32","name":"resultId","type":"bytes32"}],"name":"ExchangeActionAcceptedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes16","name":"clientActionId","type":"bytes16"},{"indexed":true,"internalType":"uint16","name":"actionIndex","type":"uint16"},{"indexed":false,"internalType":"uint8","name":"actionTag","type":"uint8"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"principal","type":"address"},{"indexed":false,"internalType":"uint16","name":"reasonCode","type":"uint16"},{"indexed":false,"internalType":"bytes32","name":"context","type":"bytes32"}],"name":"ExchangeActionRejectedV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"mutation","type":"uint8"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"remainingLots","type":"uint64"}],"name":"ExchangeL3MutationV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"makerOrderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"takerOrderId","type":"bytes32"},{"indexed":false,"internalType":"address","name":"maker","type":"address"},{"indexed":false,"internalType":"address","name":"taker","type":"address"},{"indexed":false,"internalType":"uint8","name":"aggressorSide","type":"uint8"},{"indexed":false,"internalType":"uint64","name":"priceTicks","type":"uint64"},{"indexed":false,"internalType":"uint64","name":"quantityLots","type":"uint64"}],"name":"ExchangeTradeFillV2","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"}],"name":"OrderCancelled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"address","name":"feeToken","type":"address"},{"indexed":false,"internalType":"uint256","name":"chargedRaw","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"rebateCreditedRaw","type":"uint256"}],"name":"OrderFillFeeV1","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"fillQty","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fillPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"remainingAmount","type":"uint256"},{"indexed":false,"internalType":"bool","name":"complete","type":"bool"}],"name":"OrderFilled","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint8","name":"side","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"price","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint8","name":"flags","type":"uint8"}],"name":"OrderPlaced","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"orderId","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"marketId","type":"bytes32"},{"indexed":true,"internalType":"address","name":"trader","type":"address"},{"indexed":false,"internalType":"uint256","name":"triggerPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"activationPrice","type":"uint256"}],"name":"StopOrderTriggered","type":"event"}]`
 
 // Canonical signatures of the IDiesisSpotBook contract's functions, events, and errors.
 const (
@@ -44,6 +44,7 @@ const (
 	IDiesisSpotBookExchangeL3MutationV2EventSignature       = "ExchangeL3MutationV2(bytes32,bytes32,address,uint8,uint8,uint64,uint64,uint64)"
 	IDiesisSpotBookExchangeTradeFillV2EventSignature        = "ExchangeTradeFillV2(bytes32,bytes32,bytes32,address,address,uint8,uint64,uint64)"
 	IDiesisSpotBookOrderCancelledEventSignature             = "OrderCancelled(bytes32,bytes32,address)"
+	IDiesisSpotBookOrderFillFeeV1EventSignature             = "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)"
 	IDiesisSpotBookOrderFilledEventSignature                = "OrderFilled(bytes32,bytes32,address,uint256,uint256,uint256,bool)"
 	IDiesisSpotBookOrderPlacedEventSignature                = "OrderPlaced(bytes32,bytes32,address,uint8,uint256,uint256,uint8)"
 	IDiesisSpotBookStopOrderTriggeredEventSignature         = "StopOrderTriggered(bytes32,bytes32,address,uint256,uint256)"
@@ -74,6 +75,7 @@ var (
 	IDiesisSpotBookExchangeL3MutationV2EventTopic          = common.HexToHash("0x083d99cea649c1d115fc1f70b8045c9b198634bd9b286cc43a595e2f5328fbdd")
 	IDiesisSpotBookExchangeTradeFillV2EventTopic           = common.HexToHash("0x74eea602401da7376b8e69a8401c0164dea612f7370c6d2ed8f016e86b19e5e2")
 	IDiesisSpotBookOrderCancelledEventTopic                = common.HexToHash("0x2dbdb9f031c8fbcb8a51b5123a04ba32fa8e2cae5092517f0fa0a26a2c6bc88c")
+	IDiesisSpotBookOrderFillFeeV1EventTopic                = common.HexToHash("0x14791cfc690352c14f00485b4eb8822f2ae87984e81784ad2905282cfd153a93")
 	IDiesisSpotBookOrderFilledEventTopic                   = common.HexToHash("0xb36de953d2c6fa5241b5b1c1c518f91afb51fcf559b3c2b003f2c4e2102d798f")
 	IDiesisSpotBookOrderPlacedEventTopic                   = common.HexToHash("0xb867fb86acd48da37ae7ef7b3be099adcaf79703dc071c8fcf5b19aead570048")
 	IDiesisSpotBookStopOrderTriggeredEventTopic            = common.HexToHash("0x0b18631c6c8399b51a18c509e22e5e88aefd6bab1ecfc0d4859a13c490d477ea")
@@ -290,6 +292,16 @@ type IDiesisSpotBookOrderCancelledEvent struct {
 	OrderId  [32]byte
 	MarketId [32]byte
 	Trader   common.Address
+}
+
+// IDiesisSpotBookOrderFillFeeV1Event holds the fields of the OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256) event.
+type IDiesisSpotBookOrderFillFeeV1Event struct {
+	MarketId          [32]byte
+	OrderId           [32]byte
+	Trader            common.Address
+	FeeToken          common.Address
+	ChargedRaw        *big.Int
+	RebateCreditedRaw *big.Int
 }
 
 // IDiesisSpotBookOrderFilledEvent holds the fields of the OrderFilled(bytes32,bytes32,address,uint256,uint256,uint256,bool) event.
@@ -2171,6 +2183,155 @@ func (c *IDiesisSpotBookBinding) WatchOrderCancelled(ctx context.Context, indexe
 					return nil
 				}
 				decoded, err := c.DecodeOrderCancelledEvent(log)
+				if err != nil {
+					return err
+				}
+				select {
+				case events <- decoded:
+				case <-quit:
+					return nil
+				case <-ctx.Done():
+					return ctx.Err()
+				}
+			}
+		}
+	})
+	return events, subscription, nil
+}
+
+// DecodeOrderFillFeeV1Event decodes a "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)" log.
+func (c *IDiesisSpotBookBinding) DecodeOrderFillFeeV1Event(log types.Log) (out IDiesisSpotBookOrderFillFeeV1Event, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI event: %v", failure)
+		}
+	}()
+	definition, err := c.event("OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)")
+	if err != nil {
+		return out, err
+	}
+	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
+		return out, fmt.Errorf("event signature mismatch for %s", "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)")
+	}
+	if len(log.Topics) != 4 {
+		return out, fmt.Errorf("event topic count mismatch for %s", "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)")
+	}
+	if len(definition.Inputs.NonIndexed()) > 0 {
+		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
+		if err != nil {
+			return out, err
+		}
+		if len(values) != 3 {
+			return out, fmt.Errorf("event value count mismatch")
+		}
+		out.FeeToken = *abi.ConvertType(values[0], new(common.Address)).(*common.Address)
+		out.ChargedRaw = *abi.ConvertType(values[1], new(*big.Int)).(**big.Int)
+		out.RebateCreditedRaw = *abi.ConvertType(values[2], new(*big.Int)).(**big.Int)
+	} else if len(log.Data) != 0 {
+		return out, fmt.Errorf("unexpected event data")
+	}
+	var indexed abi.Arguments
+	var indexedTopics []common.Hash
+	indexed = append(indexed, definition.Inputs[0])
+	indexedTopics = append(indexedTopics, log.Topics[1])
+	indexed = append(indexed, definition.Inputs[1])
+	indexedTopics = append(indexedTopics, log.Topics[2])
+	indexed = append(indexed, definition.Inputs[2])
+	indexedTopics = append(indexedTopics, log.Topics[3])
+	if err := abi.ParseTopics(&out, indexed, indexedTopics); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// FilterOrderFillFeeV1 retrieves and decodes "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)" logs. Indexed filters follow ABI order.
+func (c *IDiesisSpotBookBinding) FilterOrderFillFeeV1(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisSpotBookOrderFillFeeV1Event, error) {
+	if c.backend == nil {
+		return nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
+	}
+	definition, err := c.event("OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)")
+	if err != nil {
+		return nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, fmt.Errorf("too many indexed filters for %s", "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, err
+	}
+	logs, err := c.backend.FilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics, FromBlock: from, ToBlock: to})
+	if err != nil {
+		return nil, err
+	}
+	out := make([]IDiesisSpotBookOrderFillFeeV1Event, 0, len(logs))
+	for _, log := range logs {
+		decoded, err := c.DecodeOrderFillFeeV1Event(log)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, decoded)
+	}
+	return out, nil
+}
+
+// WatchOrderFillFeeV1 subscribes to new "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisSpotBookBinding) WatchOrderFillFeeV1(ctx context.Context, indexed ...[]any) (<-chan IDiesisSpotBookOrderFillFeeV1Event, event.Subscription, error) {
+	if c.backend == nil {
+		return nil, nil, fmt.Errorf("IDiesisSpotBookBinding has no backend")
+	}
+	definition, err := c.event("OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)")
+	if err != nil {
+		return nil, nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "OrderFillFeeV1(bytes32,bytes32,address,address,uint256,uint256)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, nil, err
+	}
+	logs := make(chan types.Log)
+	upstream, err := c.backend.SubscribeFilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics}, logs)
+	if err != nil {
+		return nil, nil, err
+	}
+	events := make(chan IDiesisSpotBookOrderFillFeeV1Event)
+	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
+		defer upstream.Unsubscribe()
+		defer close(events)
+		for {
+			select {
+			case <-quit:
+				return nil
+			case <-ctx.Done():
+				return ctx.Err()
+			case err, ok := <-upstream.Err():
+				if !ok {
+					return nil
+				}
+				return err
+			case log, ok := <-logs:
+				if !ok {
+					return nil
+				}
+				decoded, err := c.DecodeOrderFillFeeV1Event(log)
 				if err != nil {
 					return err
 				}

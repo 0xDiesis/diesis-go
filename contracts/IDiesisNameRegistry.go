@@ -18,70 +18,78 @@ import (
 )
 
 // IDiesisNameRegistryABI is the JSON ABI of the IDiesisNameRegistry contract.
-const IDiesisNameRegistryABI = `[{"inputs":[{"internalType":"address","name":"controller","type":"address"}],"name":"controllers","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"expiry","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"operator","type":"address"}],"name":"isApprovedForAll","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"address","name":"actor","type":"address"}],"name":"isAuthorized","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"isExpired","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"namePolicy","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"ownershipEpoch","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"resolver","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"operator","type":"address"},{"internalType":"bool","name":"approved","type":"bool"}],"name":"setApprovalForAll","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"controller","type":"address"},{"internalType":"bool","name":"approved","type":"bool"}],"name":"setController","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"uint64","name":"expiry_","type":"uint64"}],"name":"setExpiry","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"policy","type":"address"}],"name":"setNamePolicy","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"address","name":"owner_","type":"address"}],"name":"setOwner","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"address","name":"resolver_","type":"address"}],"name":"setResolver","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"bytes32","name":"label","type":"bytes32"},{"internalType":"address","name":"owner_","type":"address"}],"name":"setSubnodeOwner","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"bytes32","name":"label","type":"bytes32"},{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"resolver_","type":"address"},{"internalType":"uint64","name":"ttl_","type":"uint64"},{"internalType":"uint64","name":"expiry_","type":"uint64"}],"name":"setSubnodeRecord","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"uint64","name":"ttl_","type":"uint64"}],"name":"setTTL","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"ttl","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"operator","type":"address"},{"indexed":false,"internalType":"bool","name":"approved","type":"bool"}],"name":"ApprovalForAll","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"controller","type":"address"},{"indexed":false,"internalType":"bool","name":"approved","type":"bool"}],"name":"ControllerChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"ExpiryChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"policy","type":"address"}],"name":"NamePolicyChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":true,"internalType":"address","name":"owner","type":"address"}],"name":"OwnerChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":true,"internalType":"address","name":"resolver","type":"address"}],"name":"ResolverChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"ttl","type":"uint64"}],"name":"TTLChanged","type":"event"},{"inputs":[],"name":"NotAuthorized","type":"error"},{"inputs":[],"name":"ZeroOwner","type":"error"}]`
+const IDiesisNameRegistryABI = `[{"inputs":[{"internalType":"address","name":"controller","type":"address"}],"name":"controllers","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"expiry","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"operator","type":"address"}],"name":"isApprovedForAll","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"address","name":"actor","type":"address"}],"name":"isAuthorized","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"isExpired","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"namePolicy","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"ownershipEpoch","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"resolver","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"operator","type":"address"},{"internalType":"bool","name":"approved","type":"bool"}],"name":"setApprovalForAll","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"controller","type":"address"},{"internalType":"bool","name":"approved","type":"bool"}],"name":"setController","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"uint64","name":"expiry_","type":"uint64"}],"name":"setExpiry","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"policy","type":"address"}],"name":"setNamePolicy","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"address","name":"owner_","type":"address"}],"name":"setOwner","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"address","name":"resolver_","type":"address"}],"name":"setResolver","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"bytes32","name":"label","type":"bytes32"},{"internalType":"address","name":"owner_","type":"address"}],"name":"setSubnodeOwner","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"string","name":"label","type":"string"},{"internalType":"address","name":"owner_","type":"address"}],"name":"setSubnodeOwnerWithLabel","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"bytes32","name":"label","type":"bytes32"},{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"resolver_","type":"address"},{"internalType":"uint64","name":"ttl_","type":"uint64"},{"internalType":"uint64","name":"expiry_","type":"uint64"}],"name":"setSubnodeRecord","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"string","name":"label","type":"string"},{"internalType":"address","name":"owner_","type":"address"},{"internalType":"address","name":"resolver_","type":"address"},{"internalType":"uint64","name":"ttl_","type":"uint64"},{"internalType":"uint64","name":"expiry_","type":"uint64"}],"name":"setSubnodeRecordWithLabel","outputs":[{"internalType":"bytes32","name":"","type":"bytes32"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"},{"internalType":"uint64","name":"ttl_","type":"uint64"}],"name":"setTTL","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes32","name":"node","type":"bytes32"}],"name":"ttl","outputs":[{"internalType":"uint64","name":"","type":"uint64"}],"stateMutability":"view","type":"function"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"operator","type":"address"},{"indexed":false,"internalType":"bool","name":"approved","type":"bool"}],"name":"ApprovalForAll","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"controller","type":"address"},{"indexed":false,"internalType":"bool","name":"approved","type":"bool"}],"name":"ControllerChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"expiry","type":"uint64"}],"name":"ExpiryChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"policy","type":"address"}],"name":"NamePolicyChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":true,"internalType":"address","name":"owner","type":"address"}],"name":"OwnerChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":true,"internalType":"address","name":"resolver","type":"address"}],"name":"ResolverChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"parent","type":"bytes32"},{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":false,"internalType":"string","name":"label","type":"string"}],"name":"SubnameLabel","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"bytes32","name":"node","type":"bytes32"},{"indexed":false,"internalType":"uint64","name":"ttl","type":"uint64"}],"name":"TTLChanged","type":"event"},{"inputs":[],"name":"InvalidSubnameLabel","type":"error"},{"inputs":[],"name":"NotAuthorized","type":"error"},{"inputs":[],"name":"ZeroOwner","type":"error"}]`
 
 // Canonical signatures of the IDiesisNameRegistry contract's functions, events, and errors.
 const (
-	IDiesisNameRegistryControllersSignature            = "controllers(address)"
-	IDiesisNameRegistryExpirySignature                 = "expiry(bytes32)"
-	IDiesisNameRegistryIsApprovedForAllSignature       = "isApprovedForAll(address,address)"
-	IDiesisNameRegistryIsAuthorizedSignature           = "isAuthorized(bytes32,address)"
-	IDiesisNameRegistryIsExpiredSignature              = "isExpired(bytes32)"
-	IDiesisNameRegistryNamePolicySignature             = "namePolicy()"
-	IDiesisNameRegistryOwnerSignature                  = "owner(bytes32)"
-	IDiesisNameRegistryOwnershipEpochSignature         = "ownershipEpoch(bytes32)"
-	IDiesisNameRegistryResolverSignature               = "resolver(bytes32)"
-	IDiesisNameRegistrySetApprovalForAllSignature      = "setApprovalForAll(address,bool)"
-	IDiesisNameRegistrySetControllerSignature          = "setController(address,bool)"
-	IDiesisNameRegistrySetExpirySignature              = "setExpiry(bytes32,uint64)"
-	IDiesisNameRegistrySetNamePolicySignature          = "setNamePolicy(address)"
-	IDiesisNameRegistrySetOwnerSignature               = "setOwner(bytes32,address)"
-	IDiesisNameRegistrySetResolverSignature            = "setResolver(bytes32,address)"
-	IDiesisNameRegistrySetSubnodeOwnerSignature        = "setSubnodeOwner(bytes32,bytes32,address)"
-	IDiesisNameRegistrySetSubnodeRecordSignature       = "setSubnodeRecord(bytes32,bytes32,address,address,uint64,uint64)"
-	IDiesisNameRegistrySetTTLSignature                 = "setTTL(bytes32,uint64)"
-	IDiesisNameRegistryTtlSignature                    = "ttl(bytes32)"
-	IDiesisNameRegistryApprovalForAllEventSignature    = "ApprovalForAll(address,address,bool)"
-	IDiesisNameRegistryControllerChangedEventSignature = "ControllerChanged(address,bool)"
-	IDiesisNameRegistryExpiryChangedEventSignature     = "ExpiryChanged(bytes32,uint64)"
-	IDiesisNameRegistryNamePolicyChangedEventSignature = "NamePolicyChanged(address)"
-	IDiesisNameRegistryOwnerChangedEventSignature      = "OwnerChanged(bytes32,address)"
-	IDiesisNameRegistryResolverChangedEventSignature   = "ResolverChanged(bytes32,address)"
-	IDiesisNameRegistryTTLChangedEventSignature        = "TTLChanged(bytes32,uint64)"
-	IDiesisNameRegistryNotAuthorizedErrorSignature     = "NotAuthorized()"
-	IDiesisNameRegistryZeroOwnerErrorSignature         = "ZeroOwner()"
+	IDiesisNameRegistryControllersSignature               = "controllers(address)"
+	IDiesisNameRegistryExpirySignature                    = "expiry(bytes32)"
+	IDiesisNameRegistryIsApprovedForAllSignature          = "isApprovedForAll(address,address)"
+	IDiesisNameRegistryIsAuthorizedSignature              = "isAuthorized(bytes32,address)"
+	IDiesisNameRegistryIsExpiredSignature                 = "isExpired(bytes32)"
+	IDiesisNameRegistryNamePolicySignature                = "namePolicy()"
+	IDiesisNameRegistryOwnerSignature                     = "owner(bytes32)"
+	IDiesisNameRegistryOwnershipEpochSignature            = "ownershipEpoch(bytes32)"
+	IDiesisNameRegistryResolverSignature                  = "resolver(bytes32)"
+	IDiesisNameRegistrySetApprovalForAllSignature         = "setApprovalForAll(address,bool)"
+	IDiesisNameRegistrySetControllerSignature             = "setController(address,bool)"
+	IDiesisNameRegistrySetExpirySignature                 = "setExpiry(bytes32,uint64)"
+	IDiesisNameRegistrySetNamePolicySignature             = "setNamePolicy(address)"
+	IDiesisNameRegistrySetOwnerSignature                  = "setOwner(bytes32,address)"
+	IDiesisNameRegistrySetResolverSignature               = "setResolver(bytes32,address)"
+	IDiesisNameRegistrySetSubnodeOwnerSignature           = "setSubnodeOwner(bytes32,bytes32,address)"
+	IDiesisNameRegistrySetSubnodeOwnerWithLabelSignature  = "setSubnodeOwnerWithLabel(bytes32,string,address)"
+	IDiesisNameRegistrySetSubnodeRecordSignature          = "setSubnodeRecord(bytes32,bytes32,address,address,uint64,uint64)"
+	IDiesisNameRegistrySetSubnodeRecordWithLabelSignature = "setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)"
+	IDiesisNameRegistrySetTTLSignature                    = "setTTL(bytes32,uint64)"
+	IDiesisNameRegistryTtlSignature                       = "ttl(bytes32)"
+	IDiesisNameRegistryApprovalForAllEventSignature       = "ApprovalForAll(address,address,bool)"
+	IDiesisNameRegistryControllerChangedEventSignature    = "ControllerChanged(address,bool)"
+	IDiesisNameRegistryExpiryChangedEventSignature        = "ExpiryChanged(bytes32,uint64)"
+	IDiesisNameRegistryNamePolicyChangedEventSignature    = "NamePolicyChanged(address)"
+	IDiesisNameRegistryOwnerChangedEventSignature         = "OwnerChanged(bytes32,address)"
+	IDiesisNameRegistryResolverChangedEventSignature      = "ResolverChanged(bytes32,address)"
+	IDiesisNameRegistrySubnameLabelEventSignature         = "SubnameLabel(bytes32,bytes32,string)"
+	IDiesisNameRegistryTTLChangedEventSignature           = "TTLChanged(bytes32,uint64)"
+	IDiesisNameRegistryInvalidSubnameLabelErrorSignature  = "InvalidSubnameLabel()"
+	IDiesisNameRegistryNotAuthorizedErrorSignature        = "NotAuthorized()"
+	IDiesisNameRegistryZeroOwnerErrorSignature            = "ZeroOwner()"
 )
 
 // Selectors and event topics of the IDiesisNameRegistry contract.
 var (
-	IDiesisNameRegistryControllersSelector         = [4]byte{0xda, 0x8c, 0x22, 0x9e}
-	IDiesisNameRegistryExpirySelector              = [4]byte{0xd2, 0xec, 0x5f, 0xca}
-	IDiesisNameRegistryIsApprovedForAllSelector    = [4]byte{0xe9, 0x85, 0xe9, 0xc5}
-	IDiesisNameRegistryIsAuthorizedSelector        = [4]byte{0x95, 0x6d, 0xb4, 0x65}
-	IDiesisNameRegistryIsExpiredSelector           = [4]byte{0x6d, 0xb2, 0xfe, 0xb2}
-	IDiesisNameRegistryNamePolicySelector          = [4]byte{0x2c, 0x39, 0x5a, 0x6b}
-	IDiesisNameRegistryOwnerSelector               = [4]byte{0x02, 0x57, 0x1b, 0xe3}
-	IDiesisNameRegistryOwnershipEpochSelector      = [4]byte{0x6f, 0x56, 0xe7, 0x1a}
-	IDiesisNameRegistryResolverSelector            = [4]byte{0x01, 0x78, 0xb8, 0xbf}
-	IDiesisNameRegistrySetApprovalForAllSelector   = [4]byte{0xa2, 0x2c, 0xb4, 0x65}
-	IDiesisNameRegistrySetControllerSelector       = [4]byte{0xe0, 0xdb, 0xa6, 0x0f}
-	IDiesisNameRegistrySetExpirySelector           = [4]byte{0xc5, 0x46, 0xb7, 0x48}
-	IDiesisNameRegistrySetNamePolicySelector       = [4]byte{0x0b, 0x3a, 0xc6, 0x63}
-	IDiesisNameRegistrySetOwnerSelector            = [4]byte{0x5b, 0x0f, 0xc9, 0xc3}
-	IDiesisNameRegistrySetResolverSelector         = [4]byte{0x18, 0x96, 0xf7, 0x0a}
-	IDiesisNameRegistrySetSubnodeOwnerSelector     = [4]byte{0x06, 0xab, 0x59, 0x23}
-	IDiesisNameRegistrySetSubnodeRecordSelector    = [4]byte{0x78, 0x1d, 0x8b, 0x10}
-	IDiesisNameRegistrySetTTLSelector              = [4]byte{0x14, 0xab, 0x90, 0x38}
-	IDiesisNameRegistryTtlSelector                 = [4]byte{0x16, 0xa2, 0x5c, 0xbd}
-	IDiesisNameRegistryApprovalForAllEventTopic    = common.HexToHash("0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31")
-	IDiesisNameRegistryControllerChangedEventTopic = common.HexToHash("0x4c97694570a07277810af7e5669ffd5f6a2d6b74b6e9a274b8b870fd5114cf87")
-	IDiesisNameRegistryExpiryChangedEventTopic     = common.HexToHash("0xa4d71ce09e683793b05f974bd978134a6af6a4effc75dc78facea36d37adaa99")
-	IDiesisNameRegistryNamePolicyChangedEventTopic = common.HexToHash("0xbb8fbbf4b28f404feae50d6feae46ec18c493e87f4571a89da2d18b8094c2227")
-	IDiesisNameRegistryOwnerChangedEventTopic      = common.HexToHash("0xd3d10d874a10020c2bce719499d1fd8756d880b128eb2945dd01b3830854e716")
-	IDiesisNameRegistryResolverChangedEventTopic   = common.HexToHash("0x9536641548723c985801eef80fb38603b837722ccd8b61d42f6247c28afd3359")
-	IDiesisNameRegistryTTLChangedEventTopic        = common.HexToHash("0xf61ca601ab5014cbdbae708f392599dd04e8a0c284ee70e27da694026a845fe7")
-	IDiesisNameRegistryNotAuthorizedErrorSelector  = [4]byte{0xea, 0x8e, 0x4e, 0xb5}
-	IDiesisNameRegistryZeroOwnerErrorSelector      = [4]byte{0x99, 0x05, 0x82, 0x7b}
+	IDiesisNameRegistryControllersSelector               = [4]byte{0xda, 0x8c, 0x22, 0x9e}
+	IDiesisNameRegistryExpirySelector                    = [4]byte{0xd2, 0xec, 0x5f, 0xca}
+	IDiesisNameRegistryIsApprovedForAllSelector          = [4]byte{0xe9, 0x85, 0xe9, 0xc5}
+	IDiesisNameRegistryIsAuthorizedSelector              = [4]byte{0x95, 0x6d, 0xb4, 0x65}
+	IDiesisNameRegistryIsExpiredSelector                 = [4]byte{0x6d, 0xb2, 0xfe, 0xb2}
+	IDiesisNameRegistryNamePolicySelector                = [4]byte{0x2c, 0x39, 0x5a, 0x6b}
+	IDiesisNameRegistryOwnerSelector                     = [4]byte{0x02, 0x57, 0x1b, 0xe3}
+	IDiesisNameRegistryOwnershipEpochSelector            = [4]byte{0x6f, 0x56, 0xe7, 0x1a}
+	IDiesisNameRegistryResolverSelector                  = [4]byte{0x01, 0x78, 0xb8, 0xbf}
+	IDiesisNameRegistrySetApprovalForAllSelector         = [4]byte{0xa2, 0x2c, 0xb4, 0x65}
+	IDiesisNameRegistrySetControllerSelector             = [4]byte{0xe0, 0xdb, 0xa6, 0x0f}
+	IDiesisNameRegistrySetExpirySelector                 = [4]byte{0xc5, 0x46, 0xb7, 0x48}
+	IDiesisNameRegistrySetNamePolicySelector             = [4]byte{0x0b, 0x3a, 0xc6, 0x63}
+	IDiesisNameRegistrySetOwnerSelector                  = [4]byte{0x5b, 0x0f, 0xc9, 0xc3}
+	IDiesisNameRegistrySetResolverSelector               = [4]byte{0x18, 0x96, 0xf7, 0x0a}
+	IDiesisNameRegistrySetSubnodeOwnerSelector           = [4]byte{0x06, 0xab, 0x59, 0x23}
+	IDiesisNameRegistrySetSubnodeOwnerWithLabelSelector  = [4]byte{0x83, 0x8f, 0x18, 0x76}
+	IDiesisNameRegistrySetSubnodeRecordSelector          = [4]byte{0x78, 0x1d, 0x8b, 0x10}
+	IDiesisNameRegistrySetSubnodeRecordWithLabelSelector = [4]byte{0x6a, 0xa0, 0x27, 0x86}
+	IDiesisNameRegistrySetTTLSelector                    = [4]byte{0x14, 0xab, 0x90, 0x38}
+	IDiesisNameRegistryTtlSelector                       = [4]byte{0x16, 0xa2, 0x5c, 0xbd}
+	IDiesisNameRegistryApprovalForAllEventTopic          = common.HexToHash("0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31")
+	IDiesisNameRegistryControllerChangedEventTopic       = common.HexToHash("0x4c97694570a07277810af7e5669ffd5f6a2d6b74b6e9a274b8b870fd5114cf87")
+	IDiesisNameRegistryExpiryChangedEventTopic           = common.HexToHash("0xa4d71ce09e683793b05f974bd978134a6af6a4effc75dc78facea36d37adaa99")
+	IDiesisNameRegistryNamePolicyChangedEventTopic       = common.HexToHash("0xbb8fbbf4b28f404feae50d6feae46ec18c493e87f4571a89da2d18b8094c2227")
+	IDiesisNameRegistryOwnerChangedEventTopic            = common.HexToHash("0xd3d10d874a10020c2bce719499d1fd8756d880b128eb2945dd01b3830854e716")
+	IDiesisNameRegistryResolverChangedEventTopic         = common.HexToHash("0x9536641548723c985801eef80fb38603b837722ccd8b61d42f6247c28afd3359")
+	IDiesisNameRegistrySubnameLabelEventTopic            = common.HexToHash("0x321e7df2e48ee65fd6799fa63bbecb8376424474fc07b49cdfa54728e3376ea5")
+	IDiesisNameRegistryTTLChangedEventTopic              = common.HexToHash("0xf61ca601ab5014cbdbae708f392599dd04e8a0c284ee70e27da694026a845fe7")
+	IDiesisNameRegistryInvalidSubnameLabelErrorSelector  = [4]byte{0x60, 0x9e, 0x13, 0x35}
+	IDiesisNameRegistryNotAuthorizedErrorSelector        = [4]byte{0xea, 0x8e, 0x4e, 0xb5}
+	IDiesisNameRegistryZeroOwnerErrorSelector            = [4]byte{0x99, 0x05, 0x82, 0x7b}
 )
 
 // IDiesisNameRegistryControllersParams holds the arguments of controllers(address).
@@ -168,10 +176,27 @@ type IDiesisNameRegistrySetSubnodeOwnerParams struct {
 	Owner common.Address
 }
 
+// IDiesisNameRegistrySetSubnodeOwnerWithLabelParams holds the arguments of setSubnodeOwnerWithLabel(bytes32,string,address).
+type IDiesisNameRegistrySetSubnodeOwnerWithLabelParams struct {
+	Node  [32]byte
+	Label string
+	Owner common.Address
+}
+
 // IDiesisNameRegistrySetSubnodeRecordParams holds the arguments of setSubnodeRecord(bytes32,bytes32,address,address,uint64,uint64).
 type IDiesisNameRegistrySetSubnodeRecordParams struct {
 	Node     [32]byte
 	Label    [32]byte
+	Owner    common.Address
+	Resolver common.Address
+	Ttl      uint64
+	Expiry   uint64
+}
+
+// IDiesisNameRegistrySetSubnodeRecordWithLabelParams holds the arguments of setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64).
+type IDiesisNameRegistrySetSubnodeRecordWithLabelParams struct {
+	Node     [32]byte
+	Label    string
 	Owner    common.Address
 	Resolver common.Address
 	Ttl      uint64
@@ -225,11 +250,21 @@ type IDiesisNameRegistryResolverChangedEvent struct {
 	Resolver common.Address
 }
 
+// IDiesisNameRegistrySubnameLabelEvent holds the fields of the SubnameLabel(bytes32,bytes32,string) event.
+type IDiesisNameRegistrySubnameLabelEvent struct {
+	Parent [32]byte
+	Node   [32]byte
+	Label  string
+}
+
 // IDiesisNameRegistryTTLChangedEvent holds the fields of the TTLChanged(bytes32,uint64) event.
 type IDiesisNameRegistryTTLChangedEvent struct {
 	Node [32]byte
 	Ttl  uint64
 }
+
+// IDiesisNameRegistryInvalidSubnameLabelError holds the arguments of the InvalidSubnameLabel() error.
+type IDiesisNameRegistryInvalidSubnameLabelError struct{}
 
 // IDiesisNameRegistryNotAuthorizedError holds the arguments of the NotAuthorized() error.
 type IDiesisNameRegistryNotAuthorizedError struct{}
@@ -1060,6 +1095,60 @@ func (c *IDiesisNameRegistryBinding) SetSubnodeOwner(opts *bind.TransactOpts, pa
 	return c.bound.Transact(opts, method.Name, params.Node, params.Label, params.Owner)
 }
 
+// EncodeSetSubnodeOwnerWithLabel encodes calldata for "setSubnodeOwnerWithLabel(bytes32,string,address)".
+func (c *IDiesisNameRegistryBinding) EncodeSetSubnodeOwnerWithLabel(params IDiesisNameRegistrySetSubnodeOwnerWithLabelParams) ([]byte, error) {
+	method, err := c.method("setSubnodeOwnerWithLabel(bytes32,string,address)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.Node, params.Label, params.Owner)
+}
+
+// IDiesisNameRegistrySetSubnodeOwnerWithLabelResult holds the outputs of "setSubnodeOwnerWithLabel(bytes32,string,address)".
+type IDiesisNameRegistrySetSubnodeOwnerWithLabelResult struct {
+	Bytes32 [32]byte
+}
+
+// DecodeSetSubnodeOwnerWithLabelResult decodes the return data of "setSubnodeOwnerWithLabel(bytes32,string,address)".
+func (c *IDiesisNameRegistryBinding) DecodeSetSubnodeOwnerWithLabelResult(data []byte) (out IDiesisNameRegistrySetSubnodeOwnerWithLabelResult, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("setSubnodeOwnerWithLabel(bytes32,string,address)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.Bytes32 = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
+	return out, nil
+}
+
+// SetSubnodeOwnerWithLabel submits "setSubnodeOwnerWithLabel(bytes32,string,address)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisNameRegistryBinding) SetSubnodeOwnerWithLabel(opts *bind.TransactOpts, params IDiesisNameRegistrySetSubnodeOwnerWithLabelParams) (*types.Transaction, error) {
+	if c.bound == nil {
+		return nil, fmt.Errorf("IDiesisNameRegistryBinding has no backend")
+	}
+	if opts == nil {
+		return nil, fmt.Errorf("transaction options are required")
+	}
+	if opts.Value != nil && opts.Value.Sign() != 0 {
+		return nil, fmt.Errorf("%s is not payable", "setSubnodeOwnerWithLabel(bytes32,string,address)")
+	}
+	method, err := c.method("setSubnodeOwnerWithLabel(bytes32,string,address)")
+	if err != nil {
+		return nil, err
+	}
+	return c.bound.Transact(opts, method.Name, params.Node, params.Label, params.Owner)
+}
+
 // EncodeSetSubnodeRecord encodes calldata for "setSubnodeRecord(bytes32,bytes32,address,address,uint64,uint64)".
 func (c *IDiesisNameRegistryBinding) EncodeSetSubnodeRecord(params IDiesisNameRegistrySetSubnodeRecordParams) ([]byte, error) {
 	method, err := c.method("setSubnodeRecord(bytes32,bytes32,address,address,uint64,uint64)")
@@ -1108,6 +1197,60 @@ func (c *IDiesisNameRegistryBinding) SetSubnodeRecord(opts *bind.TransactOpts, p
 		return nil, fmt.Errorf("%s is not payable", "setSubnodeRecord(bytes32,bytes32,address,address,uint64,uint64)")
 	}
 	method, err := c.method("setSubnodeRecord(bytes32,bytes32,address,address,uint64,uint64)")
+	if err != nil {
+		return nil, err
+	}
+	return c.bound.Transact(opts, method.Name, params.Node, params.Label, params.Owner, params.Resolver, params.Ttl, params.Expiry)
+}
+
+// EncodeSetSubnodeRecordWithLabel encodes calldata for "setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)".
+func (c *IDiesisNameRegistryBinding) EncodeSetSubnodeRecordWithLabel(params IDiesisNameRegistrySetSubnodeRecordWithLabelParams) ([]byte, error) {
+	method, err := c.method("setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)")
+	if err != nil {
+		return nil, err
+	}
+	return c.abi.Pack(method.Name, params.Node, params.Label, params.Owner, params.Resolver, params.Ttl, params.Expiry)
+}
+
+// IDiesisNameRegistrySetSubnodeRecordWithLabelResult holds the outputs of "setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)".
+type IDiesisNameRegistrySetSubnodeRecordWithLabelResult struct {
+	Bytes32 [32]byte
+}
+
+// DecodeSetSubnodeRecordWithLabelResult decodes the return data of "setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)".
+func (c *IDiesisNameRegistryBinding) DecodeSetSubnodeRecordWithLabelResult(data []byte) (out IDiesisNameRegistrySetSubnodeRecordWithLabelResult, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI result: %v", failure)
+		}
+	}()
+	method, err := c.method("setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)")
+	if err != nil {
+		return out, err
+	}
+	values, err := method.Outputs.Unpack(data)
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 1 {
+		return out, fmt.Errorf("result value count mismatch")
+	}
+	out.Bytes32 = *abi.ConvertType(values[0], new([32]byte)).(*[32]byte)
+	return out, nil
+}
+
+// SetSubnodeRecordWithLabel submits "setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)"; opts supplies signer, gas, and optional value.
+func (c *IDiesisNameRegistryBinding) SetSubnodeRecordWithLabel(opts *bind.TransactOpts, params IDiesisNameRegistrySetSubnodeRecordWithLabelParams) (*types.Transaction, error) {
+	if c.bound == nil {
+		return nil, fmt.Errorf("IDiesisNameRegistryBinding has no backend")
+	}
+	if opts == nil {
+		return nil, fmt.Errorf("transaction options are required")
+	}
+	if opts.Value != nil && opts.Value.Sign() != 0 {
+		return nil, fmt.Errorf("%s is not payable", "setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)")
+	}
+	method, err := c.method("setSubnodeRecordWithLabel(bytes32,string,address,address,uint64,uint64)")
 	if err != nil {
 		return nil, err
 	}
@@ -2063,6 +2206,151 @@ func (c *IDiesisNameRegistryBinding) WatchResolverChanged(ctx context.Context, i
 	return events, subscription, nil
 }
 
+// DecodeSubnameLabelEvent decodes a "SubnameLabel(bytes32,bytes32,string)" log.
+func (c *IDiesisNameRegistryBinding) DecodeSubnameLabelEvent(log types.Log) (out IDiesisNameRegistrySubnameLabelEvent, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI event: %v", failure)
+		}
+	}()
+	definition, err := c.event("SubnameLabel(bytes32,bytes32,string)")
+	if err != nil {
+		return out, err
+	}
+	if len(log.Topics) == 0 || log.Topics[0] != definition.ID {
+		return out, fmt.Errorf("event signature mismatch for %s", "SubnameLabel(bytes32,bytes32,string)")
+	}
+	if len(log.Topics) != 3 {
+		return out, fmt.Errorf("event topic count mismatch for %s", "SubnameLabel(bytes32,bytes32,string)")
+	}
+	if len(definition.Inputs.NonIndexed()) > 0 {
+		values, err := definition.Inputs.NonIndexed().Unpack(log.Data)
+		if err != nil {
+			return out, err
+		}
+		if len(values) != 1 {
+			return out, fmt.Errorf("event value count mismatch")
+		}
+		out.Label = *abi.ConvertType(values[0], new(string)).(*string)
+	} else if len(log.Data) != 0 {
+		return out, fmt.Errorf("unexpected event data")
+	}
+	var indexed abi.Arguments
+	var indexedTopics []common.Hash
+	indexed = append(indexed, definition.Inputs[0])
+	indexedTopics = append(indexedTopics, log.Topics[1])
+	indexed = append(indexed, definition.Inputs[1])
+	indexedTopics = append(indexedTopics, log.Topics[2])
+	if err := abi.ParseTopics(&out, indexed, indexedTopics); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// FilterSubnameLabel retrieves and decodes "SubnameLabel(bytes32,bytes32,string)" logs. Indexed filters follow ABI order.
+func (c *IDiesisNameRegistryBinding) FilterSubnameLabel(ctx context.Context, from, to *big.Int, indexed ...[]any) ([]IDiesisNameRegistrySubnameLabelEvent, error) {
+	if c.backend == nil {
+		return nil, fmt.Errorf("IDiesisNameRegistryBinding has no backend")
+	}
+	definition, err := c.event("SubnameLabel(bytes32,bytes32,string)")
+	if err != nil {
+		return nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, fmt.Errorf("too many indexed filters for %s", "SubnameLabel(bytes32,bytes32,string)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, err
+	}
+	logs, err := c.backend.FilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics, FromBlock: from, ToBlock: to})
+	if err != nil {
+		return nil, err
+	}
+	out := make([]IDiesisNameRegistrySubnameLabelEvent, 0, len(logs))
+	for _, log := range logs {
+		decoded, err := c.DecodeSubnameLabelEvent(log)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, decoded)
+	}
+	return out, nil
+}
+
+// WatchSubnameLabel subscribes to new "SubnameLabel(bytes32,bytes32,string)" logs and decodes them. Call Unsubscribe on the returned subscription when done.
+func (c *IDiesisNameRegistryBinding) WatchSubnameLabel(ctx context.Context, indexed ...[]any) (<-chan IDiesisNameRegistrySubnameLabelEvent, event.Subscription, error) {
+	if c.backend == nil {
+		return nil, nil, fmt.Errorf("IDiesisNameRegistryBinding has no backend")
+	}
+	definition, err := c.event("SubnameLabel(bytes32,bytes32,string)")
+	if err != nil {
+		return nil, nil, err
+	}
+	count := 0
+	for _, arg := range definition.Inputs {
+		if arg.Indexed {
+			count++
+		}
+	}
+	if len(indexed) > count {
+		return nil, nil, fmt.Errorf("too many indexed filters for %s", "SubnameLabel(bytes32,bytes32,string)")
+	}
+	queries := indexed
+	queries = append([][]any{{definition.ID}}, queries...)
+	topics, err := abi.MakeTopics(queries...)
+	if err != nil {
+		return nil, nil, err
+	}
+	logs := make(chan types.Log)
+	upstream, err := c.backend.SubscribeFilterLogs(ctx, ethereum.FilterQuery{Addresses: []common.Address{c.address}, Topics: topics}, logs)
+	if err != nil {
+		return nil, nil, err
+	}
+	events := make(chan IDiesisNameRegistrySubnameLabelEvent)
+	subscription := event.NewSubscription(func(quit <-chan struct{}) error {
+		defer upstream.Unsubscribe()
+		defer close(events)
+		for {
+			select {
+			case <-quit:
+				return nil
+			case <-ctx.Done():
+				return ctx.Err()
+			case err, ok := <-upstream.Err():
+				if !ok {
+					return nil
+				}
+				return err
+			case log, ok := <-logs:
+				if !ok {
+					return nil
+				}
+				decoded, err := c.DecodeSubnameLabelEvent(log)
+				if err != nil {
+					return err
+				}
+				select {
+				case events <- decoded:
+				case <-quit:
+					return nil
+				case <-ctx.Done():
+					return ctx.Err()
+				}
+			}
+		}
+	})
+	return events, subscription, nil
+}
+
 // DecodeTTLChangedEvent decodes a "TTLChanged(bytes32,uint64)" log.
 func (c *IDiesisNameRegistryBinding) DecodeTTLChangedEvent(log types.Log) (out IDiesisNameRegistryTTLChangedEvent, err error) {
 	defer func() {
@@ -2206,6 +2494,30 @@ func (c *IDiesisNameRegistryBinding) WatchTTLChanged(ctx context.Context, indexe
 	return events, subscription, nil
 }
 
+// DecodeInvalidSubnameLabelError decodes a "InvalidSubnameLabel()" revert payload, including its selector.
+func (c *IDiesisNameRegistryBinding) DecodeInvalidSubnameLabelError(raw []byte) (out IDiesisNameRegistryInvalidSubnameLabelError, err error) {
+	defer func() {
+		if failure := recover(); failure != nil {
+			err = fmt.Errorf("invalid ABI error: %v", failure)
+		}
+	}()
+	definition, err := c.customError("InvalidSubnameLabel()")
+	if err != nil {
+		return out, err
+	}
+	if len(raw) < 4 || !bytes.Equal(raw[:4], definition.ID[:4]) {
+		return out, fmt.Errorf("error selector mismatch for %s", "InvalidSubnameLabel()")
+	}
+	values, err := definition.Inputs.Unpack(raw[4:])
+	if err != nil {
+		return out, err
+	}
+	if len(values) != 0 {
+		return out, fmt.Errorf("error value count mismatch")
+	}
+	return out, nil
+}
+
 // DecodeNotAuthorizedError decodes a "NotAuthorized()" revert payload, including its selector.
 func (c *IDiesisNameRegistryBinding) DecodeNotAuthorizedError(raw []byte) (out IDiesisNameRegistryNotAuthorizedError, err error) {
 	defer func() {
@@ -2258,6 +2570,9 @@ func (c *IDiesisNameRegistryBinding) DecodeZeroOwnerError(raw []byte) (out IDies
 func (c *IDiesisNameRegistryBinding) DecodeError(raw []byte) (any, error) {
 	if len(raw) < 4 {
 		return nil, fmt.Errorf("revert payload is shorter than a selector")
+	}
+	if definition, err := c.customError("InvalidSubnameLabel()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
+		return c.DecodeInvalidSubnameLabelError(raw)
 	}
 	if definition, err := c.customError("NotAuthorized()"); err == nil && bytes.Equal(raw[:4], definition.ID[:4]) {
 		return c.DecodeNotAuthorizedError(raw)

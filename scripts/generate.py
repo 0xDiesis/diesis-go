@@ -8,7 +8,8 @@ script would produce.
 
 Inputs:
   DIESIS_CONTRACTS_DIR  contracts checkout (default ../../diesis-core/diesis/contracts)
-  ABI_TYPEGEN           abi-typegen 0.9.1 or newer (default <contracts>/node_modules/.bin/abi-typegen)
+  ABI_TYPEGEN           pinned native abi-typegen release executable
+  DIESIS_ARTIFACTS_DIR  compiled artifacts (default <contracts>/out)
   GOFMT                 gofmt binary (default gofmt on PATH)
 """
 
@@ -24,13 +25,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+from contract_inputs import generate
+
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACTS_DIR = Path(
     os.environ.get("DIESIS_CONTRACTS_DIR") or ROOT.parent.parent / "diesis-core" / "diesis" / "contracts"
-).resolve()
-TYPEGEN = Path(
-    os.environ.get("ABI_TYPEGEN")
-    or CONTRACTS_DIR / "node_modules" / ".bin" / "abi-typegen"
 ).resolve()
 GOFMT = os.environ.get("GOFMT", "gofmt")
 SDK_CANONICAL = ROOT.parent / "diesis-js" / "canonical.json"
@@ -104,57 +103,14 @@ def gofmt(source: str) -> str:
     return result.stdout
 
 
-MIN_TYPEGEN = (0, 9, 1)
-GO_PACKAGE = "contracts"
-
-
-def check_typegen_version() -> None:
-    result = subprocess.run(
-        [str(TYPEGEN), "--version"], capture_output=True, text=True, check=True
-    )
-    match = re.search(r"(\d+)\.(\d+)\.(\d+)", result.stdout)
-    if not match:
-        sys.exit(f"cannot read abi-typegen version from {result.stdout!r}")
-    found = tuple(int(part) for part in match.groups())
-    if found < MIN_TYPEGEN:
-        want = ".".join(map(str, MIN_TYPEGEN))
-        sys.exit(f"abi-typegen {match.group(0)} is too old; need {want} or newer")
-
-
 def run_typegen() -> dict[str, str]:
-    if not TYPEGEN.exists():
-        sys.exit(f"abi-typegen not found at {TYPEGEN}; set ABI_TYPEGEN")
-    check_typegen_version()
-    artifacts = Path(os.environ.get("DIESIS_ARTIFACTS_DIR", CONTRACTS_DIR / "out"))
-    if not artifacts.is_dir():
-        sys.exit(f"compiled artifacts not found at {artifacts}; build the contracts")
     names = [contract for _, contract, _ in PUBLIC_CONTRACTS]
-    inputs = artifacts
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(
-            [
-                str(TYPEGEN),
-                "generate",
-                "--artifacts",
-                str(inputs),
-                "--out",
-                tmp,
-                "--target",
-                "go",
-                "--package",
-                GO_PACKAGE,
-                "--contracts",
-                ",".join(names),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
+        generate(CONTRACTS_DIR, names, "go", Path(tmp), package="contracts")
         produced = sorted(p.name for p in Path(tmp).glob("*.go"))
         expected = sorted(f"{n}.go" for n in names)
         if produced != expected:
             sys.exit(f"abi-typegen produced {produced}, expected {expected}")
-        # abi-typegen 0.5.0 output is gofmt-clean except where NatSpec uses
-        # ``double backticks``, which gofmt rewrites in doc comments.
         return {
             f"contracts/{name}": gofmt((Path(tmp) / name).read_text())
             for name in produced

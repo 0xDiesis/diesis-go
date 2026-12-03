@@ -34,17 +34,22 @@ const (
 	MlDsa87SignatureLen = 4627
 
 	// 1-byte selector prefixes for the stateful ML-DSA precompile (0x...0300).
-	MlDsaSelVerify44      byte = 0x01
-	MlDsaSelVerify65      byte = 0x02
-	MlDsaSelVerify87      byte = 0x03
-	MlDsaSelRegisterKey   byte = 0x04
-	MlDsaSelGetKey        byte = 0x05
-	MlDsaSelHasKey        byte = 0x06
-	MlDsaSelBindHybridKey byte = 0x07
-	MlDsaSelGetHybridKey  byte = 0x08
+	MlDsaSelVerify44              byte = 0x01
+	MlDsaSelVerify65              byte = 0x02
+	MlDsaSelVerify87              byte = 0x03
+	MlDsaSelRegisterKey           byte = 0x04
+	MlDsaSelGetKey                byte = 0x05
+	MlDsaSelHasKey                byte = 0x06
+	MlDsaSelBindHybridKey         byte = 0x07
+	MlDsaSelGetHybridKey          byte = 0x08
+	MlDsaSelRotateHybridKey       byte = 0x09
+	MlDsaSelGetHybridKeyRotations byte = 0x0a
 
 	// MlDsaHybridKeyBindDomain is the 25-byte ASCII domain prefix for bindHybridKey PoP digests.
 	MlDsaHybridKeyBindDomain = "DIESIS_HYBRID_KEY_BIND_V1"
+
+	// MlDsaHybridKeyRotateDomain is the 24-byte ASCII domain prefix for rotateHybridKey digests.
+	MlDsaHybridKeyRotateDomain = "DIESIS_HYBRID_KEY_ROTATE"
 
 	// Fixed gas schedule constants for the ML-DSA precompile.
 	MlDsaGasVerify44               uint64 = 3_000
@@ -188,7 +193,8 @@ func EncodeMlDsaHasKeyCalldata(account common.Address) []byte {
 	return out
 }
 
-// EncodeMlDsaBindHybridKeyCalldata encodes calldata for bindHybridKey (0x07):
+// EncodeMlDsaBindHybridKeyCalldata encodes calldata for bindHybridKey (0x07), which
+// works once per account; after that only rotateHybridKey changes the key:
 // 0x07 || level[1] || publicKey[pkLen] || signature[sigLen].
 func EncodeMlDsaBindHybridKeyCalldata(level uint8, publicKey, signature []byte) ([]byte, error) {
 	pkLen, sigLen, err := MlDsaKeySizes(level)
@@ -212,6 +218,73 @@ func EncodeMlDsaBindHybridKeyCalldata(level uint8, publicKey, signature []byte) 
 func EncodeMlDsaGetHybridKeyCalldata(account common.Address) []byte {
 	out := make([]byte, 1+common.AddressLength)
 	out[0] = MlDsaSelGetHybridKey
+	copy(out[1:], account.Bytes())
+	return out
+}
+
+// HybridKeyRotation is the key change that the bound key and the new key both sign
+// in rotateHybridKey (0x09).
+type HybridKeyRotation struct {
+	ChainID uint64
+	// Caller is the account whose bound key changes; it must send the call.
+	Caller common.Address
+	// Rotations is the account's count from getHybridKeyRotations (0x0a) before this rotation.
+	Rotations uint64
+	// CurrentPublicKey is the key bound now, as getHybridKey (0x08) returns it.
+	CurrentPublicKey []byte
+	NewLevel         uint8
+	NewPublicKey     []byte
+}
+
+// Digest computes keccak256("DIESIS_HYBRID_KEY_ROTATE" || uint64_be(chainID) || caller[20] ||
+// uint64_be(rotations) || keccak256(currentPublicKey) || newLevel[1] || keccak256(newPublicKey)).
+func (r HybridKeyRotation) Digest() (common.Hash, error) {
+	switch len(r.CurrentPublicKey) {
+	case MlDsa44PubkeyLen, MlDsa65PubkeyLen, MlDsa87PubkeyLen:
+	default:
+		return common.Hash{}, fmt.Errorf("current public key has %d bytes, which is no ML-DSA level", len(r.CurrentPublicKey))
+	}
+	pkLen, _, err := MlDsaKeySizes(r.NewLevel)
+	if err != nil {
+		return common.Hash{}, err
+	}
+	if len(r.NewPublicKey) != pkLen {
+		return common.Hash{}, fmt.Errorf("invalid ML-DSA-%d public key length: expected %d, got %d", r.NewLevel, pkLen, len(r.NewPublicKey))
+	}
+	buf := []byte(MlDsaHybridKeyRotateDomain)
+	buf = binary.BigEndian.AppendUint64(buf, r.ChainID)
+	buf = append(buf, r.Caller.Bytes()...)
+	buf = binary.BigEndian.AppendUint64(buf, r.Rotations)
+	buf = append(buf, crypto.Keccak256(r.CurrentPublicKey)...)
+	buf = append(buf, r.NewLevel)
+	buf = append(buf, crypto.Keccak256(r.NewPublicKey)...)
+	return crypto.Keccak256Hash(buf), nil
+}
+
+// EncodeMlDsaRotateHybridKeyCalldata encodes calldata for rotateHybridKey (0x09):
+// 0x09 || newLevel[1] || newPublicKey[pkLen] || newSignature[sigLen] || approval.
+// Both signatures cover HybridKeyRotation.Digest; approval is the bound key's.
+func EncodeMlDsaRotateHybridKeyCalldata(newLevel uint8, newPublicKey, newSignature []byte, currentLevel uint8, approval []byte) ([]byte, error) {
+	out, err := EncodeMlDsaBindHybridKeyCalldata(newLevel, newPublicKey, newSignature)
+	if err != nil {
+		return nil, err
+	}
+	_, approvalLen, err := MlDsaKeySizes(currentLevel)
+	if err != nil {
+		return nil, err
+	}
+	if len(approval) != approvalLen {
+		return nil, fmt.Errorf("invalid ML-DSA-%d approval length: expected %d, got %d", currentLevel, approvalLen, len(approval))
+	}
+	out[0] = MlDsaSelRotateHybridKey
+	return append(out, approval...), nil
+}
+
+// EncodeMlDsaGetHybridKeyRotationsCalldata encodes calldata for getHybridKeyRotations (0x0a):
+// 0x0a || account[20]. The call returns the count as a uint256.
+func EncodeMlDsaGetHybridKeyRotationsCalldata(account common.Address) []byte {
+	out := make([]byte, 1+common.AddressLength)
+	out[0] = MlDsaSelGetHybridKeyRotations
 	copy(out[1:], account.Bytes())
 	return out
 }

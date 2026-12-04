@@ -9,24 +9,24 @@ import (
 // SLH-DSA (NIST FIPS 205) stateless hash-based signature verification precompile constants.
 const (
 	// 1-byte selector prefixes for the stateless SLH-DSA precompile (0x...0301).
-	SlhDsaSelVerifySha2_128s  byte = 0x01
-	SlhDsaSelVerifySha2_128f  byte = 0x02
-	SlhDsaSelVerifyShake128s  byte = 0x03
-	SlhDsaSelVerifyShake128f  byte = 0x04
-	SlhDsaSelVerifySha2_192s  byte = 0x05
-	SlhDsaSelVerifyShake192s  byte = 0x06
-	SlhDsaSelVerifySha2_256s  byte = 0x07
-	SlhDsaSelVerifyShake256s  byte = 0x08
+	SlhDsaSelVerifySha2_128s byte = 0x01
+	SlhDsaSelVerifySha2_128f byte = 0x02
+	SlhDsaSelVerifyShake128s byte = 0x03
+	SlhDsaSelVerifyShake128f byte = 0x04
+	SlhDsaSelVerifySha2_192s byte = 0x05
+	SlhDsaSelVerifyShake192s byte = 0x06
+	SlhDsaSelVerifySha2_256s byte = 0x07
+	SlhDsaSelVerifyShake256s byte = 0x08
 
 	// Fixed verification gas schedule for precompile 0x...0301.
-	SlhDsaGasVerifySha2_128s uint64 = 55_000
-	SlhDsaGasVerifySha2_128f uint64 = 110_000
-	SlhDsaGasVerifyShake128s uint64 = 75_000
-	SlhDsaGasVerifyShake128f uint64 = 150_000
-	SlhDsaGasVerifySha2_192s uint64 = 85_000
-	SlhDsaGasVerifyShake192s uint64 = 115_000
-	SlhDsaGasVerifySha2_256s uint64 = 125_000
-	SlhDsaGasVerifyShake256s uint64 = 170_000
+	SlhDsaGasVerifySha2_128s uint64 = 95_000
+	SlhDsaGasVerifySha2_128f uint64 = 295_000
+	SlhDsaGasVerifyShake128s uint64 = 135_000
+	SlhDsaGasVerifyShake128f uint64 = 380_000
+	SlhDsaGasVerifySha2_192s uint64 = 140_000
+	SlhDsaGasVerifyShake192s uint64 = 200_000
+	SlhDsaGasVerifySha2_256s uint64 = 215_000
+	SlhDsaGasVerifyShake256s uint64 = 275_000
 )
 
 // SlhDsaPrecompileAddress is the canonical address of the stateless SLH-DSA (FIPS 205) precompile.

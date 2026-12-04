@@ -295,8 +295,9 @@ func TestTupleStructsPack(t *testing.T) {
 			VrfX: big.NewInt(1),
 			VrfY: big.NewInt(2),
 		},
+		Approval: []byte{4, 5, 6},
 	}
-	data, err := staking.Pack("registerValidatorRoleKeys", args.ValidatorId, args.TargetEpoch, args.Keys, args.Proofs)
+	data, err := staking.Pack("registerValidatorRoleKeys", args.ValidatorId, args.TargetEpoch, args.Keys, args.Proofs, args.Approval)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -16,8 +16,8 @@ var Mainnet = Chain{
 	ID:             MainnetChainID,
 	Name:           "Diesis",
 	NativeCurrency: NativeCurrency{Name: "DS", Symbol: "DS", Decimals: 18},
-	RPCURL:         "https://rpc.diesis.xyz",
-	ExplorerURL:    "https://explorer.diesis.xyz",
+	RPCURL:         "https://rpc.0xdiesis.com",
+	ExplorerURL:    "https://explorer.0xdiesis.com",
 	Testnet:        false,
 }
 
@@ -26,8 +26,8 @@ var Testnet = Chain{
 	ID:             TestnetChainID,
 	Name:           "Diesis Testnet",
 	NativeCurrency: NativeCurrency{Name: "DS", Symbol: "DS", Decimals: 18},
-	RPCURL:         "https://rpc.testnet.diesis.xyz",
-	ExplorerURL:    "https://explorer.testnet.diesis.xyz",
+	RPCURL:         "https://rpc.testnet.0xdiesis.com",
+	ExplorerURL:    "https://explorer.testnet.0xdiesis.com",
 	Testnet:        true,
 }
 

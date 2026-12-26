@@ -232,7 +232,7 @@ All of these examples compile as `Example` functions in `example_test.go`.
 generated. Don't edit them by hand. Rerun the script instead.
 
 **Details.** `scripts/generate.py` uses Python 3, `gofmt`, abi-typegen
-0.9.3, and a clean contracts checkout built at the revision in
+0.10.0, and a clean contracts checkout built at the revision in
 [`contracts-provenance.json`](contracts-provenance.json). It checks the
 generator executable, compiler version, and normalized ABI hashes before running
 `abi-typegen generate --target go --package contracts` for the public
